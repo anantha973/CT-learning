@@ -19,41 +19,41 @@ export const topicCtIntroMotivation: TopicData = {
   skimBox: {
     bullets: [
       {
-        text: 'The fundamental goal of medical imaging is to inspect the inside of humans or animals **non-invasively**—without opening the body, causing destruction, or hurting the patient.',
+        text: 'Medical imaging inspects internal anatomy **non-invasively**—avoiding the tissue destruction and pain of opening the body.',
         sourceTag: '[L1 s6 · N1 p1]',
       },
       {
-        text: 'Conventional 2D X-ray radiography collapses a 3D patient into a single projection shadow where overlapping structures along the beam path superimpose, causing **information loss in depth**.',
+        text: '2D X-ray radiography collapses a 3D patient into one shadow projection, causing **depth information loss** through anatomical superposition.',
         sourceTag: '[L1 s8, s17 · N1 p1 · T3 p1]',
       },
       {
-        text: 'Computed Tomography (CT) rotates an X-ray tube and detector around the patient to acquire projections from many angles and reconstruct **superposition-free cross-sectional (axial) slices**.',
+        text: 'Computed Tomography (CT) rotates an X-ray tube and detector around the patient to reconstruct **superposition-free axial cross-sections**.',
         sourceTag: '[L1 s7–s9 · N1 p1 · T3 p1]',
       },
       {
-        text: 'CT spatial resolution leaped from early 1974 head scans (**$80 \\times 80$ matrix**) to 1996/2000 Spiral-CT (**$512 \\times 512$ matrix**), creating a clinical trade-off between **image resolution and radiation dose**.',
+        text: 'CT slice resolution jumped from **$80 \\times 80$** (1974) to **$512 \\times 512$** (2000 Spiral-CT), forcing a clinical balance between **image quality and radiation protection**.',
         sourceTag: '[L1 s8–s9 · N1 p1]',
       },
       {
-        text: 'Contiguous 3D CT slices power modern post-processing workflows including **Volume Rendering**, contrast-enhanced **Cerebral Angiography** (e.g., brain aneurysms), and **Virtual Colonoscopy** (colon cancer screening).',
+        text: 'Stacked 3D CT slices power **Volume Rendering**, contrast-enhanced **Cerebral Angiography** (brain aneurysms), and **Virtual Colonoscopy** (colon cancer).',
         sourceTag: '[L1 s10–s14 · N1 p1]',
       },
       {
-        text: 'Key CT system hardware links the high-voltage generator, X-ray tube, rotating gantry, patient table, anti-scatter grid, detector array, and computer reconstruction console.',
+        text: 'A CT system links a high-voltage generator, X-ray tube, rotating gantry, patient table, anti-scatter grid, detector array, and reconstruction console.',
         sourceTag: '[L1 s7, s17, s19 · T3 p1]',
       },
     ],
     mustRemember: [
       {
-        text: '2D Radiography sums attenuation along a single ray direction (depth lost via superposition); CT resolves local attenuation $\\mu(x,y)$ in a cross-sectional slice.',
+        text: '2D radiography sums attenuation along one ray (depth lost via superposition); CT resolves local attenuation $\\mu(x,y)$ inside an axial slice.',
         sourceTag: '[L1 s8, s17 · N1 p1 · T3 p1]',
       },
       {
-        text: 'CT image matrices progressed from $80 \\times 80$ pixels (1974) to $512 \\times 512$ pixels (2000 Spiral-CT); finer resolution demands more X-ray exposure, requiring a balance with radiation protection.',
+        text: 'CT matrices grew from $80 \\times 80$ (1974) to $512 \\times 512$ (2000 Spiral-CT); finer resolution demands more X-ray dose.',
         sourceTag: '[L1 s8–s9 · N1 p1]',
       },
       {
-        text: '3D CT post-processing enables multi-planar views (axial, sagittal), Volume Rendering, contrast-agent vessel extraction (cerebral aneurysm), and Virtual Colonoscopy.',
+        text: 'Volumetric CT post-processing enables multi-planar views (axial, sagittal), Volume Rendering, Cerebral Angiography (aneurysm), and Virtual Colonoscopy.',
         sourceTag: '[L1 s9–s14 · N1 p1]',
       },
     ],
@@ -74,7 +74,7 @@ export const topicCtIntroMotivation: TopicData = {
       name: 'Projection Radiography (2D X-ray)',
       germanTerm: 'Röntgenprojektion',
       definition:
-        'Single-angle X-ray projection collapsing a 3D object onto a 2D detector; overlapping tissues along each ray superimpose so depth information is lost and high-attenuation bone dominates.',
+        'Single-angle X-ray projection collapsing a 3D object onto a 2D detector; overlapping tissues along each ray superimpose so depth is lost and dense bone dominates.',
       prerequisiteIds: ['c-medical-imaging-goal'],
       sourceTags: ['[L1 s8, s17]', '[N1 p1]', '[T3 p1]'],
     },
@@ -84,7 +84,7 @@ export const topicCtIntroMotivation: TopicData = {
       name: 'Computed Tomography (CT)',
       germanTerm: 'Computertomographie',
       definition:
-        'Cross-sectional imaging modality that rotates an X-ray tube and detector around the patient and mathematically reconstructs superposition-free 2D axial slices and 3D volumes.',
+        'Cross-sectional modality that rotates an X-ray tube and detector around the patient to reconstruct superposition-free axial slices and 3D volumes.',
       prerequisiteIds: ['c-radiography-superposition'],
       sourceTags: ['[L1 s7–s9]', '[N1 p1]', '[T3 p1]'],
     },
@@ -93,7 +93,7 @@ export const topicCtIntroMotivation: TopicData = {
       topicId: 'ct-intro-motivation',
       name: 'CT System Components',
       definition:
-        'Integrated imaging chain comprising high-voltage generator, X-ray tube, aperture/collimation, rotating gantry, patient table, anti-scatter grid, detector array, and reconstruction workstation.',
+        'Imaging chain linking the high-voltage generator, X-ray tube, aperture/collimator, rotating gantry, patient table, anti-scatter grid, detector array, and reconstruction console.',
       prerequisiteIds: ['c-ct-slice-imaging'],
       sourceTags: ['[L1 s7, s17, s19]', '[T3 p1]'],
     },
@@ -102,16 +102,16 @@ export const topicCtIntroMotivation: TopicData = {
       topicId: 'ct-intro-motivation',
       name: 'CT Resolution Evolution (1974 vs. 2000 Spiral-CT)',
       definition:
-        'Historical progression from 1974 $80 \\times 80$ pixel head slices to 1996/2000 $512 \\times 512$ Spiral-CT volumetric imaging, trading higher spatial detail against increased radiation exposure.',
+        'Progression from 1974 $80 \\times 80$ pixel head slices through 1996 axial scans to 2000 $512 \\times 512$ Spiral-CT volumes, trading sharper detail against higher radiation exposure.',
       prerequisiteIds: ['c-ct-slice-imaging'],
       sourceTags: ['[L1 s8–s9]', '[N1 p1]'],
     },
     {
       id: 'c-ct-3d-applications',
       topicId: 'ct-intro-motivation',
-      name: '3D CT Clinical Applications (Volume Rendering, Angiography, Virtual Colonoscopy)',
+      name: '3D CT Clinical Applications',
       definition:
-        'Computer post-processing of stacked CT slices to produce 3D shaded surfaces, highlight contrast-filled cerebral vessels (aneurysm detection), and navigate the colon lumen (colon cancer screening).',
+        'Computer post-processing of stacked CT slices to produce 3D Volume Renderings, extract contrast-filled brain vessels (aneurysms), and navigate the colon lumen (colon cancer).',
       prerequisiteIds: ['c-spiral-ct-evolution'],
       sourceTags: ['[L1 s10–s14]', '[N1 p1]'],
     },
@@ -121,13 +121,17 @@ export const topicCtIntroMotivation: TopicData = {
       {
         heading: 'Why Medical Imaging Exists: Looking Inside Without Destruction',
         paragraphs: [
-          'Traditionally, finding out what lies inside an opaque object required cutting it open—which causes destruction. Lecture 1 opens with the core clinical motivation of medical imaging: *"We are curious how we, other people, animals, etc., look inside ... but we don\'t like to (be) hurt!"*',
-          'X-ray imaging and Computed Tomography solve this non-invasively by sending penetrating ionizing radiation through the body and measuring how much radiation emerges on the far side.',
+          'Historically, inspecting the inside of a body or opaque object meant cutting it open—causing irreversible destruction. Lecture 1 states the motivation plainly: *"We are curious how we, other people, animals, etc., look inside ... but we don\'t like to (be) hurt!"*',
+          'Radiography and Computed Tomography look inside **non-invasively** by sending penetrating ionizing X-rays through the body and measuring the attenuated beam on the far side.',
         ],
+        analogy: {
+          title: 'The Unopened Gift Box',
+          body: 'Opening a sealed box destroys the wrapping. A 2D X-ray shines a bright light through it to show one flat silhouette, whereas CT spins the light around the box and computes crisp virtual slices without ever breaking the seal.',
+        },
         keyTerms: [
           {
             term: 'Non-invasive inspection',
-            note: 'Looking inside the patient without surgically opening the body',
+            note: 'Examining internal anatomy without surgically opening or hurting the patient',
           },
           {
             term: 'Ionizing X-ray radiation',
@@ -137,18 +141,51 @@ export const topicCtIntroMotivation: TopicData = {
         ],
         sourceTag: '[L1 s6 · N1 p1]',
         examFocus:
-          'Frame CT as a non-invasive diagnostic tool that replaces exploratory destruction while requiring careful control of ionizing radiation dose.',
+          'Frame CT as non-invasive internal inspection that replaces destructive exploration while demanding strict radiation dose control.',
       },
       {
-        heading: 'The Shadow Problem: Why a Single X-Ray Loses Depth',
+        heading: 'The Shadow Problem: Why a Single 2D X-Ray Loses Depth',
+        highlights: [
+          {
+            label: '2D Radiography',
+            value: 'Single projection',
+            note: 'Depth lost via ray superposition',
+            tone: 'amber',
+          },
+          {
+            label: 'Computed Tomography',
+            value: 'Multi-angle slices',
+            note: 'Resolves local $\\mu(x,y)$ per voxel',
+            tone: 'sky',
+          },
+        ],
         paragraphs: [
-          'Imagine holding your hand between a flashlight and a wall: you see a crisp 2D silhouette, yet you cannot tell whether a small pebble is sitting on the palm or on the back of the hand. A conventional X-ray radiograph behaves the same way—every pixel only records the **total attenuation accumulated along the entire straight ray** from tube to detector.',
-          'Because dense bone attenuates X-rays far more strongly than soft tissue, ribs, spine, or skull bones dominate a 2D radiograph and can completely hide a subtle soft-tissue lesion sitting directly behind them. As Mirko\'s lecture notes summarize, projection causes **information loss**: *"you only see the most visible point on the path."*',
+          'In a conventional radiograph, every detector pixel records only the **total attenuation accumulated along one straight ray** from tube to detector. All organs along that path collapse into a single gray level.',
+          'Because dense bone attenuates far more strongly than soft tissue, skull or rib shadows dominate the radiograph. As lecture notes put it, projection causes **information loss**: *"you only see the most visible point on the path."*',
         ],
-        bullets: [
-          '**2D Skull Radiograph**: Bones stand out sharply, while subtle internal brain structures are overlaid and obscured.',
-          '**Axial CT Slice**: Cuts cleanly across the head orthogonally to the body axis, revealing brain parenchyma, ventricles, and sulci free of skull superposition.',
-        ],
+        analogy: {
+          title: 'Flashlight & Pebbles on Your Hand',
+          body: 'Hold your hand between a flashlight and a wall. You see a crisp 2D silhouette, yet you cannot tell whether a pebble sits on the palm or the back of your hand—unless you walk around the hand and look from many angles.',
+        },
+        miniTable: {
+          caption: 'Course side-by-side comparisons: 2D Radiograph vs. Axial CT [L1 s8 · T3 p1 Fig. 1]',
+          headers: ['Anatomical Region', '2D X-Ray Radiograph', 'Reconstructed Axial CT Slice'],
+          rows: [
+            [
+              '**Head / Skull** `[L1 s8]`',
+              'Frontal skull, orbits, and jaw bones dominate; internal brain soft tissue is masked',
+              'Cuts orthogonally across the skull, clearly revealing gray/white matter, ventricles, and sulci',
+            ],
+            [
+              '**Chest / Thorax** `[T3 p1 Fig. 1]`',
+              'Ribs, clavicles, heart silhouette, and lungs overlap into one 2D shadow',
+              'Separates lungs, pulmonary vessels, heart/mediastinum, ribs, and spine with full depth clarity',
+            ],
+          ],
+        },
+        clinicalPearl:
+          'A subtle lung nodule sitting behind a rib—or a small brain bleed inside the thick skull—can vanish on a 2D radiograph yet stand out immediately on a superposition-free axial CT slice.',
+        memoryHook: '**Radiography sums the ray; CT slices the body.**',
         sourceTag: '[L1 s8, s17 · N1 p1 · T3 p1]',
       },
     ],
@@ -156,73 +193,198 @@ export const topicCtIntroMotivation: TopicData = {
       {
         heading: 'CT Scanner Hardware Architecture & Image Formation Chain',
         paragraphs: [
-          'Tutorial 3 Exercise 1(a) asks you to identify the key components of a CT system and explain each component\'s role in image formation. Combining the scanner cross-section and radiography chain in Lecture 1, a CT acquisition proceeds along a tightly synchronized physical pipeline:',
+          'Tutorial 3 Exercise 1(a) asks for every key CT system component and its role in image formation. Combining the gantry cutaway and radiography diagrams from Lecture 1 yields a five-stage physical pipeline:',
         ],
         steps: [
-          '**High-Voltage Generator & X-Ray Tube**: Supplies electrical power to generate a polychromatic X-ray beam directed through an aperture/collimator toward the patient.',
-          '**Rotating Gantry & Patient Table**: Mechanically rotates the X-ray tube and opposing detector array around the patient inside the ring bore while translating the table along the body axis (enabling multi-slice / Spiral-CT volumes).',
-          '**Patient & Anti-Scatter Grid (ASG)**: X-rays traverse the body and attenuate differently by tissue; an anti-scatter grid placed ahead of the detector blocks oblique scattered photons that would degrade contrast.',
-          '**X-Ray Detector Array**: Converts transmitted X-ray photon intensity at each angular view into digital projection measurements.',
-          '**Computer Reconstruction & Post-Processing Workstation**: Solves the inverse reconstruction problem to turn multi-angle 1D/2D projections into axial slices, multi-planar reformats (sagittal/coronal), and 3D visualizations.',
-        ],
-        sourceTag: '[L1 s7, s17, s19 · N1 p1 · T3 p1]',
-        examFocus:
-          'When answering Tutorial 3 Exercise 1(a), walk sequentially from source → gantry/patient → detector → computer reconstruction so no hardware block is missed.',
-      },
-      {
-        heading: 'From 1974 Head Scans (80 × 80) to 2000 Spiral-CT (512 × 512)',
-        paragraphs: [
-          'Lecture 1 illustrates the dramatic engineering evolution of CT using side-by-side head scans from 1974, 1996, and 2000. Early 1974 axial and sagittal reconstructions used an **$80 \\times 80$ pixel matrix**, yielding coarse, stair-stepped blocks where only gross anatomy was recognizable.',
-          'By 1996–2000, **Spiral-CT** with a **$512 \\times 512$ pixel matrix** produced sharp axial and sagittal head/neck views resolving fine cervical vertebrae, brainstem boundaries, nasal airways, and cortical folds. Because slices are acquired densely along the body axis, post-processing can slice the volume in any orientation (axial, sagittal, coronal).',
+          '**High-Voltage Generator & X-Ray Tube**: Powers the tube to emit a controlled X-ray fan beam shaped by a collimator/aperture toward the patient (contrasted on `[L1 s7]` with a historic glass X-ray tube).',
+          '**Rotating Gantry & Motorized Patient Table**: Sweeps the opposing tube and arc detector array around the patient inside the circular bore while advancing the table axially to scan from every angle.',
+          '**Patient & Anti-Scatter Grid (ASG)**: Tissues attenuate X-rays locally; an ASG placed directly before the detector blocks oblique scattered photons that would degrade contrast.',
+          '**X-Ray Detector Array**: Converts transmitted X-ray photon intensity at every rotation angle into digital projection profiles.',
+          '**Reconstruction Computer & Operator Console**: Solves the inverse problem to turn multi-angle projections into axial slices, multi-planar reformats, and 3D clinical displays.',
         ],
         keyTerms: [
           {
-            term: 'Axial slice',
-            germanTerm: 'Axialschnitt',
-            note: 'Cross-section orthogonal to the head-to-foot body axis',
+            term: 'Rotating gantry',
+            note: 'Ring housing that spins the X-ray tube and opposing arc detector around the patient [L1 s7 · N1 p1]',
           },
           {
-            term: 'Spiral-CT',
-            note: 'Continuous gantry rotation with table translation producing 512 × 512 volumetric datasets',
+            term: 'Axial slice',
+            germanTerm: 'Axialschnitt',
+            note: 'Cross-sectional plane orthogonal to the patient\'s head-to-foot body axis [N1 p1]',
           },
         ],
+        sourceTag: '[L1 s7, s17, s19 · N1 p1 · T3 p1]',
+        examFocus:
+          'For Tutorial 3 Exercise 1(a), trace the signal sequentially—generator/tube → gantry/table → ASG → detector → reconstruction computer—so no stage is skipped.',
+      },
+      {
+        heading: 'Scanner Matrix Evolution: 1974 Head CT to 2000 Spiral-CT',
+        highlights: [
+          {
+            label: '1974 Early CT',
+            value: '$80 \\times 80$',
+            note: '6,400 pixels/slice [L1 s9]',
+            tone: 'amber',
+          },
+          {
+            label: '2000 Spiral-CT',
+            value: '$512 \\times 512$',
+            note: '262,144 pixels/slice [L1 s9]',
+            tone: 'sky',
+          },
+          {
+            label: 'Pixel Count Jump',
+            value: '$\\approx 41\\times$',
+            note: '$6.4\\times$ finer per axis',
+            tone: 'emerald',
+          },
+        ],
+        paragraphs: [
+          'Lecture 1 tracks CT engineering progress through head scans from 1974, 1996, and 2000. Early $80 \\times 80$ matrices produced blocky, stair-stepped slices showing only coarse landmarks.',
+          'By 2000, **$512 \\times 512$ Spiral-CT** acquired dense volumetric slice stacks along the body axis. Post-processing could now slice the same volume cleanly in axial, sagittal, or arbitrary planes.',
+        ],
+        miniTable: {
+          caption: 'Historical CT image benchmarks shown in Lecture 1 [L1 s8–s9 · N1 p1]',
+          headers: ['Era & System', 'Matrix Size', 'Anatomical Visual Detail', 'Multi-Planar Quality'],
+          rows: [
+            [
+              '**1974 Early Head CT** `[L1 s8–s9]`',
+              '$80 \\times 80$ (6,400 px)',
+              'Coarse, noisy pixels; thick skull ring and rough lesion/ventricle outlines',
+              'Heavily stair-stepped sagittal view (panel b)',
+            ],
+            [
+              '**1996 Axial Brain CT** `[L1 s8]`',
+              'High-res axial',
+              'Crisp gray/white matter differentiation, sharp sulci, and clear dark ventricles',
+              'Dedicated sharp axial brain imaging',
+            ],
+            [
+              '**2000 Spiral-CT** `[L1 s9]`',
+              '$512 \\times 512$ (262,144 px)',
+              'Fine cortical vessels, brainstem, nasal airways, and cervical vertebrae resolved',
+              'Smooth, diagnostic sagittal reconstruction (panel d)',
+            ],
+          ],
+        },
+        keyTerms: [
+          {
+            term: 'Spiral-CT',
+            note: 'Continuous gantry rotation with table translation producing dense $512 \\times 512$ volumes [L1 s9]',
+          },
+          {
+            term: 'Post-processing perspectives',
+            note: 'Computing sagittal or arbitrary viewing planes from stacked axial slices [L1 s9 · N1 p1]',
+          },
+        ],
+        clinicalPearl:
+          'Clinical CT still centers around $512 \\times 512$ today for a hard physical reason: pushing for finer spatial resolution demands more X-ray photons, forcing a deliberate **compromise between image quality and radiation protection** [N1 p1].',
         sourceTag: '[L1 s8–s9 · N1 p1]',
         examFocus:
-          'Memorize the exact benchmark matrices from [L1 s9]: **80 × 80 (1974)** vs. **512 × 512 (2000 Spiral-CT)**, and always mention the **resolution vs. radiation dose compromise** from [N1 p1].',
+          'Memorize the exact matrix pair—**$80 \\times 80$ (1974)** vs. **$512 \\times 512$ (2000 Spiral-CT)**—and pair it with the resolution–dose trade-off.',
       },
       {
         heading: 'Clinical 3D Post-Processing Applications',
         paragraphs: [
-          'Once a stack of high-resolution axial slices forms a 3D voxel volume, specialized rendering algorithms extract diagnostic structures directly for clinicians:',
+          'Stacking contiguous high-resolution axial slices builds a 3D voxel volume. Computer post-processing turns that volume into specialized clinical visualizations showcased in Lecture 1:',
         ],
-        bullets: [
-          '**Volume Rendering ([L1 s10])**: Projects 3D shaded anatomy from volumetric CT data to inspect complex spatial relationships (e.g., skeletal structures and trauma).',
-          '**Contrast-Enhanced Cerebral Angiography ([L1 s11–s12 · N1 p1])**: Injection of a **contrast agent** highlights blood vessels so computer segmentation can isolate a **brain aneurysm** (a bulging vessel that could rupture and trigger a stroke).',
-          '**Virtual Colonoscopy ([L1 s13–s14 · N1 p1])**: Reconstructs an endoluminal "virtual fly-through" inside the air-filled colon (intestine) to detect polyps and **colon cancer** non-invasively.',
-        ],
-        sourceTag: '[L1 s10–s14 · N1 p1 · T3 p1]',
+        miniTable: {
+          caption: 'Three flagship 3D CT applications from Lecture 1 [L1 s1, s10–s14 · N1 p1]',
+          headers: ['3D Application', 'Slide / Note', 'Enabling Technique', 'Clinical Target'],
+          rows: [
+            [
+              '**3D Volume Rendering**',
+              '`[L1 s1, s10]`',
+              'Shaded 3D surface/volume projection from stacked slices',
+              'Inspecting complex 3D internal anatomy (e.g., heart on s1, intricate 3D structures on s10)',
+            ],
+            [
+              '**Cerebral CT Angiography**',
+              '`[L1 s11–s12 · N1 p1]`',
+              'Injected **contrast agent** + computer vessel extraction',
+              'Detecting a **brain aneurysm** before rupture causes a stroke',
+            ],
+            [
+              '**Virtual Colonoscopy**',
+              '`[L1 s13–s14 · N1 p1]`',
+              'Endoluminal "virtual journey through the colon"',
+              'Non-invasive screening for polyps and **colon cancer**',
+            ],
+          ],
+        },
+        clinicalPearl:
+          'Unenhanced blood has almost the same attenuation as brain tissue and water. Cerebral CT Angiography therefore relies on an injected **contrast agent** to boost vessel signal so software can isolate an aneurysm cleanly in 3D [L1 s11–s12, s26 · N1 p1].',
+        memoryHook:
+          '**V-A-C** for the Lecture 1 3D showcase: **V**olume Rendering (`s10`), **A**ngiography for brain aneurysm (`s11–s12`), and **C**olonoscopy for colon cancer (`s13–s14`).',
+        sourceTag: '[L1 s1, s10–s14 · N1 p1 · T3 p1]',
       },
     ],
     formulasAndEdgeCases: [
       {
-        heading: 'Pixel Count Scaling & Resolution–Dose Trade-Off',
+        heading: 'Pixel Count Scaling, Resolution–Dose Limit & Core Literature',
+        highlights: [
+          {
+            label: 'Linear Resolution Gain',
+            value: '$6.4\\times$',
+            note: '$512 / 80$ along each axis',
+            tone: 'sky',
+          },
+          {
+            label: 'Clinical Constraint',
+            value: 'Quality vs. Dose',
+            note: 'Higher resolution requires more X-ray exposure [N1 p1]',
+            tone: 'rose',
+          },
+        ],
         paragraphs: [
-          'Moving from an $80 \\times 80$ matrix (1974) to a $512 \\times 512$ matrix (2000 Spiral-CT) increases linear resolution by a factor of $6.4$ along each axis and multiplies the number of pixels per slice by nearly $41\\times$:',
+          'Scaling a slice from $80 \\times 80$ (1974) to $512 \\times 512$ (2000 Spiral-CT) improves linear sampling by $6.4\\times$ along both axes and increases total pixels per slice by nearly $41\\times$:',
         ],
         formulas: [
           {
-            label: 'Pixel Count Growth (1974 → 2000)',
+            label: 'Slice Pixel Count Growth (1974 → 2000 Spiral-CT)',
             latex: '\\frac{512 \\times 512}{80 \\times 80} = \\frac{262{,}144}{6{,}400} = 40.96',
-            caption: 'Each slice holds ~41× more spatial samples in 2000 Spiral-CT than in 1974 [L1 s9]',
+            caption: 'Each 2000 Spiral-CT slice contains ~41× more spatial samples than a 1974 head CT slice [L1 s9]',
           },
         ],
-        bullets: [
-          '**Radiation Protection Constraint**: As emphasized in [N1 p1], pushing for higher spatial resolution requires more X-ray photons (higher radiation dose) to maintain image quality. Clinical protocols therefore always strike a **compromise between image quality and radiation protection**.',
-          '**Foundational Course References ([L1 s4 · N1 p1])**: Key CT textbooks listed on slide 4 include Kalender (2005), Buzug (2006), Dössel (2000), and Kak & Slaney (1988, noted in class as *"a bible for CT"*).',
-        ],
-        sourceTag: '[L1 s4, s9 · N1 p1]',
+        miniTable: {
+          caption: 'Key course textbooks highlighted in Lecture 1 and Tutorial 3 [L1 s4 · N1 p1 · T3 p2]',
+          headers: ['Textbook', 'Author(s) & Year', 'Course Note'],
+          rows: [
+            [
+              '*Computed Tomography* (EN / DE)',
+              'W. A. Kalender (2005 / 2000)',
+              'Flagged in class as **"First book recommended"** `[N1 p1]`',
+            ],
+            [
+              '*Principles of Computerized Tomographic Imaging*',
+              'A. C. Kak & M. Slaney (1988)',
+              'Described in class as **"a bible for CT"** `[N1 p1]`',
+            ],
+            [
+              '*Einführung in die Computertomographie*',
+              'T. M. Buzug (2006)',
+              'Core German CT engineering reference `[L1 s4]`',
+            ],
+            [
+              '*Bildgebende Verfahren in der Medizin*',
+              'O. Dössel (2000)',
+              'Slide source credit & medical imaging textbook `[L1 s3–s4]`',
+            ],
+            [
+              '*Mathematical Methods in Image Reconstruction*',
+              'F. Natterer & F. Wübbeling (2001)',
+              'Mathematical tomography reference `[L1 s4]`',
+            ],
+            [
+              '*Computed Tomography: Algorithms, Insight, and Just Enough Theory*',
+              'P. C. Hansen et al. (2021)',
+              'Cited directly on Tutorial 3 for Lambert–Beer & CT math `[T3 p2]`',
+            ],
+          ],
+        },
+        sourceTag: '[L1 s4, s9 · N1 p1 · T3 p2]',
         checkWithLecturer:
-          'Tutorial 3 (19 Nov 2026) carries the running page header "CT1: Tutorial 2" on pages 1–3; confirm official tutorial numbering with the teaching assistant if referencing exercise sheets in exam prep.',
+          'Tutorial 3 (dated 19 Nov 2026) prints the running page header "CT1: Tutorial 2" on pages 1–3; confirm official sheet numbering with the TA if citing exercise sheets.',
       },
     ],
   },
@@ -260,7 +422,7 @@ export const topicCtIntroMotivation: TopicData = {
           criterion: 'Resolution & Soft-Tissue Detail',
           values: [
             'High planar sharpness for dense bone, but poor soft-tissue contrast due to overlapping layers',
-            'Superposition-free soft-tissue differentiation (e.g., brain ventricles, organs); modern matrix ~512 × 512 pixels per slice',
+            'Superposition-free soft-tissue differentiation (brain ventricles, lungs, organs); modern matrix ~$512 \\times 512$ pixels per slice',
           ],
           sourceTag: '[L1 s8–s9 · N1 p1 · T3 p1]',
         },
@@ -281,7 +443,7 @@ export const topicCtIntroMotivation: TopicData = {
       rows: [
         {
           criterion: 'Image Matrix Size',
-          values: ['80 × 80 pixels (6,400 pixels/slice)', '512 × 512 pixels (262,144 pixels/slice)'],
+          values: ['$80 \\times 80$ pixels (6,400 pixels/slice)', '$512 \\times 512$ pixels (262,144 pixels/slice)'],
           sourceTag: '[L1 s9]',
         },
         {
@@ -333,9 +495,9 @@ export const topicCtIntroMotivation: TopicData = {
       oneSentence:
         'Standard radiography captures a single-angle 2D shadow that loses depth through superposition, whereas CT acquires multi-angle projections to reconstruct superposition-free 2D slices and 3D volumes with superior soft-tissue clarity.',
       fiveLines:
-        '- Imaging technique: Radiography takes one fixed projection; CT rotates tube and detector around the patient and reconstructs mathematically.\n- Dimensionality: Radiography outputs a flat 2D projection; CT outputs 2D axial slices that stack into 3D volumes.\n- Depth information: Radiography collapses all structures along a ray into one pixel (depth lost); CT resolves exact spatial location per voxel.\n- Resolution & contrast: Radiography highlights high-contrast bone but obscures overlapping soft tissue; CT (512 × 512 matrix) separates subtle soft tissues like brain ventricles and organs.',
+        '- Imaging technique: Radiography takes one fixed projection; CT rotates tube and detector around the patient and reconstructs mathematically.\n- Dimensionality: Radiography outputs a flat 2D projection; CT outputs 2D axial slices that stack into 3D volumes.\n- Depth information: Radiography collapses all structures along a ray into one pixel (depth lost, e.g. overlapping skull or chest ribs); CT resolves exact spatial location per voxel.\n- Resolution & contrast: Radiography highlights dense bone but obscures overlapping soft tissue; CT ($512 \\times 512$ matrix) separates brain ventricles, lungs, and mediastinum cleanly.',
       fullParagraph:
-        'Standard X-ray radiography and Computed Tomography differ fundamentally across four diagnostic dimensions. In imaging technique, radiography acquires a single shadow projection from one direction, whereas CT rotates an X-ray source and detector around the patient to gather many angular views for computer reconstruction. In dimensionality, radiography yields a 2D planar image, while CT generates cross-sectional axial slices that combine into a 3D volume suitable for sagittal reformatting and 3D rendering. Regarding depth information, a radiograph integrates all attenuation along each ray, causing anatomical superposition where dense bones mask underlying soft tissue; CT eliminates this superposition and assigns local attenuation to every spatial coordinate. Finally, while modern CT achieves crisp 512 × 512 slice matrices with excellent soft-tissue differentiation, achieving finer resolution requires higher radiation exposure than a single plain radiograph.',
+        'Standard X-ray radiography and Computed Tomography differ fundamentally across four diagnostic dimensions illustrated on both head (`[L1 s8]`) and thorax (`[T3 p1 Fig. 1]`) comparisons. In imaging technique, radiography acquires a single shadow projection from one direction, whereas CT rotates an X-ray source and detector around the patient to gather many angular views for computer reconstruction. In dimensionality, radiography yields a 2D planar image, while CT generates cross-sectional axial slices that combine into a 3D volume suitable for sagittal reformatting and 3D rendering. Regarding depth information, a radiograph integrates all attenuation along each ray, causing anatomical superposition where dense skull or rib bones mask underlying soft tissue; CT eliminates this superposition and assigns local attenuation to every voxel. Finally, while modern CT achieves crisp $512 \\times 512$ slice matrices with excellent soft-tissue differentiation, achieving finer resolution requires higher radiation exposure than a plain radiograph.',
       keyTerms: [
         'Superposition',
         'Multi-angle projection',
@@ -353,9 +515,9 @@ export const topicCtIntroMotivation: TopicData = {
       oneSentence:
         'Beyond axial brain and lung diagnosis, volumetric CT enables 3D Volume Rendering, contrast-enhanced cerebral angiography to detect aneurysms, and Virtual Colonoscopy to screen for colon cancer.',
       fiveLines:
-        '- Cross-sectional diagnosis: Axial brain, head/neck, and thorax/lung imaging free from bone superposition.\n- Multi-planar reformatting: Reconstructing sagittal or arbitrary views from stacked Spiral-CT slices.\n- Volume Rendering: 3D shaded visualization of complex bony and internal structures.\n- Cerebral CT Angiography: Contrast agent highlights blood vessels so computers can isolate brain aneurysms that risk causing stroke.\n- Virtual Colonoscopy: Non-invasive 3D fly-through inside the colon lumen to detect colon cancer.',
+        '- Cross-sectional diagnosis: Axial brain, head/neck, and thorax/lung imaging free from bone superposition.\n- Multi-planar reformatting: Reconstructing sagittal or arbitrary views from stacked Spiral-CT slices.\n- Volume Rendering: 3D shaded visualization of complex internal structures.\n- Cerebral CT Angiography: Contrast agent highlights blood vessels so computers can isolate brain aneurysms that risk causing stroke.\n- Virtual Colonoscopy: Non-invasive 3D fly-through inside the colon lumen to detect colon cancer.',
       fullParagraph:
-        'Modern volumetric CT supports a wide range of clinical applications beyond basic axial cross-sections of the head, neck, and lungs. Because Spiral-CT captures dense 512 × 512 slice stacks, computer post-processing can reformat arbitrary viewing planes (such as sagittal views) and generate 3D Volume Renderings of complex anatomy. When combined with an intravascular contrast agent, CT Angiography increases vessel attenuation so software can extract and display cerebral arteries in 3D, allowing clinicians to detect brain aneurysms before they cause a stroke. Similarly, Virtual Colonoscopy uses 3D surface rendering of the colon lumen to perform a non-invasive virtual journey through the intestine to identify colon cancer.',
+        'Modern volumetric CT supports a wide range of clinical applications beyond basic axial cross-sections of the head, neck, and thorax. Because Spiral-CT captures dense $512 \\times 512$ slice stacks, computer post-processing can reformat arbitrary viewing planes (such as sagittal views) and generate 3D Volume Renderings of complex anatomy. When combined with an intravascular contrast agent, CT Angiography increases vessel attenuation so software can extract and display cerebral arteries in 3D, allowing clinicians to detect brain aneurysms before they cause a stroke. Similarly, Virtual Colonoscopy uses 3D surface rendering of the colon lumen to perform a non-invasive virtual journey through the intestine to identify colon cancer.',
       keyTerms: [
         'Volume Rendering',
         'CT Angiography',
@@ -373,9 +535,9 @@ export const topicCtIntroMotivation: TopicData = {
       oneSentence:
         'Increasing CT spatial resolution requires more X-ray radiation exposure to maintain image quality, forcing a clinical compromise between diagnostic detail and radiation protection.',
       fiveLines:
-        '- CT uses ionizing X-ray radiation, which carries biological risk to living tissue.\n- Historical matrices grew from 80 × 80 (1974) to 512 × 512 (2000 Spiral-CT) to reveal finer anatomical structures.\n- Finer voxels demand higher X-ray photon flux to keep noise low and preserve diagnostic clarity.\n- Therefore, clinical CT protocols must balance sufficient spatial resolution against strict radiation protection limits.',
+        '- CT uses ionizing X-ray radiation, which carries biological risk to living tissue.\n- Historical matrices grew from $80 \\times 80$ (1974) to $512 \\times 512$ (2000 Spiral-CT) to reveal finer anatomical structures.\n- Finer voxels demand higher X-ray photon flux to keep noise low and preserve diagnostic clarity.\n- Therefore, clinical CT protocols must balance sufficient spatial resolution against strict radiation protection limits.',
       fullParagraph:
-        'Although CT technology advanced from coarse 80 × 80 pixel slices in 1974 to crisp 512 × 512 Spiral-CT slices by 2000, spatial resolution cannot be increased without limit in clinical practice. CT relies on ionizing X-ray radiation, which poses potential harm to living organisms. Achieving higher spatial resolution with acceptable image quality requires delivering more X-ray radiation to the patient; consequently, every clinical CT protocol represents a deliberate compromise between diagnostic image quality and patient radiation protection.',
+        'Although CT technology advanced from coarse $80 \\times 80$ pixel slices in 1974 to crisp $512 \\times 512$ Spiral-CT slices by 2000, spatial resolution cannot be increased without limit in clinical practice. CT relies on ionizing X-ray radiation, which poses potential harm to living organisms. Achieving higher spatial resolution with acceptable image quality requires delivering more X-ray radiation to the patient; consequently, every clinical CT protocol represents a deliberate compromise between diagnostic image quality and patient radiation protection.',
       keyTerms: ['80 × 80 vs. 512 × 512', 'Ionizing radiation', 'Radiation protection', 'Image quality compromise'],
     },
   ],
@@ -384,7 +546,7 @@ export const topicCtIntroMotivation: TopicData = {
       id: 'cm-intro-1',
       misconception: 'A CT scanner directly photographs a 2D slice of the patient just like a camera inside the body.',
       correction:
-        'A CT scanner never measures a slice image directly; it measures 1D/2D X-ray attenuation projections from many angles around the patient and uses computer reconstruction to compute the slice.',
+        'A CT scanner never measures a slice directly; it measures X-ray attenuation projections from many angles around the patient and uses computer reconstruction to compute the slice.',
       sourceTag: '[L1 s7–s8 · N1 p1 · T3 p1]',
     },
     {
@@ -398,12 +560,12 @@ export const topicCtIntroMotivation: TopicData = {
       id: 'cm-intro-3',
       misconception: 'CT Angiography shows blood vessels brightly purely because blood naturally has bone-like attenuation.',
       correction:
-        'Unenhanced blood has attenuation very close to water and brain tissue; CT Angiography relies on administering a **contrast agent** to highlight the vascular tree before computer extraction.',
+        'Unenhanced blood has attenuation very close to water and brain tissue; CT Angiography relies on administering a **contrast agent** to highlight vessels before computer extraction.',
       sourceTag: '[L1 s11–s12, s26 · N1 p1]',
     },
     {
       id: 'cm-intro-4',
-      misconception: 'Increasing the CT matrix from 80 × 80 to 512 × 512 improves image quality with zero downside.',
+      misconception: 'Increasing the CT matrix from $80 \\times 80$ to $512 \\times 512$ improves image quality with zero downside.',
       correction:
         'Higher resolution demands higher X-ray exposure to preserve image quality, creating an unavoidable clinical trade-off with radiation protection.',
       sourceTag: '[L1 s9 · N1 p1]',

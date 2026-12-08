@@ -19,41 +19,41 @@ export const topicXrayPhysicsScatter: TopicData = {
   skimBox: {
     bullets: [
       {
-        text: 'X-rays are high-frequency electromagnetic waves obeying $c = \\lambda \\cdot f$ ($\\lambda \\approx 3 \\times 10^{-8}$ to $3 \\times 10^{-11}\\text{ m}$, $f \\approx 10^5$ to $10^{10}\\text{ GHz}$) and exhibiting strong wave–particle dualism as **photons** with $E = h \\cdot f$ ($h = 4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}$).',
+        text: 'X-rays obey wave–particle dualism—governed by $c = \\lambda f$ and **photon** energy $E = h f$ ($h = 4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}$).',
         sourceTag: '[L1 s16]',
       },
       {
-        text: 'While general X-rays span $42\\text{ eV}$ to $500\\text{ keV}$, **medical imaging uses $20\\text{–}150\\text{ keV}$**, divided clinically into **soft X-rays** ($\\sim 15\\text{–}60\\text{ keV}$) and **hard X-rays** ($\\sim 60\\text{–}150\\text{ keV}$).',
+        text: 'Medical imaging uses **$20\\text{–}150\\text{ keV}$** within the wider $42\\text{ eV–}500\\text{ keV}$ X-ray band, split into **soft** ($\\sim 15\\text{–}60\\text{ keV}$) and **hard** ($\\sim 60\\text{–}150\\text{ keV}$) X-rays.',
         sourceTag: '[L1 s16 · N1 p1–p2]',
       },
       {
-        text: 'Because X-rays deeply penetrate and strongly ionize atoms and molecules (**ionizing radiation**), they endanger living organisms and require strict dose limits and regulations.',
+        text: 'Deep tissue penetration produces strong atomic ionization (**ionizing radiation**), endangering living organisms and requiring strict legal dose limits.',
         sourceTag: '[L1 s16]',
       },
       {
-        text: 'The three key X-ray interactions with matter in medical imaging are the **photoelectric effect**, **Compton scattering**, and **interaction-free passage**; interaction strength is strongly material-dependent (bones absorb more strongly than soft tissue).',
+        text: 'Three key matter interactions govern CT contrast: **photoelectric effect**, **Compton scattering**, and **interaction-free passage**—with bones absorbing far more strongly than soft tissue.',
         sourceTag: '[L1 s16 · N1 p1]',
       },
       {
-        text: '**Scattered radiation** (*Streustrahlung*) has two major negative effects: (1) unnecessary **patient and physician radiation burden** outside the primary beam, and (2) **image noise ("film fog")** that severely lowers contrast (as shown on the 75 kV pelvis radiograph).',
+        text: '**Scattered radiation** (*Streustrahlung*) causes (1) **patient and physician dose burden** outside the primary beam and (2) contrast-destroying **film fog** (75 kV pelvis example).',
         sourceTag: '[L1 s17–s19 · N1 p1–p2]',
       },
       {
-        text: 'Because the detector cannot distinguish primary from scattered photons, a focused mechanical **Anti-Scatter Grid (ASG)** (*Streustrahlenraster*)—built as a **1D linear** or **2D crossed** grid of angled lamellae—removes roughly **70–80%** of oblique scatter before it reaches the detector.',
+        text: 'Because detectors cannot separate primary from scattered photons, focused **1D or 2D Anti-Scatter Grids (ASGs)** (*Streustrahlenraster*) block roughly **70–80%** of oblique scatter.',
         sourceTag: '[L1 s19–s20 · N1 p2]',
       },
     ],
     mustRemember: [
       {
-        text: 'Medical X-rays span $20\\text{–}150\\text{ keV}$ ($E = hf$, $c = \\lambda f$, $1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$): soft X-rays ($15\\text{–}60\\text{ keV}$) are strongly absorbed and mostly filtered out in CT; hard X-rays ($60\\text{–}150\\text{ keV}$) penetrate the body.',
+        text: 'Medical X-rays span $20\\text{–}150\\text{ keV}$ ($E = hf$, $c = \\lambda f$, $1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$): soft photons ($15\\text{–}60\\text{ keV}$) are filtered out in CT; hard photons ($60\\text{–}150\\text{ keV}$) penetrate deep anatomy.',
         sourceTag: '[L1 s16 · N1 p2]',
       },
       {
-        text: 'Scattered radiation causes both radiation burden (patient & physician) and image contrast degradation ("film fog"); mechanical ASGs eliminate ~70–80% of oblique scatter.',
+        text: 'Scattered radiation causes both patient/physician radiation burden and image contrast loss ("film fog"); mechanical ASGs remove ~70–80% of oblique scatter.',
         sourceTag: '[L1 s17–s19 · N1 p2]',
       },
       {
-        text: '1D ASGs use parallel lamellae aimed at the source; 2D ASGs ("true grids") suppress scatter in both orthogonal axes but face tighter alignment and mechanical/primary-transmission constraints.',
+        text: '1D ASGs align parallel lamellae straight toward the tube; 2D ASGs ("true grids") block scatter in both orthogonal axes under tighter alignment and rotation-stability limits.',
         sourceTag: '[L1 s19–s20 · N1 p2]',
       },
     ],
@@ -64,7 +64,7 @@ export const topicXrayPhysicsScatter: TopicData = {
       topicId: 'xray-physics-scatter',
       name: 'X-Ray Wave–Particle Relations',
       definition:
-        'Electromagnetic radiation with $\\lambda \\approx 3 \\times 10^{-8}$ to $3 \\times 10^{-11}\\text{ m}$ and $f \\approx 10^5$ to $10^{10}\\text{ GHz}$, behaving largely like photons with $c = \\lambda f$ and $E = h f$ ($1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$).',
+        'Electromagnetic radiation with $\\lambda \\approx 3 \\times 10^{-8}$ to $3 \\times 10^{-11}\\text{ m}$ and $f \\approx 10^5$ to $10^{10}\\text{ GHz}$, behaving mainly like discrete photons obeying $c = \\lambda f$ and $E = h f$.',
       prerequisiteIds: ['c-ct-slice-imaging'],
       sourceTags: ['[L1 s16]'],
     },
@@ -73,7 +73,7 @@ export const topicXrayPhysicsScatter: TopicData = {
       topicId: 'xray-physics-scatter',
       name: 'Soft vs. Hard X-Rays',
       definition:
-        'Clinical subdivision of diagnostic polychromatic X-rays ($20\\text{–}150\\text{ keV}$) into soft X-rays ($\\sim 15\\text{–}60\\text{ keV}$, low penetration, high patient dose, filtered out except in e.g. mammography) and hard X-rays ($\\sim 60\\text{–}150\\text{ keV}$, deep penetration).',
+        'Clinical split of diagnostic polychromatic X-rays ($20\\text{–}150\\text{ keV}$) into soft X-rays ($\\sim 15\\text{–}60\\text{ keV}$, high absorption, filtered out in CT except mammography) and hard X-rays ($\\sim 60\\text{–}150\\text{ keV}$, deep penetration).',
       prerequisiteIds: ['c-xray-em-wave'],
       sourceTags: ['[L1 s16]', '[N1 p2]'],
     },
@@ -83,7 +83,7 @@ export const topicXrayPhysicsScatter: TopicData = {
       name: 'Ionizing Radiation & Dose Burden',
       germanTerm: 'Ionisierende Strahlung',
       definition:
-        'Deeply penetrating X-rays strongly ionize atoms and molecules in living organisms, requiring dose regulations and creating both patient and physician exposure burdens when scattered.',
+        'Deeply penetrating X-rays strongly ionize atoms and molecules in living tissue, requiring strict dose limits and creating patient and physician exposure burdens when scattered.',
       prerequisiteIds: ['c-xray-em-wave'],
       sourceTags: ['[L1 s16, s19]', '[N1 p1]'],
     },
@@ -93,7 +93,7 @@ export const topicXrayPhysicsScatter: TopicData = {
       name: 'Scattered Radiation',
       germanTerm: 'Streustrahlung',
       definition:
-        'Photons deflected from their straight primary trajectory inside the patient or table top (especially via Compton scattering) that strike wrong detector pixels and create contrast-destroying "film fog".',
+        'Photons deflected obliquely inside the patient or table top (mainly via Compton scattering) that strike wrong detector pixels and create contrast-flattening "film fog".',
       prerequisiteIds: ['c-xray-em-wave'],
       sourceTags: ['[L1 s17–s19]', '[N1 p1–p2]'],
     },
@@ -103,7 +103,7 @@ export const topicXrayPhysicsScatter: TopicData = {
       name: 'Anti-Scatter Grid (ASG)',
       germanTerm: 'Streustrahlenraster',
       definition:
-        'Mechanical array of angled absorbing lamellae placed between patient and detector, focused on the X-ray source to pass straight primary rays while blocking up to 70–80% of oblique scatter.',
+        'Mechanical array of angled absorbing lamellae placed before the detector and focused on the X-ray source to pass straight primary rays while blocking 70–80% of oblique scatter.',
       prerequisiteIds: ['c-scattered-radiation'],
       sourceTags: ['[L1 s19–s20]', '[N1 p2]'],
     },
@@ -112,7 +112,7 @@ export const topicXrayPhysicsScatter: TopicData = {
       topicId: 'xray-physics-scatter',
       name: '1D vs. 2D Anti-Scatter Grids',
       definition:
-        '1D ASGs align parallel lamellae straight toward the tube to reject scatter in one plane; 2D ASGs form a crossed "true grid" suppressing scatter in both orthogonal planes.',
+        '1D ASGs align parallel lamellae toward the tube to block scatter in one plane; 2D ASGs form a crossed "true grid" suppressing scatter in both orthogonal planes.',
       prerequisiteIds: ['c-asg'],
       sourceTags: ['[L1 s20]', '[N1 p2]'],
     },
@@ -120,119 +120,272 @@ export const topicXrayPhysicsScatter: TopicData = {
   layered: {
     intuition: [
       {
-        heading: 'X-Rays as Tiny High-Energy Bullets (Photons)',
-        paragraphs: [
-          'Although X-rays sit on the same electromagnetic spectrum as visible light and radio waves, their frequencies are so high ($10^5\\text{–}10^{10}\\text{ GHz}$) and wavelengths so tiny ($3 \\times 10^{-8}$ to $3 \\times 10^{-11}\\text{ m}$) that they usually behave less like gentle ripples and more like discrete energy packets called **photons**.',
-          'Each photon carries energy $E = hf$. Because an X-ray tube emits a broad **polychromatic spectrum** rather than a single energy, every beam contains both **soft X-rays** ($\\sim 15\\text{–}60\\text{ keV}$, easily stopped in shallow tissue—mostly filtered out before reaching the patient except in specialized exams like mammography) and **hard X-rays** ($\\sim 60\\text{–}150\\text{ keV}$, penetrating deep enough to reach the detector).',
+        heading: 'X-Rays as Wave–Particle Photons: Soft vs. Hard Energy Bands',
+        highlights: [
+          {
+            label: 'Medical Window',
+            value: '$20\\text{–}150\\text{ keV}$',
+            note: 'Diagnostic imaging range [L1 s16]',
+            tone: 'accent',
+          },
+          {
+            label: 'Soft X-Rays',
+            value: '$\\sim 15\\text{–}60\\text{ keV}$',
+            note: 'Strongly absorbed; filtered in CT',
+            tone: 'rose',
+          },
+          {
+            label: 'Hard X-Rays',
+            value: '$\\sim 60\\text{–}150\\text{ keV}$',
+            note: 'Penetrate torso & skull deeply',
+            tone: 'sky',
+          },
         ],
+        paragraphs: [
+          'X-rays sit at the extreme high-frequency end of the electromagnetic spectrum. Because their wavelengths are atomic-scale, wave–particle dualism is unmistakable and X-rays usually act like discrete energy packets called **photons** ($E = h f$).',
+          'Real X-ray tubes never emit one monochromatic energy—they output a **broad polychromatic spectrum** mixing soft and hard photons. Clinicians separate these two bands because they behave very differently inside the patient.',
+        ],
+        analogy: {
+          title: 'Soft Pebbles vs. Penetrating Arrows',
+          body: 'Soft X-ray photons are like slow pebbles that embed in the first few centimeters of tissue—depositing harmful ionizing dose without ever reaching the detector. Hard X-ray photons punch straight through the body so differences in attenuation can form an image.',
+        },
         keyTerms: [
           {
             term: 'Wave–particle dualism',
-            note: 'X-rays obey wave relations (c = λf) yet interact with tissue mainly as discrete photons (E = hf)',
+            note: 'Obeys wave relation $c = \\lambda f$ yet interacts with tissue primarily as discrete photons ($E = hf$)',
           },
           {
             term: 'Polychromatic spectrum',
-            note: 'Real X-ray tubes emit a mix of soft and hard photon energies simultaneously [N1 p2]',
+            note: 'Real tubes always emit both soft and hard photon energies simultaneously [N1 p2]',
+          },
+          {
+            term: 'Ionizing radiation',
+            germanTerm: 'Ionisierende Strahlung',
+            note: 'Penetrating radiation that strips electrons from atoms and endangers living organisms [L1 s16]',
           },
         ],
+        clinicalPearl:
+          'Because soft photons cause more biological harm while barely aiding torso imaging, CT tubes **filter out soft photons at the source**—whereas **mammography** intentionally retains soft X-rays to differentiate subtle low-density breast tissues [N1 p2].',
         sourceTag: '[L1 s16 · N1 p1–p2]',
       },
       {
-        heading: 'Why Scattered Radiation Ruins Contrast Like Headlights in Fog',
-        paragraphs: [
-          'In an ideal radiograph, every photon travels straight from the tube focal spot through the patient to the detector, so a dense bone casts a sharp dark shadow in the transmitted intensity profile. In reality, **Compton scattering** bounces photons sideways inside the patient and the table top.',
-          'Because the X-ray detector simply counts arriving photons and **cannot tell whether a photon arrived straight or bounced at an angle**, those oblique scattered photons pile on top of the true shadow as a smooth hazy floor—called **"film fog"**. Just like bright fog washes out the silhouette of a tree, scattered radiation dramatically flattens contrast, as dramatically demonstrated by the 75 kV pelvis radiographs on slide 18.',
+        heading: 'Why Scattered Radiation Destroys Contrast ("Film Fog")',
+        highlights: [
+          {
+            label: 'Effect 1: Dose Burden',
+            value: 'Patient & Physician',
+            note: 'Reaches regions outside primary beam [L1 s19]',
+            tone: 'rose',
+          },
+          {
+            label: 'Effect 2: Image Noise',
+            value: '"Film Fog"',
+            note: 'Lifts baseline & flattens contrast [L1 s17–s19]',
+            tone: 'amber',
+          },
         ],
-        sourceTag: '[L1 s17–s19 · N1 p2]',
+        paragraphs: [
+          'In the scatter-free diagram on slide 17, parallel X-rays cast **sharp, deep dips** in the transmitted intensity profile behind denser internal structures. When oblique **Compton-scattered** photons crisscross the beam, they lift the baseline transmitted intensity and smooth those dips flat.',
+          'Crucially, an X-ray detector **cannot tell straight primary photons apart from bounced scattered photons** [N1 p2]. The result is a milky gray veil—**"film fog"**—dramatically shown on the washed-out **$75\\text{ kV}$ pelvis** radiograph before scatter removal [L1 s18].',
+        ],
+        analogy: {
+          title: 'High Beams in Thick Fog',
+          body: 'Straight headlights reveal sharp roadside edges, whereas fog scatters light in every direction and blankets your view in uniform glare. Even though the true road contrast is still out there, the bright scattered floor washes it out.',
+        },
+        memoryHook:
+          '**Two B\'s of Scatter (`[L1 s19]`):** **B**urden (unwanted ionizing dose to patient & physician) and **B**lurred/washed-out contrast (film fog).',
+        sourceTag: '[L1 s17–s19 · N1 p1–p2]',
         examFocus:
-          'Always list BOTH consequences of scattered radiation from [L1 s19]: (1) radiation burden to patient & nearby physician/staff, and (2) image noise / contrast loss ("film fog").',
+          'Always list BOTH consequences of scattered radiation from `[L1 s19]` and cite the **$75\\text{ kV}$ pelvis** comparison (`[L1 s18]`).',
       },
     ],
     technical: [
       {
-        heading: 'Diagnostic X-Ray Parameters & Matter Interactions',
+        heading: 'Diagnostic X-Ray Spectral Parameters & Matter Interactions',
+        highlights: [
+          {
+            label: 'General X-Ray Band',
+            value: '$42\\text{ eV–}500\\text{ keV}$',
+            note: 'Full X-ray spectrum [L1 s16]',
+            tone: 'accent',
+          },
+          {
+            label: 'Medical Imaging',
+            value: '$20\\text{–}150\\text{ keV}$',
+            note: 'Clinical operating window [L1 s16]',
+            tone: 'sky',
+          },
+          {
+            label: 'Wavelength $\\lambda$',
+            value: '$3{\\times}10^{-8}\\text{–}3{\\times}10^{-11}\\text{ m}$',
+            note: 'Printed slide range [L1 s16]',
+            tone: 'amber',
+          },
+          {
+            label: 'Frequency $f$',
+            value: '$10^5\\text{–}10^{10}\\text{ GHz}$',
+            note: 'Printed slide range [L1 s16]',
+            tone: 'amber',
+          },
+        ],
         paragraphs: [
-          'Lecture 1 slide 16 establishes the exact physical numbers and three core matter interactions needed for the rest of the CT course:',
+          'Slide 16 summarizes the physical properties of diagnostic X-rays and the three matter interactions that determine whether a photon is absorbed, deflected, or transmitted cleanly:',
         ],
-        bullets: [
-          '**General vs. Medical Energy Range**: X-rays span $42\\text{ eV}$ to $500\\text{ keV}$ overall, while **medical imaging uses $20\\text{ keV} \\dots 150\\text{ keV}$**.',
-          '**Ionization Hazard**: Deep penetration causes strong ionization of atoms and molecules (**ionizing radiation**), necessitating legal dose limits, measurements, and radiation protection protocols.',
-          '**Three Core Interactions with Matter**: (1) **Photoelectric effect** (photon completely absorbed by an inner electron), (2) **Compton scattering** (photon deflected off an electron—flagged in [N1 p1] as *"really important! might harm nearby people"*), and (3) **Interaction-free passage** of an atom.',
-          '**Material Dependence**: Interaction strength varies strongly by material (bones absorb far more strongly than soft tissue), creating anatomical image contrast.',
-        ],
+        miniTable: {
+          caption: 'Three core interactions of diagnostic X-rays with matter [L1 s16 · N1 p1]',
+          headers: ['Interaction', 'Physical Mechanism', 'Role in CT & Safety'],
+          rows: [
+            [
+              '**Photoelectric effect**',
+              'Photon transfers all its energy to a bound electron and disappears',
+              'Primary driver of strong bone vs. soft-tissue absorption contrast',
+            ],
+            [
+              '**Compton scattering**',
+              'Photon deflects obliquely off an electron and continues at reduced energy',
+              'Flagged in `[N1 p1]` as *"really important! might harm nearby people"* — main cause of film fog & staff dose',
+            ],
+            [
+              '**Interaction-free passage**',
+              'Photon traverses the atom untouched along its straight path',
+              'Carries the clean primary transmission signal to the detector',
+            ],
+          ],
+        },
+        clinicalPearl:
+          'Interaction strength is **highly material-dependent**: dense bone absorbs X-rays far more strongly than soft tissue [L1 s16 · N1 p1]. Because X-rays deeply ionize living tissue, legal dose regulations set strict limits that must never be exceeded.',
         sourceTag: '[L1 s16 · N1 p1]',
       },
       {
-        heading: 'Physical Beam Geometry & Scatter Sources in Radiography / CT',
+        heading: 'Physical Beam Geometry & Scatter Sources',
         paragraphs: [
-          'Slide 19 maps every physical component along the beam path that either generates or blocks unwanted radiation:',
+          'The beam-path schematic on Lecture 1 slide 19 maps every physical structure between the X-ray tube and the rear shield—including two distinct scatter sources and two protective barriers:',
         ],
         steps: [
-          '**X-Ray Tube & Off-Focal Wall Rays (*Wandstrahlen*)**: Stray radiation originates from the tube housing outside the primary focal spot.',
-          '**Base Plate & Aperture (Pinhole)**: Collimates the primary beam and stops *Wandstrahlen* before they reach the patient.',
-          '**Object & Table Top Scatter**: Primary photons scatter both inside the patient\'s body and off the underlying patient **table top** (*scattered radiation of the table*).',
-          '**Focused Anti-Scatter Grid (ASG)**: Sits immediately ahead of the detector; thin absorbing lamellae are angled toward the source focus (depending on source-to-grid distance) so straight primary rays slip through the gaps while oblique scattered photons strike the lamella walls and are absorbed.',
-          '**X-Ray Detector & Lead Plate**: The detector records the cleaned transmitted signal; a **lead plate** behind the detector absorbs remaining transmitted photons for radiation protection.',
+          '**X-Ray Tube & Off-Focal Wall Rays (*Wandstrahlen*)**: Primary X-rays exit the focal spot while unwanted stray *Wandstrahlen* emanate from the tube housing.',
+          '**Base Plate & Aperture (Pinhole)**: Shapes the primary beam cone and stops *Wandstrahlen* above the aperture before they reach the patient.',
+          '**Patient Object & Table Top**: Primary photons scatter obliquely both inside the patient\'s body and off the underlying **table top** (*scattered radiation of the table*).',
+          '**Focused Anti-Scatter Grid (ASG)**: Angled absorbing lamellae—matched to the exact source-to-grid distance—let straight primary rays pass while absorbing oblique scattered photons.',
+          '**X-Ray Detector & Rear Lead Plate**: The detector records the cleaned primary profile; a **lead plate** behind the detector stops residual transmitted X-rays for radiation protection.',
         ],
         keyTerms: [
           {
             term: 'Wandstrahlen',
             germanTerm: 'Wandstrahlen',
-            note: 'Off-focal stray radiation from the X-ray tube blocked by the aperture/base plate [L1 s19]',
+            note: 'Off-focal stray rays from the X-ray tube blocked by the aperture/base plate [L1 s19]',
+          },
+          {
+            term: 'Table scatter',
+            note: 'Secondary scattered radiation generated inside the patient table top beneath the body [L1 s19]',
           },
           {
             term: 'Anti-Scatter Grid (ASG)',
             germanTerm: 'Streustrahlenraster',
-            note: 'Focused lamella grid blocking ~70–80% of oblique scatter [L1 s19–s20 · N1 p2]',
+            note: 'Focused mechanical lamellae placed directly ahead of the detector [L1 s19–s20]',
+          },
+          {
+            term: 'Scattered radiation',
+            germanTerm: 'Streustrahlung',
+            note: 'Obliquely deflected photons causing dose burden and film fog [L1 s18–s19]',
           },
         ],
         sourceTag: '[L1 s19 · N1 p2]',
+        examFocus:
+          'Do not forget the **table top** as a secondary scatter source and the **rear lead plate** behind the detector when labeling the `[L1 s19]` beam diagram.',
       },
       {
         heading: '1D Linear vs. 2D Crossed Anti-Scatter Grids',
+        highlights: [
+          {
+            label: 'Scatter Removal',
+            value: 'Up to $70\\text{–}80\\%$',
+            note: 'Never 100% complete [N1 p2]',
+            tone: 'emerald',
+          },
+          {
+            label: 'Lamella Focus',
+            value: 'Aimed at tube',
+            note: 'Depends on source distance [N1 p2]',
+            tone: 'sky',
+          },
+          {
+            label: 'Design Ceiling',
+            value: 'Rotation stability',
+            note: 'Limits lamella count & height [N1 p2]',
+            tone: 'amber',
+          },
+        ],
         paragraphs: [
-          'Lecture 1 slide 20 and [N1 p2] contrast two mechanical grid designs:',
+          'All ASG lamellae must be **oriented straight toward the X-ray tube focus**, meaning grid geometry depends on the source-to-detector distance [N1 p2]. Lecture 1 slide 20 contrasts linear 1D grids against cellular 2D grids:',
         ],
-        bullets: [
-          '**1D ASG (Parallel / Linear Lamellae)**: Thin absorbing strips run parallel along one direction, always oriented straight toward the X-ray tube focus. Rejects oblique scatter perpendicular to the strips, while scatter travelling parallel to the strip channels can still slip through.',
-          '**2D ASG (Crossed / Cellular "True Grid")**: Adds a second orthogonal set of lamellae to create a 2D honeycomb/cell matrix, blocking oblique scattered photons in **both** spatial planes.',
-          '**Practical Limits**: An ASG never eliminates 100% of scatter (typical removal is up to **70–80%**). Adding taller or denser lamellae improves scatter rejection, but is physically bounded by mechanical stability during rapid CT gantry rotation, tighter alignment sensitivity to the focal spot, and primary-beam interception.',
-        ],
+        miniTable: {
+          caption: 'Mechanical Anti-Scatter Grid designs compared [L1 s20 · N1 p2]',
+          headers: ['Design Feature', '1D Linear ASG (Fig. a)', '2D Crossed ASG (Figs. b, c)'],
+          rows: [
+            [
+              '**Lamella Layout**',
+              'Parallel linear absorbing strips oriented along one axis',
+              'Crossed cellular/honeycomb channels — *"a true grid"* `[N1 p2]`',
+            ],
+            [
+              '**Scatter Rejection**',
+              'Blocks oblique scatter perpendicular to strips; scatter parallel to channels slips through',
+              'Blocks oblique scatter in **both** orthogonal spatial planes',
+            ],
+            [
+              '**Alignment & Mechanics**',
+              'Simpler fabrication; requires source-distance alignment in one axis',
+              'Strict 2D focal alignment, higher primary-ray interception, and mechanical stability limits under fast CT rotation',
+            ],
+          ],
+        },
+        memoryHook:
+          'Picture a **1D ASG** as Venetian blinds (blocks angles up/down, open sideways) and a **2D ASG** as a honeycomb ice-cube tray (blocks tilted rays from every direction).',
         sourceTag: '[L1 s20 · N1 p2]',
         checkWithLecturer:
-          'In handwritten lecture notes [N1 p2], the bullet on increasing ASG lamellae notes "not unlimited — limited due to stability during rotation" alongside a phrase reading "decreases primary radiation absorption". In standard X-ray physics, denser/more lamellae actually increase primary-beam attenuation (requiring higher dose), unless referring to reducing lamella thickness. Confirm the intended wording with the lecturer.',
+          'Handwritten notes `[N1 p2]` state that adding taller/more lamellae is "limited due to stability during rotation" alongside a phrase reading "decreases primary radiation absorption". Physically, denser lamellae intercept more primary photons (reducing primary *transmission* and raising dose), unless septum thickness is reduced—verify the intended wording with the lecturer.',
       },
     ],
     formulasAndEdgeCases: [
       {
-        heading: 'Exact X-Ray Wave–Particle Equations & Constants',
+        heading: 'Exact Wave–Particle Equations, Unit Conversions & Worked Check',
         paragraphs: [
-          'Know all three exact equations and both numerical constants printed on Lecture 1 slide 16:',
+          'Master the three exact slide 16 relations and their combined wavelength–energy form, paying special attention to the **MeV vs. keV** unit trap:',
         ],
         formulas: [
           {
             label: 'Electromagnetic Wave Relation',
             latex: 'c = \\lambda \\cdot f',
-            caption: 'λ ≈ 3×10⁻⁸ m to 3×10⁻¹¹ m; f ≈ 10⁵ GHz to 10¹⁰ GHz [L1 s16]',
+            caption: 'Wave speed $c \\approx 3 \\times 10^8\\text{ m/s}$ connects wavelength $\\lambda$ and frequency $f$ [L1 s16]',
           },
           {
             label: 'Photon Energy Relation',
             latex: 'E = h \\cdot f, \\qquad h = 4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}',
-            caption: 'Medical imaging window: 20 keV … 150 keV [L1 s16]',
+            caption: 'Medical imaging operates at $20\\text{ keV} \\dots 150\\text{ keV}$ [L1 s16]',
           },
           {
-            label: 'Electron-Volt Unit Conversion',
-            latex: '1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ CV} = 1.602 \\times 10^{-19}\\text{ J}',
-            caption: 'Standard particle-physics energy unit used in CT [L1 s16]',
+            label: 'Electron-Volt Conversion',
+            latex: '1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ C}\\cdot\\text{V} = 1.602 \\times 10^{-19}\\text{ J}',
+            caption: 'Particle-physics energy unit (`CV` = Coulomb-Volt) used throughout CT [L1 s16]',
+          },
+          {
+            label: 'Combined Energy–Wavelength Relation',
+            latex: 'E = \\frac{h \\cdot c}{\\lambda}',
+            caption: 'Doubling photon energy doubles frequency $f$ and halves wavelength $\\lambda$ [L1 s16]',
           },
         ],
-        bullets: [
-          '**Combining $c = \\lambda f$ and $E = hf$**: Yields $E = hc / \\lambda$, so doubling photon energy cuts wavelength in half and doubles frequency.',
-          '**Beam Filtration Edge Case ([N1 p2])**: Because tubes emit a polychromatic beam, soft photons ($< 60\\text{ keV}$) contribute heavily to patient skin dose while barely penetrating the torso; pre-patient filtration removes soft photons in CT, whereas **mammography** intentionally retains soft X-rays to differentiate low-density breast tissue.',
+        steps: [
+          '**Example — Find $f$ and $\\lambda$ for a $60\\text{ keV}$ CT photon**: First convert energy from $\\text{keV}$ to $\\text{MeV}$ so units match $h$: $E = 60\\text{ keV} = 0.060\\text{ MeV}$.',
+          '**Compute frequency**: $f = \\frac{E}{h} = \\frac{0.060\\text{ MeV}}{4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}} \\approx 1.45 \\times 10^{19}\\text{ Hz} = 1.45 \\times 10^{10}\\text{ GHz}$.',
+          '**Compute wavelength**: $\\lambda = \\frac{c}{f} = \\frac{3 \\times 10^8\\text{ m/s}}{1.45 \\times 10^{19}\\text{ Hz}} \\approx 2.07 \\times 10^{-11}\\text{ m}$ ($0.021\\text{ nm}$, atomic scale).',
         ],
-        sourceTag: '[L1 s16 · N1 p2]',
+        memoryHook:
+          '**Divide keV by $1{,}000$ before dividing by $h$**—slide 16 gives Planck\'s constant $h$ in $\\text{MeV}\\cdot\\text{s}$, NOT $\\text{keV}\\cdot\\text{s}$ or $\\text{J}\\cdot\\text{s}$!',
         examFocus:
-          'Quick unit trap: slide 16 writes Planck\'s constant $h$ in $\\text{MeV}\\cdot\\text{s}$ ($4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}$), NOT $\\text{J}\\cdot\\text{s}$! Convert $\\text{keV} \\to \\text{MeV}$ (divide by 1000) before plugging into $f = E/h$.',
+          'Be ready to convert between $\\text{eV}$, $\\text{keV}$, $\\text{MeV}$, and $\\text{J}$ cleanly using $1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$.',
+        checkWithLecturer:
+          'Slide `[L1 s16]` prints $\\lambda \\approx 3 \\times 10^{-8}\\text{–}3 \\times 10^{-11}\\text{ m}$ beside $f \\approx 10^5\\text{–}10^{10}\\text{ GHz}$ and $E = 42\\text{ eV–}500\\text{ keV}$. Strictly via $c = \\lambda f$, $\\lambda = 3 \\times 10^{-8}\\text{ m}$ yields $f = 10^7\\text{ GHz}$ ($41.4\\text{ eV}$), whereas $10^5\\text{ GHz}$ lies in the infrared and $500\\text{ keV}$ corresponds to $\\lambda \\approx 2.5 \\times 10^{-12}\\text{ m}$. Know the printed slide ranges, and use exact $c = \\lambda f$ and $E = h f$ for calculations.',
+        sourceTag: '[L1 s16 · N1 p2]',
       },
     ],
   },
@@ -244,18 +397,18 @@ export const topicXrayPhysicsScatter: TopicData = {
       rows: [
         {
           criterion: 'Photon Energy Range',
-          values: ['~15–60 keV', '~60–150 keV'],
+          values: ['$\\sim 15\\text{–}60\\text{ keV}$', '$\\sim 60\\text{–}150\\text{ keV}$'],
           sourceTag: '[L1 s16]',
         },
         {
           criterion: 'Frequency & Wavelength',
-          values: ['Lower frequency, longer wavelength λ', 'Higher frequency, shorter wavelength λ'],
+          values: ['Lower frequency $f$, longer wavelength $\\lambda$', 'Higher frequency $f$, shorter wavelength $\\lambda$'],
           sourceTag: '[L1 s16]',
         },
         {
           criterion: 'Tissue Penetration & Absorption',
           values: [
-            'Strong absorption, shallow penetration; contributes heavily to patient dose without reaching detector in thick anatomy',
+            'Strong absorption, shallow penetration; raises patient dose without reaching detector in thick anatomy',
             'Deep penetration through dense bone and torso to reach detector array',
           ],
           sourceTag: '[L1 s16 · N1 p2]',
@@ -312,11 +465,11 @@ export const topicXrayPhysicsScatter: TopicData = {
         'State the wave–particle equations and photon energy range of medical X-rays, and explain how soft and hard X-rays are treated clinically.',
       sourceTag: '[L1 s16 · N1 p2]',
       oneSentence:
-        'Medical X-rays span 20–150 keV obeying c = λf and E = hf, where weakly penetrating soft X-rays (~15–60 keV) are mostly filtered out in CT while penetrating hard X-rays (~60–150 keV) form the image.',
+        'Medical X-rays span $20\\text{–}150\\text{ keV}$ obeying $c = \\lambda f$ and $E = h f$, where weakly penetrating soft X-rays ($\\sim 15\\text{–}60\\text{ keV}$) are mostly filtered out in CT while penetrating hard X-rays ($\\sim 60\\text{–}150\\text{ keV}$) form the image.',
       fiveLines:
-        '- Electromagnetic relations: c = λf and photon energy E = hf (h = 4.136 × 10⁻²¹ MeV·s; 1 eV = 1.602 × 10⁻¹⁹ J).\n- Diagnostic window: 20–150 keV (subset of general X-rays from 42 eV to 500 keV).\n- Soft X-rays (~15–60 keV): absorbed strongly in tissue, raising harm without aiding deep imaging, so tubes filter them out (exception: mammography).\n- Hard X-rays (~60–150 keV): penetrate deep anatomy to reach the detector.\n- Because X-rays are ionizing radiation, strict dose limits and regulations apply.',
+        '- Electromagnetic relations: $c = \\lambda f$ and photon energy $E = h f$ ($h = 4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}$; $1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$).\n- Diagnostic window: $20\\text{–}150\\text{ keV}$ (subset of general X-rays from $42\\text{ eV}$ to $500\\text{ keV}$).\n- Soft X-rays ($\\sim 15\\text{–}60\\text{ keV}$): strongly absorbed in tissue, raising harm without aiding deep imaging, so tubes filter them out (exception: mammography).\n- Hard X-rays ($\\sim 60\\text{–}150\\text{ keV}$): penetrate deep anatomy to reach the detector.\n- Because X-rays are ionizing radiation, strict dose limits and regulations apply.',
       fullParagraph:
-        'X-rays are high-frequency electromagnetic waves obeying c = λf that exhibit strong wave–particle dualism and interact with matter predominantly as discrete photons of energy E = hf (with h = 4.136 × 10⁻²¹ MeV·s and 1 eV = 1.602 × 10⁻¹⁹ J). Although the general X-ray band spans 42 eV to 500 keV, medical imaging operates between 20 and 150 keV. Real X-ray tubes emit a polychromatic mix of soft X-rays (~15–60 keV) and hard X-rays (~60–150 keV). Because soft photons are strongly absorbed and increase ionizing radiation harm without effectively penetrating thick anatomy, CT systems filter them out at the source—leaving hard X-rays for penetration—whereas low-energy soft X-rays remain useful in specialized exams such as mammography.',
+        'X-rays are high-frequency electromagnetic waves obeying $c = \\lambda f$ that exhibit strong wave–particle dualism and interact with matter predominantly as discrete photons of energy $E = h f$ (with $h = 4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}$ and $1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$). Although the general X-ray band spans $42\\text{ eV}$ to $500\\text{ keV}$, medical imaging operates between $20$ and $150\\text{ keV}$. Real X-ray tubes emit a polychromatic mix of soft X-rays ($\\sim 15\\text{–}60\\text{ keV}$) and hard X-rays ($\\sim 60\\text{–}150\\text{ keV}$). Because soft photons are strongly absorbed and increase ionizing radiation harm without effectively penetrating thick anatomy, CT systems filter them out at the source—leaving hard X-rays for penetration—whereas low-energy soft X-rays remain useful in specialized exams such as mammography.',
       keyTerms: ['c = λf', 'E = hf', '20–150 keV', 'Soft vs. Hard X-rays', 'Polychromatic spectrum', 'Ionizing radiation'],
     },
     {
@@ -327,9 +480,9 @@ export const topicXrayPhysicsScatter: TopicData = {
       oneSentence:
         'Scattered radiation—originating mainly from Compton interactions in the patient and table top—both increases radiation burden on the patient and nearby staff and creates contrast-destroying image noise ("film fog").',
       fiveLines:
-        '- Origin: Primary photons deflect inside the patient (primarily via Compton scattering) and off the patient table top.\n- Effect 1 (Dose burden): Deflected photons reach non-irradiated body regions of the patient as well as nearby physicians/staff.\n- Effect 2 (Image quality): Detectors cannot distinguish primary from scattered photons; oblique scatter adds an unstructured background ("film fog") that flattens contrast (demonstrated on the 75 kV pelvis).\n- Mitigation: Beam collimation (aperture) and a focused Anti-Scatter Grid (ASG) directly ahead of the detector.',
+        '- Origin: Primary photons deflect inside the patient (primarily via Compton scattering) and off the patient table top.\n- Effect 1 (Dose burden): Deflected photons reach non-irradiated body regions of the patient as well as nearby physicians/staff.\n- Effect 2 (Image quality): Detectors cannot distinguish primary from scattered photons; oblique scatter lifts and flattens the attenuation profile ("film fog"), degrading contrast (as on the $75\\text{ kV}$ pelvis).\n- Mitigation: Beam collimation (aperture) and a focused Anti-Scatter Grid (ASG) directly ahead of the detector.',
       fullParagraph:
-        'As primary X-rays pass through the patient and underlying table top, Compton scattering deflects a large fraction of photons away from their original straight-line paths. This scattered radiation produces two critical problems. First, deflected photons travel outside the primary beam, exposing unexamined organs of the patient as well as nearby physicians and staff to unnecessary ionizing radiation burden. Second, because X-ray detectors cannot tell primary photons apart from obliquely arriving scattered photons, scatter superimposes a smooth, uninformative background ("film fog") onto the transmitted attenuation profile. This drastically degrades image contrast—as seen in the washed-out 75 kV pelvis radiograph before scatter removal—requiring beam collimation and a mechanical Anti-Scatter Grid.',
+        'As primary X-rays pass through the patient and underlying table top, Compton scattering deflects a large fraction of photons away from their original straight-line paths. This scattered radiation produces two critical problems. First, deflected photons travel outside the primary beam, exposing unexamined organs of the patient as well as nearby physicians and staff to unnecessary ionizing radiation burden. Second, because X-ray detectors cannot tell primary photons apart from obliquely arriving scattered photons, scatter superimposes an unstructured background ("film fog") that lifts and flattens the transmitted attenuation profile. This drastically degrades image contrast—as seen in the washed-out $75\\text{ kV}$ pelvis radiograph before scatter removal—requiring beam collimation and a mechanical Anti-Scatter Grid.',
       keyTerms: ['Compton scattering', 'Patient burden', 'Physician burden', 'Film fog', 'Contrast loss', 'Table scatter'],
     },
     {
@@ -355,7 +508,7 @@ export const topicXrayPhysicsScatter: TopicData = {
       fiveLines:
         '- Photoelectric effect: Photon transfers all energy to a bound atomic electron and is absorbed.\n- Compton scattering: Photon deflects off an electron at an oblique angle, creating scattered radiation.\n- Interaction-free passage: Photon traverses the atom without interacting and reaches the detector.\n- Material dependence: Attenuation depends strongly on tissue composition and density, causing bones to absorb much more strongly than surrounding soft tissue.',
       fullParagraph:
-        'Within the 20–150 keV medical imaging window, X-ray photons undergo three principal interactions with matter: complete absorption via the photoelectric effect, oblique deflection via Compton scattering, and interaction-free passage straight through atoms. Crucially, the probability of photoelectric absorption and Compton scattering is highly material-dependent. Because bone has higher physical density and higher effective atomic number than soft tissue, bone absorbs a much larger fraction of incident X-rays, casting a stark attenuation contrast against soft organs and air.',
+        'Within the $20\\text{–}150\\text{ keV}$ medical imaging window, X-ray photons undergo three principal interactions with matter: complete absorption via the photoelectric effect, oblique deflection via Compton scattering, and interaction-free passage straight through atoms. Crucially, the probability of photoelectric absorption and Compton scattering is highly material-dependent. Because bone has higher physical density and higher effective atomic number than soft tissue, bone absorbs a much larger fraction of incident X-rays, casting a stark attenuation contrast against soft organs and air.',
       keyTerms: ['Photoelectric effect', 'Compton scattering', 'Interaction-free passage', 'Material dependence'],
     },
   ],
@@ -376,16 +529,16 @@ export const topicXrayPhysicsScatter: TopicData = {
     },
     {
       id: 'cm-xray-3',
-      misconception: 'Medical X-ray tubes emit a single monochromatic photon energy (e.g., exactly 75 keV).',
+      misconception: 'Medical X-ray tubes emit a single monochromatic photon energy (e.g., exactly $75\\text{ keV}$).',
       correction:
         'X-ray tubes emit a broad **polychromatic spectrum** containing both soft and hard photons; low-energy soft photons are filtered out before the patient in CT because they increase harm without aiding deep imaging.',
       sourceTag: '[L1 s16 · N1 p2]',
     },
     {
       id: 'cm-xray-4',
-      misconception: 'Plugging photon energy in keV directly into $f = E / h$ with $h = 4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}$.',
+      misconception: 'Plugging photon energy in $\\text{keV}$ directly into $f = E / h$ with $h = 4.136 \\times 10^{-21}\\text{ MeV}\\cdot\\text{s}$.',
       correction:
-        'Slide [L1 s16] states $h$ in **MeV·s**, not keV·s—always divide keV by $1000$ to convert to MeV before computing $f = E/h$.',
+        'Slide `[L1 s16]` states $h$ in **$\\text{MeV}\\cdot\\text{s}$**, not $\\text{keV}\\cdot\\text{s}$—always divide $\\text{keV}$ by $1{,}000$ to convert to $\\text{MeV}$ before computing $f = E/h$.',
       sourceTag: '[L1 s16]',
     },
   ],
@@ -564,9 +717,14 @@ export const topicXrayPhysicsScatter: TopicData = {
   ],
   flaggedSlides: [
     {
+      sourceTag: '[L1 s16]',
+      issue:
+        'Slide prints λ ≈ 3×10⁻⁸–3×10⁻¹¹ m alongside f ≈ 10⁵–10¹⁰ GHz and E = 42 eV–500 keV. Via exact c = λf, λ = 3×10⁻⁸ m gives f = 10⁷ GHz (41.4 eV), while 500 keV corresponds to λ ≈ 2.5×10⁻¹² m (1.2×10¹¹ GHz).',
+    },
+    {
       sourceTag: '[N1 p2]',
       issue:
-        'Handwritten notes state that increasing ASG lamellae is "limited due to stability during rotation" alongside a phrase reading "decreases primary radiation absorption". Physically, adding denser lamellae increases primary-beam interception (higher dose), unless reducing septum thickness was meant—verify phrasing with the lecturer.',
+        'Handwritten notes state that increasing ASG lamellae is "limited due to stability during rotation" alongside a phrase reading "decreases primary radiation absorption". Physically, adding denser lamellae increases primary-beam interception (reducing primary transmission), unless reducing septum thickness was meant—verify phrasing with the lecturer.',
     },
   ],
 };
