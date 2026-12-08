@@ -124,11 +124,39 @@ export const topicAlgebraicReconstructionArt: TopicData = {
     intuition: [
       {
         heading: 'Solving a Giant X-Ray Sudoku One Ray at a Time',
-        paragraphs: [
-          'Picture an algebraic CT slice as a Sudoku grid where you know the sum along every row, column, and diagonal — except a clinical slice has **262,144 voxels** ($512\\times 512$) and every measurement contains X-ray noise [L2A s4, s11, s14].',
-          'Computing $A^{-1}$ directly is impossible because storing $512^4$ 8-byte doubles takes **512 GB**, and noisy overdetermined equations have no exact intersection anyway [L2A s11, s15].',
-          'Instead, **ART (Kaczmarz’s method)** starts from an initial guess and fixes **one ray at a time**: compute the mismatch $\\delta_k$ between measured and predicted ray sums, then nudge only the voxels touched by that ray proportionally to how far the ray travels through each voxel. Sweeping through all rays for 10–50 iterations brings the image into focus [L2A s16, s21–s24].',
+        highlights: [
+          {
+            label: 'Clinical Slice Voxels',
+            value: '262,144',
+            note: '$512 \\times 512$ unknowns [L2A s11]',
+            tone: 'accent',
+          },
+          {
+            label: 'Dense Matrix A Size',
+            value: '512 GB',
+            note: '$512^4 \\times 8\\text{ B} = 2^{39}\\text{ B}$ [L2A s11]',
+            tone: 'rose',
+          },
+          {
+            label: 'ART Sweep Budget',
+            value: '10–50 iterations',
+            note: 'Full sweep across all rays [L2A s21]',
+            tone: 'amber',
+          },
+          {
+            label: 'Speed vs. FBP',
+            value: '~100× slower',
+            note: 'Trade-off for arbitrary geometry [L2A s22]',
+            tone: 'sky',
+          },
         ],
+        paragraphs: [
+          'Computing $A^{-1}$ directly is impossible because storing $512^4$ 8-byte doubles takes **512 GB**, and noisy overdetermined measurements have no exact intersection point anyway [L2A s11, s15].',
+        ],
+        analogy: {
+          title: 'Noisy X-ray Sudoku fixed one ray at a time',
+          body: 'Picture a CT slice as a Sudoku grid where you know the sum along every row, column, and diagonal—except there are **262,144 voxels** and every ray sum carries X-ray noise. Instead of inverting all equations at once, **ART (Kaczmarz’s method)** starts from an initial guess, checks **one ray** at a time for mismatch $\\delta_k$, and nudges only the voxels touched by that ray proportionally to how far the ray travels through each voxel [L2A s4, s14, s16, s21–s24].',
+        },
         examFocus:
           'When a ray crosses one voxel by $1.15\\,d$ and barely clips another by $0.11\\,d$ [L2A s25], dividing the residual by $\\sum d_{kj}^2$ (NOT $\\sum d_{kj}$) guarantees the updated ray sum matches the measurement $P_k$ identically [L2A s23–s24].',
         sourceTag: '[L2A s4–s25]',
@@ -167,26 +195,105 @@ export const topicAlgebraicReconstructionArt: TopicData = {
             caption: 'Evaluated ray by ray across all angles for 10–50 iterations [L2A s21, s24].',
           },
         ],
+        memoryHook:
+          'Squared-norm sanity check: in $\\delta_{ki} = (\\delta_k / \\mathbf{d}_k^2)\\,d_{ki}$, the denominator MUST be $\\mathbf{d}_k^2 = \\sum d_{kj}^2$. Multiplying by $d_{ki}$ and summing over $i$ cancels $\\sum d_{ki}^2 / \\sum d_{kj}^2 = 1$, forcing the updated ray sum to hit $P_k$ identically [L2A s23–s24].',
         sourceTag: '[L2A s21–s24 · N2 p4–p5]',
       },
       {
         heading: 'Oblique Rays, Sparsity, Calibration & Conical Beams',
+        paragraphs: [
+          'On a $5\\times 5$ grid (25 voxels total), a single $30^\\circ$ parallel ray intersects only **7 voxels** with unequal path lengths—leaving the other 18 entries in that row of $A$ equal to zero [L2A s25–s26]:',
+        ],
+        miniTable: {
+          caption: '30° oblique parallel ray weights across a 5 × 5 voxel grid [L2A s25]',
+          headers: ['Intersected Voxel', 'Path Weight $d_{ki}$', 'Geometric Role'],
+          rows: [
+            ['$\\mu_{31}$', '$1.15\\,d$', 'Full oblique entry across voxel'],
+            ['$\\mu_{32}$', '$0.42\\,d$', 'Partial corner clip'],
+            ['$\\mu_{22}$', '$0.73\\,d$', 'Moderate oblique chord'],
+            ['$\\mu_{23}$', '$1.15\\,d$', 'Full oblique transit'],
+            ['$\\mu_{24}$', '$0.11\\,d$', 'Tiny grazing corner clip'],
+            ['$\\mu_{14}$', '$1.04\\,d$', 'Near-full diagonal transit'],
+            ['$\\mu_{15}$', '$0.96\\,d$', 'Exit transit across top-right voxel'],
+          ],
+        },
         bullets: [
-          '**30° parallel-ray $5\\times 5$ example (`L2A s25`)**: $\\varepsilon = 1.15d\\mu_{31} + 0.42d\\mu_{32} + 0.73d\\mu_{22} + 1.15d\\mu_{23} + 0.11d\\mu_{24} + 1.04d\\mu_{14} + 0.96d\\mu_{15}$.',
-          '**Sparsity & Recalibration (`L2A s26`)**: Matrix $A$ is mostly zeros (sparse, efficient storage), yet encodes scanner geometry factors that require frequent recalibration due to mechanical instabilities.',
+          '**Sparsity & Recalibration (`L2A s26`)**: Matrix $A$ is mostly zeros (sparse, enabling practical storage), yet encodes scanner geometry factors that require frequent recalibration due to mechanical instabilities.',
           '**Finite-thickness conical beams (`L2A s27`)**: Real rays have finite width set by detector pixel size and diverge conically — the **area of ray–voxel overlap** gives a better weight estimate $d_{ki}$ than 1D line length.',
           '**MATLAB ART exercise (`L2A s28`)**: Object $O$ ($N\\times N$) reshaped to $VO$ ($N^2\\times 1$), system matrix $D$ ($R\\times N^2$), forward projection $P = D\\cdot VO$, reconstructed by `VART`.',
         ],
+        clinicalPearl:
+          'Unlike analytical FBP (which requires regular parallel or rebinned fan geometry), ART natively models **arbitrary beam geometries**—including diverging conical beams weighted by ray–voxel overlap area—and compensates measurement/computation errors, at the cost of frequent mechanical recalibration and ~100× slower compute time [L2A s22, s26–s27].',
         sourceTag: '[L2A s25–s28]',
       },
     ],
     formulasAndEdgeCases: [
       {
-        heading: 'Exact Lecture 2×2 & 3×3 Hand Walkthroughs',
+        heading: 'Exact Lecture 2×2 ART Hand Walkthrough (Exact Convergence in 1 Sweep)',
+        paragraphs: [
+          'With vertical sums $[11, 9]$, horizontal sums $[12, 8]$, and diagonal sums $\\searrow = 7$, $\\swarrow = 13$, three sequential projection steps recover the exact $2\\times 2$ ground truth in a single sweep [L2A s13, s16 · T3 p2–p3]:',
+        ],
+        matrixWalkthrough: {
+          title: '2 × 2 ART Voxel Grid Progression [L2A s13, s16 · T3 p2–p3]',
+          grids: [
+            {
+              label: '1. Init from verticals [11, 9]',
+              values: [
+                ['5.5', '4.5'],
+                ['5.5', '4.5'],
+              ],
+              caption: 'Split col sums evenly across 2 rows; horiz sums are [10, 10]',
+            },
+            {
+              label: '2. Horizontal update [12, 8]',
+              values: [
+                ['6.5', '5.5'],
+                ['4.5', '3.5'],
+              ],
+              caption: 'Diff [+2, −2] → add +1 to top row, −1 to bottom row',
+            },
+            {
+              label: '3. Diagonal update (↘ 7, ↙ 13)',
+              values: [
+                ['5', '7'],
+                ['6', '2'],
+              ],
+              caption: '↘ diff −3 (−1.5 each) & ↙ diff +3 (+1.5 each) → exact truth!',
+            },
+          ],
+        },
+        sourceTag: '[L2A s13, s16 · T3 p2–p3]',
+      },
+      {
+        heading: 'Exact Lecture 3×3 ART Grid & Why 10–50 Iterations Are Needed',
+        paragraphs: [
+          'For the $3\\times 3$ lecture grid (horizontal sums $[15, 15, 6]$, vertical sums $[7, 23, 6]$), one full pass across all four projection directions gets close to the truth—but leaves residual errors that require **10–50 sweeps** to converge [L2A s17–s21]:',
+        ],
+        matrixWalkthrough: {
+          title: '3 × 3 Ground Truth vs. After 1 Full ART Sweep [L2A s17–s21]',
+          grids: [
+            {
+              label: 'True Object (3 × 3)',
+              values: [
+                ['2', '9', '4'],
+                ['4', '9', '2'],
+                ['1', '5', '0'],
+              ],
+              caption: 'Row sums [15, 15, 6]; col sums [7, 23, 6]',
+            },
+            {
+              label: 'After Iteration 1 (4 directions)',
+              values: [
+                ['2.21', '8.87', '3.91'],
+                ['4', '9.08', '1.92'],
+                ['1', '4.88', '0.13'],
+              ],
+              caption: 'Close, but needs 10–50 iterations to eliminate residual error [s21]',
+            },
+          ],
+        },
         steps: [
-          '**2×2 Grid (`L2A s13, s16 · T3 p2–p3`)**: True `[[5,7],[6,2]]`, vert `[11,9]`, horiz `[12,8]`, diag `↘ = 7`, `↙ = 13`. Init from verticals → `[[5.5,4.5],[5.5,4.5]]`; horiz diff `[+2,-2]` → add `+1` top / `-1` bottom → `[[6.5,5.5],[4.5,3.5]]`; diag `↘` diff `-3` (`-1.5` each) & `↙` diff `+3` (`+1.5` each) → exact `[[5,7],[6,2]]` in 1 sweep!',
-          '**3×3 Grid (`L2A s17–s21`)**: True `[[2,9,4],[4,9,2],[1,5,0]]`, horiz `[15,15,6]`, vert `[7,23,6]`. After 1 full iteration across all 4 directions (`s21`): `[[2.21,8.87,3.91],[4,9.08,1.92],[1,4.88,0.13]]` — close, proving why **10–50 iterations** are needed.',
-          '**ART vs. FBP (`L2A s22 · N2 p3`)**: Two advantages (any beam geometry + compensates measurement/computation errors); drawback: ~100× slower than FBP and needs regularization.',
+          '**ART vs. FBP trade-off (`L2A s22 · N2 p3`)**: ART delivers two major advantages (works for any beam geometry and compensates measurement/computation errors), but runs **~100× slower than FBP** and requires regularization against noise.',
         ],
         checkWithLecturer:
           'Student notes N2 p1 misread L2A s11 ("≈ 1/4 mill." = 262,144 voxels) as "1.4 million". Always use 512² = 262,144 so 512⁴ × 8 B = 512 GB stays exact [L2A s11].',

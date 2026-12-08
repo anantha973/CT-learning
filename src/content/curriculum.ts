@@ -61,57 +61,115 @@ export const CT_PIPELINE_STAGES: PipelineStageMeta[] = [
   },
 ];
 
-export const TOPIC_ACCENT_STYLES: Record<
-  TopicAccent,
-  { text: string; bgSubtle: string; border: string; bar: string }
-> = {
+export interface TopicAccentStyle {
+  text: string;
+  bgSubtle: string;
+  border: string;
+  bar: string;
+  rail: string;
+  marker: string;
+  badgeBg: string;
+  badgeText: string;
+  activeHeader: string;
+  chipBorder: string;
+}
+
+export const TOPIC_ACCENT_STYLES: Record<TopicAccent, TopicAccentStyle> = {
   sky: {
     text: 'text-sky-700 dark:text-sky-300',
     bgSubtle: 'bg-sky-50/70 dark:bg-sky-950/40',
     border: 'border-sky-200 dark:border-sky-800/70',
     bar: 'bg-sky-600 dark:bg-sky-400',
+    rail: 'border-l-sky-500 dark:border-l-sky-400',
+    marker: 'marker:text-sky-600 dark:marker:text-sky-400',
+    badgeBg: 'bg-sky-100/80 dark:bg-sky-950/75',
+    badgeText: 'text-sky-800 dark:text-sky-200',
+    activeHeader: 'bg-sky-50/55 dark:bg-sky-950/30',
+    chipBorder: 'border-sky-200/90 dark:border-sky-800/70',
   },
   teal: {
     text: 'text-teal-700 dark:text-teal-300',
     bgSubtle: 'bg-teal-50/70 dark:bg-teal-950/40',
     border: 'border-teal-200 dark:border-teal-800/70',
     bar: 'bg-teal-600 dark:bg-teal-400',
+    rail: 'border-l-teal-500 dark:border-l-teal-400',
+    marker: 'marker:text-teal-600 dark:marker:text-teal-400',
+    badgeBg: 'bg-teal-100/80 dark:bg-teal-950/75',
+    badgeText: 'text-teal-800 dark:text-teal-200',
+    activeHeader: 'bg-teal-50/55 dark:bg-teal-950/30',
+    chipBorder: 'border-teal-200/90 dark:border-teal-800/70',
   },
   indigo: {
     text: 'text-indigo-700 dark:text-indigo-300',
     bgSubtle: 'bg-indigo-50/70 dark:bg-indigo-950/40',
     border: 'border-indigo-200 dark:border-indigo-800/70',
     bar: 'bg-indigo-600 dark:bg-indigo-400',
+    rail: 'border-l-indigo-500 dark:border-l-indigo-400',
+    marker: 'marker:text-indigo-600 dark:marker:text-indigo-400',
+    badgeBg: 'bg-indigo-100/80 dark:bg-indigo-950/75',
+    badgeText: 'text-indigo-800 dark:text-indigo-200',
+    activeHeader: 'bg-indigo-50/55 dark:bg-indigo-950/30',
+    chipBorder: 'border-indigo-200/90 dark:border-indigo-800/70',
   },
   emerald: {
     text: 'text-emerald-700 dark:text-emerald-300',
     bgSubtle: 'bg-emerald-50/70 dark:bg-emerald-950/40',
     border: 'border-emerald-200 dark:border-emerald-800/70',
     bar: 'bg-emerald-600 dark:bg-emerald-400',
+    rail: 'border-l-emerald-500 dark:border-l-emerald-400',
+    marker: 'marker:text-emerald-600 dark:marker:text-emerald-400',
+    badgeBg: 'bg-emerald-100/80 dark:bg-emerald-950/75',
+    badgeText: 'text-emerald-800 dark:text-emerald-200',
+    activeHeader: 'bg-emerald-50/55 dark:bg-emerald-950/30',
+    chipBorder: 'border-emerald-200/90 dark:border-emerald-800/70',
   },
   amber: {
     text: 'text-amber-700 dark:text-amber-300',
     bgSubtle: 'bg-amber-50/70 dark:bg-amber-950/40',
     border: 'border-amber-200 dark:border-amber-800/70',
     bar: 'bg-amber-600 dark:bg-amber-400',
+    rail: 'border-l-amber-500 dark:border-l-amber-400',
+    marker: 'marker:text-amber-600 dark:marker:text-amber-400',
+    badgeBg: 'bg-amber-100/80 dark:bg-amber-950/75',
+    badgeText: 'text-amber-800 dark:text-amber-200',
+    activeHeader: 'bg-amber-50/55 dark:bg-amber-950/30',
+    chipBorder: 'border-amber-200/90 dark:border-amber-800/70',
   },
   rose: {
     text: 'text-rose-700 dark:text-rose-300',
     bgSubtle: 'bg-rose-50/70 dark:bg-rose-950/40',
     border: 'border-rose-200 dark:border-rose-800/70',
     bar: 'bg-rose-600 dark:bg-rose-400',
+    rail: 'border-l-rose-500 dark:border-l-rose-400',
+    marker: 'marker:text-rose-600 dark:marker:text-rose-400',
+    badgeBg: 'bg-rose-100/80 dark:bg-rose-950/75',
+    badgeText: 'text-rose-800 dark:text-rose-200',
+    activeHeader: 'bg-rose-50/55 dark:bg-rose-950/30',
+    chipBorder: 'border-rose-200/90 dark:border-rose-800/70',
   },
   violet: {
     text: 'text-violet-700 dark:text-violet-300',
     bgSubtle: 'bg-violet-50/70 dark:bg-violet-950/40',
     border: 'border-violet-200 dark:border-violet-800/70',
     bar: 'bg-violet-600 dark:bg-violet-400',
+    rail: 'border-l-violet-500 dark:border-l-violet-400',
+    marker: 'marker:text-violet-600 dark:marker:text-violet-400',
+    badgeBg: 'bg-violet-100/80 dark:bg-violet-950/75',
+    badgeText: 'text-violet-800 dark:text-violet-200',
+    activeHeader: 'bg-violet-50/55 dark:bg-violet-950/30',
+    chipBorder: 'border-violet-200/90 dark:border-violet-800/70',
   },
   cyan: {
     text: 'text-cyan-700 dark:text-cyan-300',
     bgSubtle: 'bg-cyan-50/70 dark:bg-cyan-950/40',
     border: 'border-cyan-200 dark:border-cyan-800/70',
     bar: 'bg-cyan-600 dark:bg-cyan-400',
+    rail: 'border-l-cyan-500 dark:border-l-cyan-400',
+    marker: 'marker:text-cyan-600 dark:marker:text-cyan-400',
+    badgeBg: 'bg-cyan-100/80 dark:bg-cyan-950/75',
+    badgeText: 'text-cyan-800 dark:text-cyan-200',
+    activeHeader: 'bg-cyan-50/55 dark:bg-cyan-950/30',
+    chipBorder: 'border-cyan-200/90 dark:border-cyan-800/70',
   },
 };
 

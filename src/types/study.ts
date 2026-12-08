@@ -96,6 +96,37 @@ export interface EquationBlock {
   caption?: string;
 }
 
+export type HighlightTone = 'accent' | 'emerald' | 'amber' | 'rose' | 'sky';
+
+export interface ContentAnalogy {
+  title: string;
+  body: string;
+}
+
+export interface ContentMiniTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface ContentHighlightChip {
+  label: string;
+  value: string;
+  note?: string;
+  tone?: HighlightTone;
+}
+
+export interface ContentMatrixGrid {
+  label: string;
+  values: string[][];
+  caption?: string;
+}
+
+export interface ContentMatrixWalkthrough {
+  title: string;
+  grids: ContentMatrixGrid[];
+}
+
 export interface ContentBlock {
   heading: string;
   body?: string;
@@ -106,6 +137,12 @@ export interface ContentBlock {
   sourceTag: string;
   formula?: string;
   formulas?: EquationBlock[];
+  analogy?: ContentAnalogy;
+  clinicalPearl?: string;
+  memoryHook?: string;
+  miniTable?: ContentMiniTable;
+  highlights?: ContentHighlightChip[];
+  matrixWalkthrough?: ContentMatrixWalkthrough;
   examFocus?: string;
   beyondSlides?: boolean;
   beyondSlidesNote?: string;

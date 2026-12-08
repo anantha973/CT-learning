@@ -334,7 +334,7 @@ export function TopicPage({
 
       {/* 3. Core Explanation */}
       {topic.layered ? (
-        <LayeredExplainer data={topic.layered} />
+        <LayeredExplainer data={topic.layered} accent={meta.accent} />
       ) : (
         <ComingNextCard
           id="core-explanation"

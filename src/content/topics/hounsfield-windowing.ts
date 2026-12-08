@@ -123,6 +123,32 @@ export const topicHounsfieldWindowing: TopicData = {
     intuition: [
       {
         heading: 'Why Doctors Use Hounsfield Units Instead of Raw cm⁻¹',
+        highlights: [
+          {
+            label: 'Air (Luft)',
+            value: '−1000 HU',
+            note: 'Ideal $\\mu \\approx 0$ ($-990$ to $-1000$ on s29)',
+            tone: 'sky',
+          },
+          {
+            label: 'Water (Wasser)',
+            value: '0 HU',
+            note: 'Calibration anchor ($-4$ to $+4\\text{ HU}$)',
+            tone: 'accent',
+          },
+          {
+            label: 'Soft Organs',
+            value: '+20 to +70 HU',
+            note: 'Kidney, Pancreas, Blood, Liver',
+            tone: 'emerald',
+          },
+          {
+            label: 'Compact Bone',
+            value: '+250 to >+1000 HU',
+            note: 'Upper scale reaches $+3000\\text{ HU}$ (s28)',
+            tone: 'amber',
+          },
+        ],
         paragraphs: [
           'In physics, linear attenuation $\\mu$ carries units of $\\text{cm}^{-1}$—but its exact numerical value shifts whenever the scanner\'s X-ray tube voltage (photon energy) changes. Even worse, as we saw at $60\\text{ keV}$, Blood ($0.2150$), Brain ($0.2100$), and Water ($0.2030\\text{ cm}^{-1}$) are tiny decimals clustered right on top of each other.',
           'Because the human body is approximately **60% water** and nearly every soft organ sits very close to $\\mu_{\\text{Water}}$, Godfrey Hounsfield anchored CT numbers directly to water ($0\\text{ HU}$) and multiplied the fractional difference by $1000$. Suddenly, a tiny $5\\%$ attenuation increase above water becomes a crisp, readable integer: **$+50\\text{ HU}$**!',
@@ -139,6 +165,8 @@ export const topicHounsfieldWindowing: TopicData = {
             note: 'Chosen because the human body is ~60% water [L1 s27]',
           },
         ],
+        memoryHook:
+          'Two-second sign check: anything less attenuating than water (Air, Lung, Fat) MUST be **negative HU**; anything more attenuating than water (soft organs, Blood, Bone) MUST be **positive HU**—and every $+1\\%$ step above $\\mu_{\\text{Water}}$ equals $+10\\text{ HU}$ [L1 s27–s29].',
         sourceTag: '[L1 s26–s27]',
         examFocus:
           'Check any quick HU calculation with two sanity rules: if $\\mu < \\mu_{\\text{Water}}$ (like Fat, Lung, or Air), HU MUST be negative; if $\\mu > \\mu_{\\text{Water}}$ (soft organs, Blood, Bone), HU MUST be positive.',
@@ -147,8 +175,13 @@ export const topicHounsfieldWindowing: TopicData = {
         heading: 'Why Windowing Is Like Zooming a Magnifying Glass onto Grayscale',
         paragraphs: [
           'A reconstructed CT slice stores numbers spanning from **$-1000\\text{ HU}$ (Air)** to **$+1000\\text{–}3000\\text{ HU}$ (Compact Bone)**—more than 2,000 distinct steps. Standard displays render only 256 shades of gray (and the human eye resolves far fewer simultaneously).',
-          'If you spread all $2000+\\text{ HU}$ linearly across black to white, the entire $20\\text{–}70\\text{ HU}$ soft-organ band (Kidney, Pancreas, Blood, Liver) gets squashed into roughly **6 gray steps**—appearing as a uniform, unreadable gray blob. **Windowing** (*Fensterung*) zooms the entire black-to-white display scale onto a chosen diagnostic slice such as **$0\\text{–}80\\text{ HU}$**, making those four organs pop apart effortlessly.',
         ],
+        analogy: {
+          title: 'A grayscale magnifying glass over a 2,000-step scale',
+          body: 'Spreading all $2000+\\text{ HU}$ linearly from black to white squashes the entire $20\\text{–}70\\text{ HU}$ soft-organ band (Kidney, Pancreas, Blood, Liver) into roughly **6 gray steps**—an unreadable uniform gray blob. **Windowing** (*Fensterung*) clamps everything below the window to pure black and above it to pure white, stretching a chosen slice like **$0\\text{–}80\\text{ HU}$** across all $256$ monitor shades [L1 s29].',
+        },
+        clinicalPearl:
+          'Radiologists toggle window presets continuously on the exact same reconstructed CT scan: a narrow **$0\\text{–}80\\text{ HU}$** abdominal window separates Kidney ($20\\text{–}40$), Pancreas ($30\\text{–}50$), Blood ($50\\text{–}60$), and Liver ($50\\text{–}70$), whereas lung or bone windows intentionally trade soft-tissue contrast to inspect air-filled alveoli ($-550$ to $-950\\text{ HU}$) or cortical bone ($+250$ to $>+1000\\text{ HU}$) [L1 s28–s29].',
         sourceTag: '[L1 s29]',
       },
     ],
@@ -156,15 +189,26 @@ export const topicHounsfieldWindowing: TopicData = {
       {
         heading: 'Complete Anatomical HU Reference Table (English & German)',
         paragraphs: [
-          'Lecture 1 slides 28 and 29 provide both a wide anatomical bar chart and a zoomed diagnostic window scale in English and German. Memorize the anchor landmarks and organ ordering:',
+          'Lecture 1 slides 28 and 29 pair a full-range anatomical bar chart with a zoomed $0\\text{–}80\\text{ HU}$ diagnostic scale in English and German. Memorize the exact anchor landmarks and soft-organ ordering:',
         ],
+        miniTable: {
+          caption: 'Anatomical CT numbers from Lecture 1 slides 28–29 (EN & DE)',
+          headers: ['Tissue (EN)', 'German (DE)', 'HU Range', 'Diagnostic Note'],
+          rows: [
+            ['Air', 'Luft', '$-990$ to $-1000$', 'Ideal $\\mu = 0 \\implies -1000\\text{ HU}$ [s29]'],
+            ['Lung', 'Lunge', '$-550$ to $-950$', 'Air-filled alveoli lower mean $\\rho$ [s29]'],
+            ['Fat', 'Fett', '$-80$ to $-100$', 's28 bar extends toward $-200$; Mamma $\\approx -50$ to $-100$ [s28–s29]'],
+            ['Water', 'Wasser', '$0$ ($-4$ to $+4$)', 'Primary scanner calibration anchor [s27, s29]'],
+            ['Kidney', 'Niere', '$+20$ to $+40$', 'Lowest of the four zoomed s29 organs [s29]'],
+            ['Pancreas', 'Pankreas', '$+30$ to $+50$', 'Overlaps Heart ($30\\text{–}50$) & Tumor ($30\\text{–}55$) on s28 [s28–s29]'],
+            ['Blood', 'Blut', '$+50$ to $+60$', 'Matches $60\\text{ keV}$ check ($+59.1\\text{ HU}$) [s26, s29]'],
+            ['Liver', 'Leber', '$+50$ to $+70$', 'Highest of the four zoomed s29 organs [s29]'],
+            ['Spongy bone', 'spongiöser Knochen', '$+50$ to $+200$', 'Trabecular bone interior [s29]'],
+            ['Compact bone', 'kompakter Knochen', '$+250$ to $>+1000$', 'Broken upper axis reaches $+3000\\text{ HU}$ on s28 [s28–s29]'],
+          ],
+        },
         bullets: [
-          '**Air (*Luft*)**: $-990$ to $-1000\\text{ HU}$ (ideal $\\mu = 0 \\implies -1000\\text{ HU}$).',
-          '**Lung (*Lunge*)**: $-550$ to $-950\\text{ HU}$ (s29; air-filled alveoli lower average density dramatically).',
-          '**Fat (*Fett*)**: $-80$ to $-100\\text{ HU}$ (s29; s28 bar extends toward $-200\\text{ HU}$; Mamma / breast tissue $\\approx -50$ to $-100\\text{ HU}$).',
-          '**Water (*Wasser*)**: $0\\text{ HU}$ ($-4$ to $+4\\text{ HU}$ calibration band on s29).',
-          '**Soft Abdominal Organs (zoomed $0\\text{–}80\\text{ HU}$ window on s29)**: **Kidney (*Niere*)** $20\\text{–}40\\text{ HU}$, **Pancreas (*Pankreas*)** $30\\text{–}50\\text{ HU}$, **Blood (*Blut*)** $50\\text{–}60\\text{ HU}$, **Liver (*Leber*)** $50\\text{–}70\\text{ HU}$. Slide 28 additionally shows **Bladder (*Blase*)** $\\sim 20\\text{–}35$, **Colon (*Darm*)** $\\sim 15\\text{–}30$, **Adrenal (*Nebenniere*)** $\\sim 20\\text{–}30$, **Heart (*Herz*)** $\\sim 30\\text{–}50$, **Spleen (*Milz*)** $\\sim 40\\text{–}50$, and **Tumor** $\\sim 30\\text{–}55\\text{ HU}$.',
-          '**Bone (*Knochen*)**: **Spongy bone (*spongiöser Knochen*)** $+50$ to $+200\\text{ HU}$; **Compact bone (*kompakter Knochen*)** $+250$ to $>+1000\\text{ HU}$ (broken upper axis on s28 reaches $+3000\\text{ HU}$).',
+          '**Additional s28 soft-tissue markers**: **Colon (*Darm*)** $\\sim 15\\text{–}30\\text{ HU}$, **Adrenal (*Nebenniere*)** $\\sim 20\\text{–}30\\text{ HU}$, **Bladder (*Blase*)** $\\sim 20\\text{–}35\\text{ HU}$, **Heart (*Herz*)** $\\sim 30\\text{–}50\\text{ HU}$, **Tumor** $\\sim 30\\text{–}55\\text{ HU}$, and **Spleen (*Milz*)** $\\sim 40\\text{–}50\\text{ HU}$.',
         ],
         sourceTag: '[L1 s28–s29]',
         checkWithLecturer:
@@ -181,6 +225,8 @@ export const topicHounsfieldWindowing: TopicData = {
           '**Low-Density Tissues**: Tissues with low physical density (such as air-filled lung or lipid-rich fat) attenuate X-rays less than water, producing negative HU values displayed as dark/black shades.',
           '**Display Mapping**: Brightness on screen is not raw transmitted photon count—it is the **windowed mapping** of each voxel\'s HU value onto the monitor grayscale.',
         ],
+        clinicalPearl:
+          'Bright pixels on a CT image always represent **high X-ray attenuation** (dense or high-$Z$ structures like calcium-rich bone or metal), never high transmitted photon count. Air and lung transmit the most photons yet appear darkest because their local $\\mu$ is lowest [L1 s21, s27–s29 · T3 p3].',
         sourceTag: '[L1 s21, s27–s29 · T3 p3]',
         examFocus:
           'For Tutorial 3 Exercise 2(c), explicitly link all three levels: voxel gray level → windowed Hounsfield Unit (HU) → local attenuation coefficient $\\mu(E, \\rho, Z)$ driven by tissue density $\\rho$ and atomic number $Z$.',
@@ -189,6 +235,26 @@ export const topicHounsfieldWindowing: TopicData = {
     formulasAndEdgeCases: [
       {
         heading: 'Hounsfield Equation, 60 keV Cross-Check & Windowing Transfer Ramp',
+        highlights: [
+          {
+            label: '60 keV Blood Check',
+            value: '+59.1 HU',
+            note: 'Matches $50\\text{–}60\\text{ HU}$ [L1 s26, s29]',
+            tone: 'rose',
+          },
+          {
+            label: '60 keV Fat Check',
+            value: '−88.7 HU',
+            note: 'Matches $-80$ to $-100\\text{ HU}$ [L1 s26, s29]',
+            tone: 'amber',
+          },
+          {
+            label: 'Slide 29 Soft Window',
+            value: 'C = 40, W = 80 HU',
+            note: 'Spans $[0, 80]\\text{ HU}$ across grayscale',
+            tone: 'accent',
+          },
+        ],
         paragraphs: [
           'Apply the Hounsfield equation directly to the 60 keV tissue values from slide 26 to verify the consistency of Lecture 1\'s numbers:',
         ],
