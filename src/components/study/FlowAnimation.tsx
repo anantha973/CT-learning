@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Pause, Play, RotateCcw, StepForward } from 'lucide-react';
 import type { FlowStep } from '../../types/study';
+import { RichText } from './MathFormula';
 
 interface FlowAnimationProps {
   title: string;
@@ -73,7 +74,7 @@ export function FlowAnimation({
             id="diagram-flow-heading"
             className="text-lg font-semibold text-slate-900 dark:text-slate-100"
           >
-            {title}
+            <RichText text={title} />
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
             Step {Math.min(activeIndex + 1, steps.length)} of {steps.length} · Use ← / → or
@@ -155,7 +156,7 @@ export function FlowAnimation({
                     )}
                   </div>
                   <p className="mt-1 text-xs font-semibold leading-snug text-slate-900 dark:text-slate-100">
-                    {step.title}
+                    <RichText text={step.title} />
                   </p>
                 </button>
               </li>
@@ -166,9 +167,9 @@ export function FlowAnimation({
         {currentStep && (
           <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-3.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             <span className="font-semibold text-slate-900 dark:text-slate-100">
-              {currentStep.title}:{' '}
+              <RichText text={currentStep.title} />:{' '}
             </span>
-            {currentStep.description}
+            <RichText text={currentStep.description} />
           </div>
         )}
       </div>
@@ -181,7 +182,7 @@ export function FlowAnimation({
                 What to notice
               </p>
               <p className="mt-1 text-slate-800 dark:text-slate-200 leading-relaxed">
-                {whatToNotice}
+                <RichText text={whatToNotice} />
               </p>
             </div>
           )}
@@ -191,7 +192,7 @@ export function FlowAnimation({
                 What this teaches for the exam
               </p>
               <p className="mt-1 text-slate-800 dark:text-slate-200 leading-relaxed">
-                {examTakeaway}
+                <RichText text={examTakeaway} />
               </p>
             </div>
           )}

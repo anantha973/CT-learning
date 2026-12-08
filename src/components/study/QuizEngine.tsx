@@ -307,7 +307,9 @@ function QuestionCard({
       {q.type === 'fill-term' && (
         <div className="space-y-1.5">
           {q.hint && (
-            <p className="text-xs text-slate-500 dark:text-slate-400">Hint: {q.hint}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Hint: <RichText text={q.hint} />
+            </p>
           )}
           <input
             type="text"
@@ -342,7 +344,9 @@ function QuestionCard({
                   <span className="font-mono text-xs text-slate-500 tabular-nums">
                     {sIdx + 1}.
                   </span>
-                  <span>{step}</span>
+                  <span>
+                    <RichText text={step} />
+                  </span>
                 </div>
                 {!submitted && (
                   <div className="flex items-center gap-1 shrink-0">
@@ -388,7 +392,7 @@ function QuestionCard({
                 }`}
               >
                 <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
-                  {pair.left}
+                  <RichText text={pair.left} />
                 </span>
                 <select
                   disabled={submitted}
@@ -460,13 +464,23 @@ function QuestionCard({
                 {q.type === 'fill-term' && !isCorrect && (
                   <p className="text-xs text-slate-600 dark:text-slate-400">
                     <span className="font-semibold">Accepted terms: </span>
-                    {q.acceptedAnswers.join(' / ')}
+                    {q.acceptedAnswers.map((ans, idx) => (
+                      <span key={idx}>
+                        {idx > 0 && ' / '}
+                        <RichText text={ans} />
+                      </span>
+                    ))}
                   </p>
                 )}
                 {q.type === 'order-steps' && !isCorrect && (
                   <p className="text-xs text-slate-600 dark:text-slate-400">
                     <span className="font-semibold">Correct order: </span>
-                    {q.correctOrder.join(' → ')}
+                    {q.correctOrder.map((step, idx) => (
+                      <span key={idx}>
+                        {idx > 0 && ' → '}
+                        <RichText text={step} />
+                      </span>
+                    ))}
                   </p>
                 )}
                 {reviewState && (

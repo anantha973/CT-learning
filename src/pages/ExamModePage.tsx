@@ -1153,20 +1153,30 @@ export function ExamModePage({
                   {!correct && q.type === 'fill-term' && (
                     <p className="text-xs text-slate-700 dark:text-slate-300">
                       <span className="font-semibold">Accepted answers: </span>
-                      {q.acceptedAnswers.join(' / ')}
+                      {q.acceptedAnswers.map((ans, i) => (
+                        <span key={i}>
+                          {i > 0 && ' / '}
+                          <RichText text={ans} />
+                        </span>
+                      ))}
                     </p>
                   )}
                   {!correct && q.type === 'order-steps' && (
                     <p className="text-xs text-slate-700 dark:text-slate-300">
                       <span className="font-semibold">Correct order: </span>
-                      {q.correctOrder.join(' → ')}
+                      {q.correctOrder.map((step, i) => (
+                        <span key={i}>
+                          {i > 0 && ' → '}
+                          <RichText text={step} />
+                        </span>
+                      ))}
                     </p>
                   )}
                   {!correct && q.type === 'match-pairs' && (
                     <ul className="text-xs text-slate-700 dark:text-slate-300 list-disc pl-5 space-y-0.5">
                       {q.pairs.map((p, i) => (
                         <li key={i}>
-                          <RichText text={p.left} /> → {p.right}
+                          <RichText text={p.left} /> → <RichText text={p.right} />
                         </li>
                       ))}
                     </ul>

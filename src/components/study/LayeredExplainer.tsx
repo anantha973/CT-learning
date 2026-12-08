@@ -50,7 +50,7 @@ function BlockList({ blocks }: { blocks: ContentBlock[] }) {
             {/* Block header + inline source tag */}
             <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800/80">
               <h4 className="text-[16px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-                {block.heading}
+                <RichText text={block.heading} />
               </h4>
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                 {block.beyondSlides && (
@@ -89,7 +89,7 @@ function BlockList({ blocks }: { blocks: ContentBlock[] }) {
                   {block.keyTerms.map((kt, ktIdx) => (
                     <div key={ktIdx} className="text-sm leading-snug">
                       <dt className="inline font-semibold text-slate-900 dark:text-slate-100">
-                        {kt.term}
+                        <RichText text={kt.term} />
                         {kt.germanTerm && (
                           <span className="font-normal text-sky-700 dark:text-sky-400">
                             {' '}
@@ -152,7 +152,7 @@ function BlockList({ blocks }: { blocks: ContentBlock[] }) {
                   >
                     {eq.label && (
                       <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                        {eq.label}
+                        <RichText text={eq.label} />
                       </div>
                     )}
                     <MathFormula latex={eq.latex} displayMode />

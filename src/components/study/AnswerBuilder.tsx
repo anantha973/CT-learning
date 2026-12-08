@@ -13,44 +13,70 @@ type AnswerLength = 'oneSentence' | 'fiveLines' | 'fullParagraph';
 
 function StructuredAnswerBody({ text }: { text: string }) {
   const lines = text.split('\n').filter((line) => line.trim().length > 0);
-  const isList = lines.length > 1 && lines.every((l) => /^(\d+\.|[-•])\s+/.test(l.trim()));
+  const blocks: { kind: 'ol' | 'ul' | 'p'; items: string[] }[] = [];
 
-  if (isList) {
-    const ordered = /^\d+\./.test(lines[0].trim());
-    if (ordered) {
-      return (
-        <ol className="space-y-1.5 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 max-w-[70ch]">
-          {lines.map((line, i) => (
-            <li key={i} className="flex items-baseline gap-2.5">
-              <span className="font-mono text-xs font-semibold text-sky-700 dark:text-sky-400 tabular-nums shrink-0">
-                {String(i + 1).padStart(2, '0')}.
-              </span>
-              <span>
-                <RichText text={line.trim().replace(/^\d+\.\s*/, '')} />
-              </span>
-            </li>
-          ))}
-        </ol>
-      );
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const content = trimmed.replace(/^\d+\.\s+/, '');
+      const last = blocks[blocks.length - 1];
+      if (last?.kind === 'ol') last.items.push(content);
+      else blocks.push({ kind: 'ol', items: [content] });
+    } else if (/^[-•]\s+/.test(trimmed)) {
+      const content = trimmed.replace(/^[-•]\s+/, '');
+      const last = blocks[blocks.length - 1];
+      if (last?.kind === 'ul') last.items.push(content);
+      else blocks.push({ kind: 'ul', items: [content] });
+    } else {
+      const last = blocks[blocks.length - 1];
+      if (last?.kind === 'p') last.items.push(trimmed);
+      else blocks.push({ kind: 'p', items: [trimmed] });
     }
-    return (
-      <ul className="space-y-1.5 pl-5 list-disc marker:text-sky-600 dark:marker:text-sky-400 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 max-w-[70ch]">
-        {lines.map((line, i) => (
-          <li key={i}>
-            <RichText text={line.trim().replace(/^[-•]\s*/, '')} />
-          </li>
-        ))}
-      </ul>
-    );
   }
 
   return (
-    <div className="space-y-2 text-[15px] leading-[1.7] text-slate-800 dark:text-slate-200 max-w-[70ch]">
-      {lines.map((line, i) => (
-        <p key={i}>
-          <RichText text={line} />
-        </p>
-      ))}
+    <div className="space-y-2.5 text-[15px] leading-[1.7] text-slate-800 dark:text-slate-200 max-w-[70ch]">
+      {blocks.map((block, bIdx) => {
+        if (block.kind === 'ol') {
+          return (
+            <ol key={bIdx} className="space-y-1.5 leading-relaxed">
+              {block.items.map((item, i) => (
+                <li key={i} className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-xs font-semibold text-sky-700 dark:text-sky-400 tabular-nums shrink-0">
+                    {String(i + 1).padStart(2, '0')}.
+                  </span>
+                  <span>
+                    <RichText text={item} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          );
+        }
+        if (block.kind === 'ul') {
+          return (
+            <ul
+              key={bIdx}
+              className="space-y-1.5 pl-5 list-disc marker:text-sky-600 dark:marker:text-sky-400 leading-relaxed"
+            >
+              {block.items.map((item, i) => (
+                <li key={i}>
+                  <RichText text={item} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <div key={bIdx} className="space-y-2">
+            {block.items.map((line, i) => (
+              <p key={i}>
+                <RichText text={line} />
+              </p>
+            ))}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -198,7 +224,7 @@ export function AnswerBuilder({ items, drafts, onSaveDraft }: AnswerBuilderProps
                             }`}
                           >
                             {hit && <Check className="h-3 w-3" aria-hidden="true" />}
-                            <span>{term}</span>
+                            <RichText text={term} />
                           </span>
                         );
                       })}

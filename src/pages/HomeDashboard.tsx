@@ -13,6 +13,7 @@ import {
   TOPICS_META,
 } from '../content/curriculum';
 import { CtPipelineDiagram } from '../components/study/CtPipelineDiagram';
+import { RichText } from '../components/study/MathFormula';
 import { navigateTo } from '../lib/router';
 import {
   computeNextRecommendedAction,
@@ -204,10 +205,10 @@ export function HomeDashboard({ store, dueCount }: HomeDashboardProps) {
 
                   <div>
                     <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                      {topic.title}
+                      <RichText text={topic.title} />
                     </h3>
                     <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                      {topic.goal}
+                      <RichText text={topic.goal} />
                     </p>
                   </div>
 

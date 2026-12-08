@@ -179,10 +179,10 @@ export function TopicPage({
         </div>
 
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-          {meta.title}
+          <RichText text={meta.title} />
         </h1>
         <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl">
-          {meta.goal}
+          <RichText text={meta.goal} />
         </p>
 
         {/* Per-topic completion & confidence controls */}
@@ -590,10 +590,10 @@ export function TopicPage({
                         <span className="font-mono text-xs text-sky-700 dark:text-sky-400 mr-1.5">
                           {String(pre.order).padStart(2, '0')}.
                         </span>
-                        {pre.title}
+                        <RichText text={pre.title} />
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
-                        {pre.goal}
+                        <RichText text={pre.goal} />
                       </p>
                     </button>
                   </li>
@@ -624,10 +624,10 @@ export function TopicPage({
                         <span className="font-mono text-xs text-sky-700 dark:text-sky-400 mr-1.5">
                           {String(dep.order).padStart(2, '0')}.
                         </span>
-                        {dep.title}
+                        <RichText text={dep.title} />
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
-                        {dep.goal}
+                        <RichText text={dep.goal} />
                       </p>
                     </button>
                   </li>

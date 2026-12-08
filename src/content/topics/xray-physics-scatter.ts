@@ -123,7 +123,7 @@ export const topicXrayPhysicsScatter: TopicData = {
         heading: 'X-Rays as Tiny High-Energy Bullets (Photons)',
         paragraphs: [
           'Although X-rays sit on the same electromagnetic spectrum as visible light and radio waves, their frequencies are so high ($10^5\\text{–}10^{10}\\text{ GHz}$) and wavelengths so tiny ($3 \\times 10^{-8}$ to $3 \\times 10^{-11}\\text{ m}$) that they usually behave less like gentle ripples and more like discrete energy packets called **photons**.',
-          'Each photon carries energy $E = hf$. Because an X-ray tube emits a broad **polychromatic spectrum** rather than a single energy, every beam contains both **soft X-rays** ($\sim 15\text{–}60\text{ keV}$, easily stopped in shallow tissue—mostly filtered out before reaching the patient except in specialized exams like mammography) and **hard X-rays** ($\sim 60\text{–}150\text{ keV}$, penetrating deep enough to reach the detector).',
+          'Each photon carries energy $E = hf$. Because an X-ray tube emits a broad **polychromatic spectrum** rather than a single energy, every beam contains both **soft X-rays** ($\\sim 15\\text{–}60\\text{ keV}$, easily stopped in shallow tissue—mostly filtered out before reaching the patient except in specialized exams like mammography) and **hard X-rays** ($\\sim 60\\text{–}150\\text{ keV}$, penetrating deep enough to reach the detector).',
         ],
         keyTerms: [
           {

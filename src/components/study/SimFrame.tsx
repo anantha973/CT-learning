@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { RichText } from './MathFormula';
 
 interface SimFrameProps {
   title: string;
@@ -32,7 +33,7 @@ export function SimFrame({
             id="interactive-sim-heading"
             className="text-lg font-semibold text-slate-900 dark:text-slate-100"
           >
-            {title}
+            <RichText text={title} />
           </h2>
           <div className="mt-0.5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             {beyondSlides && (
@@ -67,7 +68,7 @@ export function SimFrame({
             What to notice
           </p>
           <p className="mt-1 text-slate-800 dark:text-slate-200 leading-relaxed">
-            {whatToNotice}
+            <RichText text={whatToNotice} />
           </p>
         </div>
         <div>
@@ -75,7 +76,7 @@ export function SimFrame({
             What this teaches for the exam
           </p>
           <p className="mt-1 text-slate-800 dark:text-slate-200 leading-relaxed">
-            {examTakeaway}
+            <RichText text={examTakeaway} />
           </p>
         </div>
       </div>
