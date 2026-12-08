@@ -163,55 +163,15 @@ export function HomeDashboard({ store, dueCount }: HomeDashboardProps) {
         </div>
 
         {orderedTopics.length === 0 ? (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-3">
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Awaiting Unlocked OvGU Lecture PDFs
+              No syllabus topics registered
             </h3>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-              No lecture PDFs were received in the environment (password-protected PDFs
-              cannot be decrypted automatically by the chat attachment loader). Per{' '}
-              <span className="font-mono text-xs">STUDY_SPEC.md</span>, no syllabus
-              topics, slide tags, or physics definitions have been invented without
-              reading your actual lecture slides.
+              Register verified OvGU lecture topics under{' '}
+              <code className="font-mono text-xs">src/content/topics/</code> to populate
+              the learning graph.
             </p>
-            <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-              <p className="font-semibold text-slate-900 dark:text-slate-100">
-                How to unlock and upload your slides in under a minute
-              </p>
-              <ol className="list-decimal list-inside space-y-1 text-sm">
-                <li>
-                  On macOS: open each PDF in Preview with password{' '}
-                  <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">
-                    ct-gr2627
-                  </code>
-                  , then choose File → Export as PDF (leave encryption unchecked).
-                </li>
-                <li>
-                  Or in Terminal:{' '}
-                  <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">
-                    qpdf --password=ct-gr2627 --decrypt lecture.pdf lecture-unlocked.pdf
-                  </code>
-                </li>
-                <li>
-                  Upload the unlocked PDFs in the next chat message — every slide,
-                  appendix, concept, source tag, and topic stub will be generated
-                  directly from them.
-                </li>
-              </ol>
-            </div>
-            <div className="pt-1 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigateTo({ name: 'visual-engine' })}
-                className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/50 transition-colors whitespace-nowrap"
-              >
-                <span>Open FBP Diagram &amp; Sinogram MicroSim</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
-                Deterministic math engine ready — binds to OvGU slide tags upon PDF upload
-              </span>
-            </div>
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">

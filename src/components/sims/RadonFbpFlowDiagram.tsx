@@ -3,33 +3,38 @@ import type { FlowStep } from '../../types/study';
 export const FBP_FLOW_STEPS: FlowStep[] = [
   {
     id: 'fbp-step-1',
-    title: 'Object & Ray Geometry',
+    title: 'Object & Hessian Ray Geometry',
     description:
-      'Parallel X-ray beams pass through the 2D attenuation map μ(x, y) at projection angle θ. Each ray is indexed by its signed perpendicular offset s from the isocenter.',
+      'Parallel X-rays cross the 2D attenuation map μ(x, y) at angle Θ ∈ [0°, 180°]. Each ray is uniquely indexed in Hessian normal form r·e = x cos Θ + y sin Θ = s.',
+    sourceTag: '[L2B s7–s9]',
   },
   {
     id: 'fbp-step-2',
     title: 'Line Integral (Radon)',
     description:
-      'After log-normalizing the Beer-Lambert intensity I(s, θ)/I₀, each detector channel yields one line integral p(s, θ) = ∫ μ(x, y) dl along that ray path.',
+      'From Lambert-Beer law Ie = I₀ exp(-∫ μ(x) dx), each ray yields one extinction line integral p(Θ, s) = ∫ f(x, y) δ(x cos Θ + y sin Θ - s) dx dy.',
+    sourceTag: '[L2B s3, s8, s18]',
   },
   {
     id: 'fbp-step-3',
     title: 'Sinogram Stacking',
     description:
-      'Stacking all 1D projection profiles p(s, θ) across angles θ ∈ [0°, 180°) forms the 2D sinogram. An off-center object at (x₀, y₀) traces a sinusoid s(θ) = x₀ cos θ + y₀ sin θ.',
+      'Plotting all line integrals p_Θ(s) for Θ ∈ [0°, 180°] forms the 2D sinogram. A single off-center ball traces a sinusoidal curve s(Θ) = x₀ cos Θ + y₀ sin Θ.',
+    sourceTag: '[L2B s10–s16]',
   },
   {
     id: 'fbp-step-4',
-    title: '1D Frequency Filtering',
+    title: '1D |w| Ramp Filtering',
     description:
-      'Simple backprojection oversamples low spatial frequencies near the Fourier origin, causing a 1/r blur. Multiplying each 1D projection spectrum P(k, θ) by a ramp filter |k| (optionally windowed) compensates for this.',
+      'Polar coordinate substitution in the 2D inverse Fourier transform yields the Jacobian factor |w|. Multiplying P_Θ(w) by |w| (or convolving p_Θ(s) with h(s)) introduces negative side-lobes; Ram-Lak and Shepp-Logan cut off |w| at w_max = 1/(2ΔS).',
+    sourceTag: '[L2B s30–s33, s46–s50]',
   },
   {
     id: 'fbp-step-5',
     title: 'Filtered Backprojection',
     description:
-      'Smearing the filtered projections p̃(s, θ) back across the image grid at each angle θ cancels out-of-object streaks (via negative filter side-lobes) and recovers the sharp cross-section μ̂(x, y).',
+      'Smearing the filtered projections p̃_Θ(s) across all angles Θ ∈ [0, π] cancels the 1/r point image function (PBF) blur via negative lobes and reconstructs f(x, y).',
+    sourceTag: '[L2B s34–s44]',
   },
 ];
 

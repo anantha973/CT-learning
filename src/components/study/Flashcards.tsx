@@ -7,6 +7,7 @@ import type {
 } from '../../types/study';
 import { todayIsoDate } from '../../lib/spacedRepetition';
 import { ConfidencePicker } from './ConfidencePicker';
+import { RichText } from './MathFormula';
 
 interface FlashcardsProps {
   concepts: Concept[];
@@ -197,7 +198,7 @@ export function Flashcards({
             {!flipped ? (
               <div>
                 <p className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-                  {card.name}
+                  <RichText text={card.name} />
                 </p>
                 {card.germanTerm && (
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -208,7 +209,7 @@ export function Flashcards({
             ) : (
               <div className="space-y-2">
                 <p className="text-base leading-relaxed text-slate-800 dark:text-slate-200">
-                  {card.definition}
+                  <RichText text={card.definition} />
                 </p>
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                   {card.sourceTags.join(' · ')}

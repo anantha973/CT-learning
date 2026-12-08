@@ -21,7 +21,6 @@ import { SourceCoveragePage } from './pages/SourceCoveragePage';
 import { StudyPlanPage } from './pages/StudyPlanPage';
 import { TodayReviewPage } from './pages/TodayReviewPage';
 import { TopicPage } from './pages/TopicPage';
-import { VisualEnginePreviewPage } from './pages/VisualEnginePreviewPage';
 import type {
   AppRoute,
   ConfidenceRating,
@@ -183,7 +182,6 @@ export default function App() {
         {route.name === 'glossary' && <GlossaryPage />}
         {route.name === 'formulas' && <FormulaSheetPage />}
         {route.name === 'search' && <SearchPage />}
-        {route.name === 'visual-engine' && <VisualEnginePreviewPage />}
       </AppShell>
 
       <ProgressTransferModal

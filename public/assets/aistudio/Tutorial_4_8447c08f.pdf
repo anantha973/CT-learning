@@ -1,0 +1,29 @@
+	    
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+        <link rel="stylesheet" type="text/css" href="/ovgu.css">
+    </head>
+  	
+    <body>
+        <main class="main">
+            <header>
+		<img class="main-logo" src="/logo.png" alt="logo" />
+            </header>
+            
+            <section>
+                <h1>Web login service for members of Otto von Guericke University Magdeburg - Stale Request</h1>
+                <p><p>You may be seeing this page because you used the Back button while browsing a secure web site or application. Alternatively, you may have mistakenly bookmarked the web login form instead of the actual web site you wanted to bookmark or used a link created by somebody else who made the same mistake.</p> <br/> <p>Left unchecked, this can cause errors on some browsers or result in you returning to the web site you tried to leave, so this page is presented instead.</p></p>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="cc">
+                <p><strong>&copy; OVGU Magdeburg 2026 | <a style="color:#7a003f;" title="Imprint" href="https://www.ovgu.de/Impressum.html" target="_blank">Impressum</a></strong></p>
+            </div>
+        </footer>
+    </body>
+</html>

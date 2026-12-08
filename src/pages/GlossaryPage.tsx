@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { GLOSSARY_ENTRIES } from '../content/glossary';
 import { getTopicMeta } from '../content/curriculum';
 import { navigateTo } from '../lib/router';
+import { RichText } from '../components/study/MathFormula';
 
 export function GlossaryPage() {
   const [filter, setFilter] = useState('');
@@ -88,7 +89,7 @@ export function GlossaryPage() {
                     </div>
                   </div>
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    {entry.definition}
+                    <RichText text={entry.definition} />
                   </p>
                 </article>
               );

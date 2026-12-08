@@ -84,12 +84,31 @@ export interface SkimBoxData {
   mustRemember: SkimBullet[]; // 3 must-remember facts
 }
 
+export interface KeyTermNote {
+  term: string;
+  germanTerm?: string;
+  note?: string;
+}
+
+export interface EquationBlock {
+  label?: string;
+  latex: string;
+  caption?: string;
+}
+
 export interface ContentBlock {
   heading: string;
-  body: string;
+  body?: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  steps?: string[];
+  keyTerms?: KeyTermNote[];
   sourceTag: string;
   formula?: string;
+  formulas?: EquationBlock[];
+  examFocus?: string;
   beyondSlides?: boolean;
+  beyondSlidesNote?: string;
   checkWithLecturer?: string;
 }
 
@@ -280,5 +299,4 @@ export type AppRoute =
   | { name: 'coverage' }
   | { name: 'glossary' }
   | { name: 'formulas' }
-  | { name: 'search' }
-  | { name: 'visual-engine' };
+  | { name: 'search' };

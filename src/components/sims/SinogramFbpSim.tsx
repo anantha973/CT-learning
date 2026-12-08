@@ -3,7 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { SimFrame } from '../study/SimFrame';
 
 type PhantomId = 'pin' | 'dual' | 'head';
-type FilterMode = 'unfiltered' | 'ram-lak' | 'hamming';
+type FilterMode = 'unfiltered' | 'ram-lak' | 'shepp-logan' | 'hamming';
 
 const GRID_SIZE = 64;
 const DETECTOR_BINS = 64;
@@ -154,7 +154,10 @@ function filterSinogram(
     const freq = k <= half ? k : m - k;
     const normFreq = freq / half; // 0..1
     let w = normFreq;
-    if (mode === 'hamming') {
+    if (mode === 'shepp-logan' && normFreq > 0) {
+      const arg = (Math.PI * normFreq) / 2;
+      w = normFreq * Math.abs(Math.sin(arg) / arg);
+    } else if (mode === 'hamming') {
       w = normFreq * (0.54 + 0.46 * Math.cos(Math.PI * normFreq));
     }
     weights[k] = w;
@@ -319,7 +322,7 @@ interface SinogramFbpSimProps {
 }
 
 export function SinogramFbpSim({
-  sourceTag = 'Mathematical engine · Slide tag pending unlocked PDFs',
+  sourceTag = '[L2B s10–s16, s33–s52]',
 }: SinogramFbpSimProps) {
   const [phantomPreset, setPhantomPreset] = useState<PhantomId>('pin');
   const [numAngles, setNumAngles] = useState<(typeof VIEW_OPTIONS)[number]>(36);
@@ -452,19 +455,22 @@ export function SinogramFbpSim({
       )}°), severe view-undersampling streaks radiate outward even with ramp filtering.`;
     }
     if (noiseEnabled && filterMode === 'ram-lak') {
-      return 'Pure Ram-Lak |k| filtering gives sharp edges but amplifies high-frequency quantum noise; switch to Hamming Window to see the noise-vs-sharpness trade-off.';
+      return 'Pure Ram-Lak |w|·rect(2aw) gives sharp edges but amplifies high-frequency noise [L2B s46–s47]; switch to Shepp-Logan or Soft Low-Pass to observe noise suppression.';
+    }
+    if (noiseEnabled && filterMode === 'shepp-logan') {
+      return 'Shepp-Logan multiplies |w| by |sinc(πwa)| [L2B s49–s50], moderating high-frequency noise amplification while preserving sharp anatomical boundaries.';
     }
     if (noiseEnabled && filterMode === 'hamming') {
-      return 'The Hamming window attenuates the highest spatial frequencies, visibly lowering image noise while slightly softening sharp edges compared to pure Ram-Lak.';
+      return 'Strong low-pass smoothing (like a soft CT kernel [L2B s51–s52]) visibly lowers noise at the cost of softer edges compared to Ram-Lak.';
     }
     if (phantomPreset === 'pin') {
-      return 'Drag the Probe Angle θ slider: the off-center pin shifts left and right along detector axis s, tracing one clean half-period sinusoid across the sinogram.';
+      return 'Drag the Probe Angle Θ slider: the off-center ball shifts along detector axis s, tracing one clean half-period sinusoid across the sinogram [L2B s14].';
     }
-    return 'Compare the crisp boundaries in Filtered Backprojection against Unfiltered mode—filtering before smearing removes the 1/r low-frequency blur.';
+    return 'Compare crisp boundaries in FBP against Unfiltered Backprojection—filtering with h(s) before smearing eliminates the 1/r point image function (PBF) blur [L2B s40–s44].';
   })();
 
   const examTakeaway =
-    'For written theory answers: (1) define a sinogram as stacked 1D projections p(s, θ) where an off-center point traces s(θ) = x₀ cos θ + y₀ sin θ; (2) explain that raw backprojection creates a 1/r blur because low frequencies are oversampled; (3) explain why ramp filtering sharpens edges while apodized windows trade slight spatial resolution to suppress high-frequency noise.';
+    'For written theory answers: (1) define a sinogram as stacked 1D projections p_Θ(s) for Θ ∈ [0°, 180°] where an off-center ball traces a sinusoid [L2B s10, s14]; (2) explain that unfiltered backprojection produces a 1/r PBF blur [L2B s43]; (3) explain why |w| filtering restores contrast but boosts high-frequency noise, motivating Shepp-Logan and soft vs edge-enhancing kernels [L2B s46–s52].';
 
   return (
     <SimFrame
@@ -528,10 +534,12 @@ export function SinogramFbpSim({
                 </span>
                 <span className="block font-mono text-[11px] tabular-nums">
                   {filterMode === 'unfiltered'
-                    ? 'Unfiltered BP'
+                    ? 'Unfiltered BP (1/r PBF)'
                     : filterMode === 'ram-lak'
                       ? 'FBP · Ram-Lak'
-                      : 'FBP · Hamming'}
+                      : filterMode === 'shepp-logan'
+                        ? 'FBP · Shepp-Logan'
+                        : 'FBP · Soft Low-Pass'}
                 </span>
               </figcaption>
             </figure>
@@ -610,9 +618,10 @@ export function SinogramFbpSim({
             <div className="space-y-1.5">
               {(
                 [
-                  ['unfiltered', 'Unfiltered Backprojection (1/r blur)'],
-                  ['ram-lak', 'Ram-Lak Ramp Filter |k| (sharp)'],
-                  ['hamming', 'Hamming-Windowed Ramp (smoother)'],
+                  ['unfiltered', 'Unfiltered Backprojection (1/r PBF blur)'],
+                  ['ram-lak', 'Ram-Lak |w|·rect(2aw) (sharp / edge-accentuating)'],
+                  ['shepp-logan', 'Shepp-Logan |w|·|sinc(πwa)| (balanced)'],
+                  ['hamming', 'Soft Low-Pass Window (smoothing, less noise)'],
                 ] as const
               ).map(([mode, label]) => (
                 <button

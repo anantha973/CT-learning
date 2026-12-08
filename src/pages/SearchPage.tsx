@@ -4,6 +4,7 @@ import { FORMULA_ENTRIES } from '../content/formulas';
 import { GLOSSARY_ENTRIES } from '../content/glossary';
 import { ALL_TOPICS_DATA } from '../content/topics';
 import { runGlobalSearch, type SearchHit } from '../lib/search';
+import { RichText } from '../components/study/MathFormula';
 
 type CategoryFilter = 'All' | SearchHit['category'];
 
@@ -57,7 +58,7 @@ export function SearchPage() {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search e.g. Hounsfield, sinogram, pitch, beam hardening, CTDI..."
+            placeholder="Search e.g. Hounsfield, Lambert-Beer, Kaczmarz, Sinogram, Ram-Lak..."
             className="w-full min-h-[48px] pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100"
           />
         </div>
@@ -109,10 +110,10 @@ export function SearchPage() {
                   {hit.sourceTag && <span className="font-mono">{hit.sourceTag}</span>}
                 </div>
                 <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  {hit.title}
+                  <RichText text={hit.title} />
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                  {hit.snippet}
+                  <RichText text={hit.snippet} />
                 </p>
               </a>
             ))}

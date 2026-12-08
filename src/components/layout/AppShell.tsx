@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  Activity,
   ArrowLeftRight,
   BookOpen,
   CalendarDays,
@@ -76,12 +75,6 @@ export function AppShell({
     { id: 'coverage', label: 'Source Coverage', icon: FileCheck2, route: { name: 'coverage' } },
     { id: 'glossary', label: 'Glossary', icon: BookOpen, route: { name: 'glossary' } },
     { id: 'formulas', label: 'Formula Sheet', icon: Sigma, route: { name: 'formulas' } },
-    {
-      id: 'visual-engine',
-      label: 'FBP Visual Engine',
-      icon: Activity,
-      route: { name: 'visual-engine' },
-    },
   ];
 
   const orderedTopics = [...TOPICS_META].sort((a, b) => a.order - b.order);

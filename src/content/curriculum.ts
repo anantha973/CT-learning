@@ -6,6 +6,7 @@ import type {
   TopicAccent,
   TopicMeta,
 } from '../types/study';
+import { ALL_TOPICS_DATA } from './topics';
 
 export interface PipelineStageMeta {
   id: PipelineStageId;
@@ -19,44 +20,44 @@ export const CT_PIPELINE_STAGES: PipelineStageMeta[] = [
   {
     id: 'source',
     order: 1,
-    label: 'X-Ray Generation & Beam',
-    shortLabel: 'X-Ray Tube',
-    summary: 'Tube physics, bremsstrahlung & characteristic spectra, filtration, collimation',
+    label: 'X-Ray Physics & Scatter Control',
+    shortLabel: 'X-Ray & ASG',
+    summary: '20–150 keV soft/hard X-rays, c=λf, E=hf, scatter deterioration, 1D/2D ASG',
   },
   {
     id: 'attenuation',
     order: 2,
-    label: 'Patient Interaction & Attenuation',
+    label: 'Patient Attenuation & Lambert-Beer',
     shortLabel: 'Attenuation',
-    summary: 'Photoelectric, Compton, Beer-Lambert law, linear attenuation coefficients',
+    summary: 'Lambert-Beer line integral, extinction ε, Photoelectric, Compton, K/L edges',
   },
   {
     id: 'acquisition',
     order: 3,
-    label: 'Scanner Geometry & Detection',
-    shortLabel: 'Acquisition',
-    summary: 'Gantry generations, detectors, slip-ring, helical pitch, multi-slice geometry',
+    label: 'Clinical Motivation & 3D CT',
+    shortLabel: 'CT vs. X-Ray',
+    summary: '2D superposition vs 3D slices, 1974–2000 Spiral CT, angiography & colonoscopy',
   },
   {
     id: 'reconstruction',
     order: 4,
-    label: 'Projections & Reconstruction',
+    label: 'Math, ART, Radon & Fourier-Slice',
     shortLabel: 'Reconstruction',
-    summary: 'Radon transform, sinogram, filtered backprojection, iterative methods',
+    summary: 'Operators, Inverse Problems, Kaczmarz ART, Radon sinogram, Fourier-Slice Theorem',
   },
   {
     id: 'display',
     order: 5,
-    label: 'HU Scale & Windowing',
+    label: 'Hounsfield Scale & Windowing',
     shortLabel: 'HU & Display',
-    summary: 'Hounsfield unit normalization, window center/width, clinical display',
+    summary: 'Water-referenced HU normalization, EN/DE tissue ranges, 0–80 HU soft windowing',
   },
   {
     id: 'quality',
     order: 6,
-    label: 'Image Quality, Artifacts & Dose',
-    shortLabel: 'Quality & Dose',
-    summary: 'Noise, spatial & contrast resolution, artifacts, CTDI/DLP, dose optimization',
+    label: 'FBP, Sampling, Aliasing & Kernels',
+    shortLabel: 'FBP & Kernels',
+    summary: '|w| ramp filter, 1/r PBF blur, Nyquist w_max, Ram-Lak vs Shepp-Logan, soft/sharp',
   },
 ];
 
@@ -115,17 +116,213 @@ export const TOPIC_ACCENT_STYLES: Record<
 };
 
 /**
- * Syllabus source-of-truth registry (Module A).
- * Populated strictly from uploaded OvGU Magdeburg CT lecture PDFs.
- * Kept empty until unlocked lecture PDFs are provided — never fabricated.
+ * Verified inventory of all uploaded OvGU Magdeburg CT course documents (WT 2026/27).
+ * Includes 8 readable PDFs + 1 explicitly flagged corrupt HTML file (Tutorial 4.pdf).
  */
-export const LECTURE_SOURCES: LectureSource[] = [];
+export const LECTURE_SOURCES: LectureSource[] = [
+  {
+    id: 'L1',
+    number: 1,
+    title: 'Lecture 1 — Introduction & Theoretical Prerequisites (Prof. Dr. G. Rose)',
+    filename: 'CT-1-Einführung_Englisch.pdf',
+    slideCount: 30,
+    appendixRange: '15 PDF pages (2 slides/page; s1–s30)',
+    notes: 'Covers clinical CT motivation, X-ray physics, scatter/ASG, Lambert-Beer, tissue μ, and Hounsfield scale.',
+  },
+  {
+    id: 'L2A',
+    number: 2,
+    title: 'Lecture 2 (Part 1) — Algebraic Reconstruction Technique (ART) (Prof. Dr. G. Rose)',
+    filename: 'CT-2-Reco_engl-t.pdf',
+    slideCount: 28,
+    appendixRange: '14 PDF pages (2 slides/page; s1–s28, incl. MATLAB ART exercise on s28)',
+    notes: 'Covers discretization, 512×512 memory proof, 2×2 & 3×3 ART, Kaczmarz d≠1 update, sparse matrix A, finite ray thickness.',
+  },
+  {
+    id: 'L2B',
+    number: 3,
+    title: 'Lecture 2 (Part 2) — Analytical Reconstruction Methods & FBP (Prof. Dr. G. Rose)',
+    filename: 'CT-2-Reco_engl-tmp.pdf',
+    slideCount: 51,
+    appendixRange: '26 PDF pages (s1–s47, s49–s52; slide number 48 skipped on deck)',
+    notes: 'Covers Radon transform, sinogram, Fourier-Slice Theorem, Direct Fourier Reconstruction, analytical FBP, 1/r blur, sampling/aliasing, Ram-Lak, Shepp-Logan, and clinical kernels.',
+  },
+  {
+    id: 'N1',
+    number: 4,
+    title: 'Handwritten Lecture 1 Notes (13 Oct 2026)',
+    filename: 'Introduction-mirko_notes.pdf',
+    slideCount: 3,
+    appendixRange: '3 handwritten pages (p1–p3)',
+  },
+  {
+    id: 'N2',
+    number: 5,
+    title: 'Handwritten Lecture 2 ART Notes (20 & 27 Oct 2026)',
+    filename: 'Lecture-2_mirko-notes.pdf',
+    slideCount: 5,
+    appendixRange: '5 handwritten pages (p1–p5)',
+  },
+  {
+    id: 'T1',
+    number: 6,
+    title: 'Tutorial 1 — Mathematical Refresher (Dr. M. Volk)',
+    filename: 'Tutorial 1.pdf',
+    slideCount: 3,
+    appendixRange: '3 pages (p1–p3)',
+  },
+  {
+    id: 'T2',
+    number: 7,
+    title: 'Tutorial 2 — Inverse Problems, Integration & Linear Algebra (Dr. M. Volk & J. Kley)',
+    filename: 'Tutorial2.pdf',
+    slideCount: 5,
+    appendixRange: '5 pages (p1–p5; 5 Nov 2026)',
+  },
+  {
+    id: 'T3',
+    number: 8,
+    title: 'Tutorial 3 — Radiography vs. CT, Lambert-Beer & 2×2 ART (Dr. M. Volk)',
+    filename: 'Tutorial3.pdf',
+    slideCount: 3,
+    appendixRange: '3 pages (p1–p3; 19 Nov 2026; header typo prints "Tutorial 2")',
+  },
+  {
+    id: 'T4',
+    number: 9,
+    title: 'Tutorial 4 — CORRUPT / UNREADABLE FILE (OvGU SSO HTML Error Page)',
+    filename: 'Tutorial 4.pdf',
+    slideCount: 0,
+    appendixRange: 'NOT A VALID PDF (1,445-byte HTML "Stale Request" web-login error)',
+    notes: 'Re-upload a valid unlocked PDF to ingest Tutorial 4.',
+  },
+];
 
-export const TOPICS_META: TopicMeta[] = [];
+/**
+ * Derived directly from registered topic files (single source of truth — zero drift).
+ */
+export const TOPICS_META: TopicMeta[] = ALL_TOPICS_DATA.map((t) => t.meta);
 
-export const CONCEPTS: Concept[] = [];
+export const CONCEPTS: Concept[] = ALL_TOPICS_DATA.flatMap((t) => t.concepts);
 
-export const SOURCE_COVERAGE: SourceCoverageRow[] = [];
+/**
+ * 100% slide-range audit across all 8 readable PDFs + explicit uncovered flag for corrupt Tutorial 4.pdf.
+ */
+export const SOURCE_COVERAGE: SourceCoverageRow[] = [
+  {
+    id: 'cov-l1-intro',
+    lectureId: 'L1',
+    slideRange: 's1–s14, s30',
+    sectionTitle: 'Title, Course Contents, Literature, Goal of Medical Imaging, 1974 vs. 2000 CT, Volume Rendering, Angiography & Virtual Colonoscopy',
+    topicId: 'ct-intro-motivation',
+    status: 'covered',
+  },
+  {
+    id: 'cov-l1-xray',
+    lectureId: 'L1',
+    slideRange: 's15–s20',
+    sectionTitle: 'X-Ray Physics (c=λf, E=hf, 20–150 keV, soft/hard), Radiography Scatter & 1D/2D Anti-Scatter Grids (ASG)',
+    topicId: 'xray-physics-scatter',
+    status: 'covered',
+  },
+  {
+    id: 'cov-l1-beer',
+    lectureId: 'L1',
+    slideRange: 's21–s26',
+    sectionTitle: 'Lambert-Beer Law, Transmission/Absorptance/Extinction, Water/Lead/Carbon μ Curves & 60 keV Tissue Table',
+    topicId: 'attenuation-lambert-beer',
+    status: 'flagged',
+    note: 'Flagged: s21 typo "homogeneous, i.e. μ=μ(x)"; τ reused for Transmission (s22) and Photo-Effect (s23); "Crabon" typo (s25).',
+  },
+  {
+    id: 'cov-l1-hu',
+    lectureId: 'L1',
+    slideRange: 's27–s29',
+    sectionTitle: 'Hounsfield Scale Formula, Anatomical HU Bar Chart (EN/DE) & 0–80 HU Soft-Tissue Windowing',
+    topicId: 'hounsfield-windowing',
+    status: 'flagged',
+    note: 'Minor typos on s27 ("whater", "μ_Watter"); physics and values verified.',
+  },
+  {
+    id: 'cov-n1-all',
+    lectureId: 'N1',
+    slideRange: 'p1–p3',
+    sectionTitle: 'Handwritten Lecture 1 Notes (CT vs. X-Ray, ASG 70–80% scatter removal, Lambert-Beer, Water μ=τ+σ, Lead shielding)',
+    topicId: 'xray-physics-scatter',
+    status: 'covered',
+    note: 'Cross-covered across Topics 1, 2, and 3.',
+  },
+  {
+    id: 'cov-t1-all',
+    lectureId: 'T1',
+    slideRange: 'p1–p3',
+    sectionTitle: 'Math Refresher: Linear Operators, Inner Product, L² Norm, Adjoint, 1D/2D Fourier Transform & Convolution Theorem',
+    topicId: 'math-foundations-inverse',
+    status: 'covered',
+  },
+  {
+    id: 'cov-t2-all',
+    lectureId: 'T2',
+    slideRange: 'p1–p5',
+    sectionTitle: 'Forward vs. Inverse Problems, Well-Posed vs. Ill-Posed, Riemann/Midpoint Integral, Linear Systems Au=f & Least Squares',
+    topicId: 'math-foundations-inverse',
+    status: 'covered',
+  },
+  {
+    id: 'cov-t3-all',
+    lectureId: 'T3',
+    slideRange: 'p1–p3',
+    sectionTitle: 'X-Ray vs. CT Comparison, Lambert-Beer 3×3 Grid Exercise, Voxel Gray Values & 2×2 ART Exercise',
+    topicId: 'algebraic-reconstruction-art',
+    status: 'flagged',
+    note: 'Header typo prints "CT1: Tutorial 2" on all 3 pages; cross-covered in Topics 1, 3, 4, and 6.',
+  },
+  {
+    id: 'cov-l2a-all',
+    lectureId: 'L2A',
+    slideRange: 's1–s28',
+    sectionTitle: 'Voxel Discretization, 512×512 Matrix (512 GB), 2×2 & 3×3 ART Walkthroughs, Kaczmarz d≠1 Derivation, Sparse Matrix A, Conical Rays & MATLAB Exercise',
+    topicId: 'algebraic-reconstruction-art',
+    status: 'flagged',
+    note: 'Flagged: s10/s11/s26 horiz3 prints ε_A2; s15 row 6 prints (0 0 1 1) instead of (0 1 1 0); s25 exponent μ_k^{i+i}.',
+  },
+  {
+    id: 'cov-n2-all',
+    lectureId: 'N2',
+    slideRange: 'p1–p5',
+    sectionTitle: 'Handwritten Lecture 2 ART Notes (Voxel sum, Sparse Matrix, Kaczmarz d² normalization, Finite rays, 10–50 iterations, FBP ~100× faster)',
+    topicId: 'algebraic-reconstruction-art',
+    status: 'flagged',
+    note: 'Student note on p1 writes "512² ≈ 1.4 million" (misreading slide L2A s11 "~1/4 mill." = 262,144).',
+  },
+  {
+    id: 'cov-l2b-radon',
+    lectureId: 'L2B',
+    slideRange: 's1–s26',
+    sectionTitle: 'Inverse Problem, Radon (1917), Hessian Normal Form, Sinogram, Fourier-Slice Theorem & Direct Fourier Reconstruction',
+    topicId: 'radon-sinogram-fourier',
+    status: 'flagged',
+    note: 'Flagged: s19 line 4 includes extraneous ω in 2D FT exponent (corrected on line 5).',
+  },
+  {
+    id: 'cov-l2b-fbp',
+    lectureId: 'L2B',
+    slideRange: 's27–s47, s49–s52',
+    sectionTitle: 'Analytical Polar FBP Derivation, |w| Filter & Convolution, Pixel Interpolation, 1/r PBF Blur, Sampling/Aliasing, Ram-Lak, Shepp-Logan & Clinical Kernels',
+    topicId: 'filtered-backprojection-fbp',
+    status: 'flagged',
+    note: 'Flagged: s45 prints ε→0 limit as -1/(2πs²) instead of -1/(4π²s²); s34–s35 cite missing slide #57; s48 skipped in numbering.',
+  },
+  {
+    id: 'cov-t4-corrupt',
+    lectureId: 'T4',
+    slideRange: 'Unreadable (0 slides)',
+    sectionTitle: 'Tutorial 4.pdf — Corrupt OvGU SSO HTML "Stale Request" Login Error Page',
+    topicId: null,
+    status: 'uncovered',
+    note: 'File is a 1,445-byte HTML login page, not a valid PDF. Re-upload a valid Tutorial 4 PDF to add its coverage.',
+  },
+];
 
 export function getTopicMeta(topicId: string): TopicMeta | undefined {
   return TOPICS_META.find((t) => t.id === topicId);

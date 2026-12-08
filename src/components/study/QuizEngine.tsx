@@ -7,6 +7,7 @@ import type {
   QuizQuestion,
 } from '../../types/study';
 import { ConfidencePicker } from './ConfidencePicker';
+import { RichText } from './MathFormula';
 
 interface QuizEngineProps {
   questions: QuizQuestion[];
@@ -226,7 +227,7 @@ function QuestionCard({
       </div>
 
       <h3 className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
-        {q.prompt}
+        <RichText text={q.prompt} />
       </h3>
 
       {q.type === 'mcq' && (
@@ -254,7 +255,7 @@ function QuestionCard({
                 <span className="font-mono text-xs mr-2.5 text-slate-500 dark:text-slate-400">
                   {String.fromCharCode(65 + oIdx)}.
                 </span>
-                {opt}
+                <RichText text={opt} />
               </button>
             );
           })}
@@ -448,12 +449,12 @@ function QuestionCard({
                   {isCorrect ? 'Correct' : 'Incorrect — review the explanation below'}
                 </p>
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {q.explanation}
+                  <RichText text={q.explanation} />
                 </p>
                 {q.type === 'true-false' && (
                   <p className="text-xs text-slate-600 dark:text-slate-400">
                     <span className="font-semibold">Model justification: </span>
-                    {q.justificationKey}
+                    <RichText text={q.justificationKey} />
                   </p>
                 )}
                 {q.type === 'fill-term' && !isCorrect && (

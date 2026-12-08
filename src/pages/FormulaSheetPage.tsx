@@ -2,6 +2,7 @@ import { Printer } from 'lucide-react';
 import { FORMULA_ENTRIES } from '../content/formulas';
 import { getTopicMeta } from '../content/curriculum';
 import { navigateTo } from '../lib/router';
+import { MathFormula, RichText } from '../components/study/MathFormula';
 
 export function FormulaSheetPage() {
   return (
@@ -15,8 +16,8 @@ export function FormulaSheetPage() {
             Formula Sheet
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Every formula copied verbatim from the OvGU lecture slides with source tags,
-            variable definitions, and qualitative exam takeaways (cause-and-effect).
+            Every formula copied verbatim from the OvGU lecture slides and tutorials with
+            source tags, variable definitions, and qualitative exam takeaways.
           </p>
         </div>
 
@@ -33,12 +34,10 @@ export function FormulaSheetPage() {
       {FORMULA_ENTRIES.length === 0 ? (
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 space-y-2">
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            Formula sheet ready to be populated
+            No formulas indexed yet
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
-            This sheet is intentionally empty in the foundation shell. Per Rule 2 of{' '}
-            <code className="font-mono text-xs">STUDY_SPEC.md</code>, formulas are only
-            added verbatim from the uploaded lecture slides with exact{' '}
+            Formulas are only added verbatim from uploaded lecture slides with exact{' '}
             <code className="font-mono text-xs">[Lx sy]</code> tags.
           </p>
         </div>
@@ -72,29 +71,29 @@ export function FormulaSheetPage() {
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-3 font-mono text-base text-slate-900 dark:text-slate-100 overflow-x-auto">
-                  {f.expression}
+                <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-3.5">
+                  <MathFormula latex={f.expression} displayMode />
                 </div>
 
                 <dl className="grid gap-2 sm:grid-cols-2 text-sm">
                   {f.variables.map((v, i) => (
-                    <div key={i} className="flex items-baseline gap-2">
-                      <dt className="font-mono font-semibold text-slate-900 dark:text-slate-100 shrink-0">
-                        {v.symbol}
+                    <div key={i} className="flex items-baseline gap-2.5">
+                      <dt className="shrink-0 text-slate-900 dark:text-slate-100">
+                        <MathFormula latex={v.symbol} />
                       </dt>
                       <dd className="text-slate-600 dark:text-slate-400">
-                        {v.meaning}
+                        <RichText text={v.meaning} />
                         {v.unit ? ` (${v.unit})` : ''}
                       </dd>
                     </div>
                   ))}
                 </dl>
 
-                <p className="text-sm text-slate-700 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <p className="text-sm text-slate-700 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-slate-800 leading-relaxed">
                   <span className="font-semibold text-slate-900 dark:text-slate-100">
                     Exam takeaway:{' '}
                   </span>
-                  {f.examTakeaway}
+                  <RichText text={f.examTakeaway} />
                 </p>
               </article>
             );

@@ -8,6 +8,7 @@ import {
 import { navigateTo } from '../lib/router';
 import type { ConfidenceRating, StudyProgressStore } from '../types/study';
 import { ConfidencePicker } from '../components/study/ConfidencePicker';
+import { RichText } from '../components/study/MathFormula';
 import { QuizEngine } from '../components/study/QuizEngine';
 
 interface TodayReviewPageProps {
@@ -143,10 +144,12 @@ export function TodayReviewPage({
             </button>
             <button
               type="button"
-              onClick={() => navigateTo({ name: 'visual-engine' })}
+              onClick={() =>
+                navigateTo({ name: 'topic', topicId: 'filtered-backprojection-fbp' })
+              }
               className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
             >
-              Inspect FBP Visual Engine
+              Open Gold FBP Topic &amp; Sim
             </button>
           </div>
         </div>
@@ -200,7 +203,7 @@ export function TodayReviewPage({
                       >
                         <div className="flex items-center justify-between">
                           <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                            {item.concept.name}
+                            <RichText text={item.concept.name} />
                             {item.concept.germanTerm && (
                               <span className="font-normal text-slate-500">
                                 {' '}
@@ -212,7 +215,7 @@ export function TodayReviewPage({
                         </div>
                         {flipped ? (
                           <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-2 border-t border-slate-200 dark:border-slate-800">
-                            {item.concept.definition}
+                            <RichText text={item.concept.definition} />
                           </p>
                         ) : (
                           <p className="text-xs text-slate-500">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, Printer } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Eye, Printer } from 'lucide-react';
 import {
   getAdjacentTopics,
   TOPIC_ACCENT_STYLES,
@@ -21,6 +21,7 @@ import { FlowAnimation } from '../components/study/FlowAnimation';
 import { LayeredExplainer } from '../components/study/LayeredExplainer';
 import { QuizEngine } from '../components/study/QuizEngine';
 import { SkimBox } from '../components/study/SkimBox';
+import { RichText } from '../components/study/MathFormula';
 import { TOPIC_VISUAL_REGISTRY } from '../components/sims/registry';
 
 interface TopicPageProps {
@@ -248,7 +249,7 @@ export function TopicPage({
             <div key={c.id} className="p-4 sm:p-5 space-y-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  {c.name}
+                  <RichText text={c.name} />
                   {c.germanTerm && (
                     <span className="font-normal text-slate-500 dark:text-slate-400">
                       {' '}
@@ -261,11 +262,30 @@ export function TopicPage({
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                {c.definition}
+                <RichText text={c.definition} />
               </p>
             </div>
           ))}
         </div>
+
+        {topic.flaggedSlides && topic.flaggedSlides.length > 0 && (
+          <div className="rounded-xl border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/35 p-5 space-y-2.5 print-break-inside-avoid">
+            <div className="flex items-center gap-2 text-sm font-semibold text-amber-950 dark:text-amber-200">
+              <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" aria-hidden="true" />
+              <span>Check with lecturer or textbook</span>
+            </div>
+            <ul className="space-y-1.5 text-sm leading-relaxed text-amber-950/90 dark:text-amber-200/90">
+              {topic.flaggedSlides.map((flag, i) => (
+                <li key={i}>
+                  <span className="font-mono text-xs font-semibold mr-2">
+                    {flag.sourceTag}
+                  </span>
+                  <RichText text={flag.issue} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* 3. Core Explanation */}
@@ -374,7 +394,7 @@ export function TopicPage({
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="text-sm font-semibold text-rose-700 dark:text-rose-400">
-                    Trap: {m.misconception}
+                    Trap: <RichText text={m.misconception} />
                   </p>
                   <span className="font-mono text-xs text-slate-500">{m.sourceTag}</span>
                 </div>
@@ -382,7 +402,7 @@ export function TopicPage({
                   <span className="font-semibold text-slate-900 dark:text-slate-100">
                     Correction:{' '}
                   </span>
-                  {m.correction}
+                  <RichText text={m.correction} />
                 </p>
               </div>
             ))}
@@ -428,7 +448,7 @@ export function TopicPage({
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                      {idx + 1}. {item.prompt}
+                      {idx + 1}. <RichText text={item.prompt} />
                     </h3>
                     <span className="font-mono text-xs text-slate-500">
                       {item.sourceTag}
@@ -457,11 +477,13 @@ export function TopicPage({
                   {shown && (
                     <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2 text-sm">
                       <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
-                        {item.modelAnswer}
+                        <RichText text={item.modelAnswer} />
                       </p>
                       <ul className="list-disc list-inside text-xs text-slate-600 dark:text-slate-400 space-y-1">
                         {item.rubricPoints.map((pt, i) => (
-                          <li key={i}>{pt}</li>
+                          <li key={i}>
+                            <RichText text={pt} />
+                          </li>
                         ))}
                       </ul>
                     </div>

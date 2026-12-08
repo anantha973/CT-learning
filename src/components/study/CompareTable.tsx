@@ -1,4 +1,5 @@
 import type { CompareTableData } from '../../types/study';
+import { RichText } from './MathFormula';
 
 interface CompareTableProps {
   data: CompareTableData;
@@ -16,7 +17,7 @@ export function CompareTable({ data }: CompareTableProps) {
         </h3>
         {data.caption && (
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            {data.caption}
+            <RichText text={data.caption} />
           </p>
         )}
       </div>
@@ -33,7 +34,7 @@ export function CompareTable({ data }: CompareTableProps) {
                   key={idx}
                   className="py-3 px-4 font-semibold text-slate-900 dark:text-slate-100"
                 >
-                  {col}
+                  <RichText text={col} />
                 </th>
               ))}
             </tr>
@@ -45,7 +46,9 @@ export function CompareTable({ data }: CompareTableProps) {
                   scope="row"
                   className="py-3.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap"
                 >
-                  <div>{row.criterion}</div>
+                  <div>
+                    <RichText text={row.criterion} />
+                  </div>
                   {row.sourceTag && (
                     <div className="font-mono text-[11px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">
                       {row.sourceTag}
@@ -57,7 +60,7 @@ export function CompareTable({ data }: CompareTableProps) {
                     key={cIdx}
                     className="py-3.5 px-4 text-slate-700 dark:text-slate-300 leading-relaxed"
                   >
-                    {val}
+                    <RichText text={val} />
                   </td>
                 ))}
               </tr>

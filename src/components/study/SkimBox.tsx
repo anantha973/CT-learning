@@ -1,5 +1,6 @@
 import type { SkimBoxData, TopicAccent } from '../../types/study';
 import { TOPIC_ACCENT_STYLES } from '../../content/curriculum';
+import { RichText } from './MathFormula';
 
 interface SkimBoxProps {
   data: SkimBoxData;
@@ -55,7 +56,7 @@ export function SkimBox({
           <li key={idx} className="flex items-start gap-3">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0" />
             <span>
-              {b.text}{' '}
+              <RichText text={b.text} />{' '}
               <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                 {b.sourceTag}
               </span>
@@ -75,7 +76,7 @@ export function SkimBox({
                 0{idx + 1}.
               </span>
               <span>
-                {fact.text}{' '}
+                <RichText text={fact.text} />{' '}
                 <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                   {fact.sourceTag}
                 </span>

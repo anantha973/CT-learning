@@ -13,24 +13,22 @@ export interface TopicVisualBundle {
 }
 
 export const FBP_VISUAL_BUNDLE: TopicVisualBundle = {
-  diagramTitle: 'From X-Ray Line Integrals to Filtered Backprojection',
+  diagramTitle: 'From Parallel Line Integrals to Filtered Backprojection [L2B s7–s44]',
   diagramSteps: FBP_FLOW_STEPS,
   diagramWhatToNotice:
-    'Follow the eccentric high-attenuation insert from Step 01 through Step 05: it becomes a narrow peak in each 1D projection, traces a sine wave in the sinogram, gains negative edge side-lobes after 1D ramp filtering, and resolves sharply upon backprojection.',
+    'Follow the eccentric high-attenuation insert from Step 01 through Step 05: it becomes a narrow peak in each 1D projection p_Θ(s), traces a sine wave in the sinogram, gains negative edge side-lobes after |w| filtering, and resolves sharply upon backprojection.',
   diagramExamTakeaway:
-    'Exam questions frequently ask you to sketch and label the reconstruction chain in order—always place 1D frequency filtering BEFORE backprojection and explain why skipping it causes the 1/r star blur.',
+    'Exam questions frequently ask you to describe FBP step by step and explain why filtering is necessary—always place 1D convolution with h(s) = F⁻¹(|w|) BEFORE backprojection, and explain that skipping it leaves a 1/r point image function (PBF) blur [L2B s33, s40–s44].',
   renderDiagram: (activeStepIndex) => (
     <RadonFbpFlowDiagram activeStepIndex={activeStepIndex} />
   ),
-  renderSim: (sourceTag) => <SinogramFbpSim sourceTag={sourceTag} />,
+  renderSim: () => <SinogramFbpSim sourceTag="[L2B s10–s16, s33–s52]" />,
 };
 
 /**
  * Pluggable visual registry keyed by topic ID.
- * When unlocked OvGU lecture PDFs establish the exact topic ID for
- * Projections, Sinogram, and Filtered Backprojection, register it here
- * so TopicPage Sections 4 and 5 automatically mount its interactive visuals.
+ * Bound directly to the verified OvGU Lecture 2 Part 2 Gold FBP topic.
  */
 export const TOPIC_VISUAL_REGISTRY: Record<string, TopicVisualBundle> = {
-  'projections-sinogram-fbp': FBP_VISUAL_BUNDLE,
+  'filtered-backprojection-fbp': FBP_VISUAL_BUNDLE,
 };

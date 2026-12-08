@@ -2,7 +2,5 @@
   "name": "CT Theory Companion — OvGU Magdeburg",
   "description": "Private MSc Medical Systems Engineering study companion for the Computed Tomography written theory exam at OvGU Magdeburg.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }

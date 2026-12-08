@@ -16,7 +16,6 @@ export function parseHashRoute(hash: string): AppRoute {
   if (head === 'glossary') return { name: 'glossary' };
   if (head === 'formulas') return { name: 'formulas' };
   if (head === 'search') return { name: 'search' };
-  if (head === 'visual-engine') return { name: 'visual-engine' };
 
   return { name: 'home' };
 }
@@ -39,8 +38,6 @@ export function routeToHash(route: AppRoute): string {
       return '#/formulas';
     case 'search':
       return '#/search';
-    case 'visual-engine':
-      return '#/visual-engine';
   }
 }
 
