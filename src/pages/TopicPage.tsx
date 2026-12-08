@@ -1,8 +1,19 @@
 import { useState } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, Eye, Printer } from 'lucide-react';
 import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  FileText,
+  GitBranch,
+  Printer,
+} from 'lucide-react';
+import {
+  CONCEPTS,
   getAdjacentTopics,
+  getTopicMeta,
   TOPIC_ACCENT_STYLES,
+  TOPICS_META,
 } from '../content/curriculum';
 import { getTopicData } from '../content/topics';
 import { navigateTo } from '../lib/router';
@@ -104,7 +115,24 @@ export function TopicPage({
     { id: 'retrieval-practice', label: '9. Retrieval Practice' },
     { id: 'explain-back', label: '10. Explain It Back' },
     { id: 'flashcards', label: 'Flashcards & Concepts' },
+    { id: 'see-also', label: 'See Also' },
   ];
+
+  const prerequisiteTopics = meta.prerequisiteTopicIds
+    .map((id) => getTopicMeta(id))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+  const dependentTopics = TOPICS_META.filter((t) =>
+    t.prerequisiteTopicIds.includes(meta.id)
+  ).sort((a, b) => a.order - b.order);
+
+  const externalPrerequisiteConcepts = Array.from(
+    new Set(topic.concepts.flatMap((c) => c.prerequisiteIds))
+  )
+    .map((cid) => CONCEPTS.find((c) => c.id === cid))
+    .filter(
+      (c): c is NonNullable<typeof c> => c !== undefined && c.topicId !== meta.id
+    );
 
   return (
     <div className="space-y-10">
@@ -124,14 +152,30 @@ export function TopicPage({
             <span aria-hidden="true">·</span>
             <span className="font-mono">{meta.sourceLectures.join(', ')}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="no-print inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            Print Notes
-          </button>
+          <div className="no-print flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() =>
+                navigateTo({
+                  name: 'notes',
+                  topicId: meta.id,
+                  mode: 'cheatsheets',
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-700 dark:text-sky-400 hover:underline"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              1-Page Cheat Sheet
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              Print Notes
+            </button>
+          </div>
         </div>
 
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
@@ -507,6 +551,124 @@ export function TopicPage({
         reviewStates={store.itemReviews}
         onRecordReview={onRecordReview}
       />
+
+      {/* See Also — Learning Graph Connections */}
+      <section
+        id="see-also"
+        aria-labelledby="see-also-heading"
+        className="no-print rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5"
+      >
+        <div className="flex items-center gap-2">
+          <GitBranch className="h-4 w-4 text-sky-700 dark:text-sky-400 shrink-0" aria-hidden="true" />
+          <h2
+            id="see-also-heading"
+            className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100"
+          >
+            See Also — Related Topics in the Learning Graph
+          </h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-2.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Prerequisites (Builds On)
+            </h3>
+            {prerequisiteTopics.length === 0 ? (
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                Entry point of the syllabus — no earlier topics required.
+              </p>
+            ) : (
+              <ul className="space-y-2">
+                {prerequisiteTopics.map((pre) => (
+                  <li key={pre.id}>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo({ name: 'topic', topicId: pre.id })}
+                      className="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-sky-400 dark:hover:border-sky-600 px-3.5 py-2.5 transition-colors"
+                    >
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="font-mono text-xs text-sky-700 dark:text-sky-400 mr-1.5">
+                          {String(pre.order).padStart(2, '0')}.
+                        </span>
+                        {pre.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                        {pre.goal}
+                      </p>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="space-y-2.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Leads Directly To
+            </h3>
+            {dependentTopics.length === 0 ? (
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                Capstone reconstruction topic — synthesizes all earlier CT physics, math,
+                and Radon/Fourier concepts.
+              </p>
+            ) : (
+              <ul className="space-y-2">
+                {dependentTopics.map((dep) => (
+                  <li key={dep.id}>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo({ name: 'topic', topicId: dep.id })}
+                      className="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-sky-400 dark:hover:border-sky-600 px-3.5 py-2.5 transition-colors"
+                    >
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="font-mono text-xs text-sky-700 dark:text-sky-400 mr-1.5">
+                          {String(dep.order).padStart(2, '0')}.
+                        </span>
+                        {dep.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                        {dep.goal}
+                      </p>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+
+        {externalPrerequisiteConcepts.length > 0 && (
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Referenced Concepts from Earlier Topics
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {externalPrerequisiteConcepts.map((concept) => {
+                const parent = getTopicMeta(concept.topicId);
+                return (
+                  <button
+                    key={concept.id}
+                    type="button"
+                    onClick={() =>
+                      navigateTo({ name: 'topic', topicId: concept.topicId })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-sky-400 dark:hover:border-sky-600 px-3 py-1.5 text-xs text-slate-700 dark:text-slate-300"
+                  >
+                    <span className="font-medium text-slate-900 dark:text-slate-100">
+                      <RichText text={concept.name} />
+                    </span>
+                    {parent && (
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        (T{String(parent.order).padStart(2, '0')})
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
 
       {/* Previous & Next by learning-graph order */}
       <nav

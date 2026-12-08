@@ -13,9 +13,11 @@ import {
   loadProgressStore,
   saveProgressStore,
 } from './lib/storage';
+import { ExamModePage } from './pages/ExamModePage';
 import { FormulaSheetPage } from './pages/FormulaSheetPage';
 import { GlossaryPage } from './pages/GlossaryPage';
 import { HomeDashboard } from './pages/HomeDashboard';
+import { NotesAndCheatSheetsPage } from './pages/NotesAndCheatSheetsPage';
 import { SearchPage } from './pages/SearchPage';
 import { SourceCoveragePage } from './pages/SourceCoveragePage';
 import { StudyPlanPage } from './pages/StudyPlanPage';
@@ -173,6 +175,19 @@ export default function App() {
             store={store}
             onUpdateDailyCap={handleUpdateDailyCap}
             onRecordReview={handleRecordReview}
+          />
+        )}
+        {route.name === 'exam' && (
+          <ExamModePage
+            store={store}
+            onRecordReview={handleRecordReview}
+            onSaveDraft={handleSaveDraft}
+          />
+        )}
+        {route.name === 'notes' && (
+          <NotesAndCheatSheetsPage
+            initialTopicId={route.topicId}
+            initialMode={route.mode}
           />
         )}
         {route.name === 'plan' && (

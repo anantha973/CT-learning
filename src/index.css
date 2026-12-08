@@ -91,4 +91,9 @@
   .print-break-inside-avoid {
     break-inside: avoid;
   }
+
+  .print-break-after-page {
+    break-after: page;
+    page-break-after: always;
+  }
 }

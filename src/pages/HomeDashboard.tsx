@@ -1,4 +1,12 @@
-import { ArrowRight, BookOpen, CalendarDays, FileCheck2, Sigma } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  FileCheck2,
+  FileText,
+  GraduationCap,
+  Sigma,
+} from 'lucide-react';
 import {
   LECTURE_SOURCES,
   TOPIC_ACCENT_STYLES,
@@ -224,9 +232,21 @@ export function HomeDashboard({ store, dueCount }: HomeDashboardProps) {
       </section>
 
       {/* Secondary Quick Access Strip */}
-      <section aria-label="Reference tools" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Reference tools" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {(
           [
+            {
+              title: 'Exam Mode',
+              desc: 'Timed retrieval mix + written theory prompts with 3-length model answers',
+              icon: GraduationCap,
+              route: { name: 'exam' },
+            },
+            {
+              title: 'Cheat Sheets & Notes',
+              desc: 'One-page cheat sheet per topic plus print-friendly combined notes',
+              icon: FileText,
+              route: { name: 'notes', mode: 'cheatsheets' },
+            },
             {
               title: 'Study Plan',
               desc: '3-pass day-by-day schedule from your exam date',
@@ -247,7 +267,7 @@ export function HomeDashboard({ store, dueCount }: HomeDashboardProps) {
             },
             {
               title: 'Formula Sheet',
-              desc: 'Exact slide equations with variable meanings',
+              desc: 'Exact slide equations with symbol meanings & when each is used',
               icon: Sigma,
               route: { name: 'formulas' },
             },

@@ -248,6 +248,7 @@ export interface FormulaEntry {
   name: string;
   expression: string;
   variables: { symbol: string; meaning: string; unit?: string }[];
+  whenUsed: string;
   examTakeaway: string;
   topicId: string;
   sourceTag: string;
@@ -295,6 +296,8 @@ export type AppRoute =
   | { name: 'home' }
   | { name: 'topic'; topicId: string }
   | { name: 'today' }
+  | { name: 'exam' }
+  | { name: 'notes'; topicId?: string; mode?: 'cheatsheets' | 'combined' }
   | { name: 'plan' }
   | { name: 'coverage' }
   | { name: 'glossary' }

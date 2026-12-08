@@ -11,6 +11,15 @@ export function parseHashRoute(hash: string): AppRoute {
     return { name: 'topic', topicId: decodeURIComponent(parts[1]) };
   }
   if (head === 'today') return { name: 'today' };
+  if (head === 'exam') return { name: 'exam' };
+  if (head === 'notes') {
+    const mode =
+      parts[1] === 'combined' || parts[1] === 'cheatsheets'
+        ? parts[1]
+        : undefined;
+    const topicId = parts[2] ? decodeURIComponent(parts[2]) : undefined;
+    return { name: 'notes', mode, topicId };
+  }
   if (head === 'plan') return { name: 'plan' };
   if (head === 'coverage') return { name: 'coverage' };
   if (head === 'glossary') return { name: 'glossary' };
@@ -28,6 +37,14 @@ export function routeToHash(route: AppRoute): string {
       return `#/topic/${encodeURIComponent(route.topicId)}`;
     case 'today':
       return '#/today';
+    case 'exam':
+      return '#/exam';
+    case 'notes': {
+      const mode = route.mode ?? 'cheatsheets';
+      return route.topicId
+        ? `#/notes/${mode}/${encodeURIComponent(route.topicId)}`
+        : `#/notes/${mode}`;
+    }
     case 'plan':
       return '#/plan';
     case 'coverage':

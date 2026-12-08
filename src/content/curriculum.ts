@@ -241,7 +241,7 @@ export const SOURCE_COVERAGE: SourceCoverageRow[] = [
     sectionTitle: 'Hounsfield Scale Formula, Anatomical HU Bar Chart (EN/DE) & 0–80 HU Soft-Tissue Windowing',
     topicId: 'hounsfield-windowing',
     status: 'flagged',
-    note: 'Minor typos on s27 ("whater", "μ_Watter"); physics and values verified.',
+    note: 'Minor typos on s27 ("whater", "μ_Watter"); minor HU range variation between s28 bar chart and s29 zoomed labels (use s29 numeric labels as primary exam reference).',
   },
   {
     id: 'cov-n1-all',
@@ -249,8 +249,8 @@ export const SOURCE_COVERAGE: SourceCoverageRow[] = [
     slideRange: 'p1–p3',
     sectionTitle: 'Handwritten Lecture 1 Notes (CT vs. X-Ray, ASG 70–80% scatter removal, Lambert-Beer, Water μ=τ+σ, Lead shielding)',
     topicId: 'xray-physics-scatter',
-    status: 'covered',
-    note: 'Cross-covered across Topics 1, 2, and 3.',
+    status: 'flagged',
+    note: 'Cross-covered across Topics 1–3. Flagged: p2 phrasing "decreases primary radiation absorption" for denser ASG lamellae; p3 writes 20 keV μ in 1/m instead of cm⁻¹.',
   },
   {
     id: 'cov-t1-all',
@@ -302,7 +302,7 @@ export const SOURCE_COVERAGE: SourceCoverageRow[] = [
     sectionTitle: 'Inverse Problem, Radon (1917), Hessian Normal Form, Sinogram, Fourier-Slice Theorem & Direct Fourier Reconstruction',
     topicId: 'radon-sinogram-fourier',
     status: 'flagged',
-    note: 'Flagged: s19 line 4 includes extraneous ω in 2D FT exponent (corrected on line 5).',
+    note: 'Flagged: s8 prints reversed membership symbol "∀ Θ ∋ [0..180°]"; s19 prints a stray closing bracket after P(Θ, ω)] (the 2D FT exponent on s19 is visually clean).',
   },
   {
     id: 'cov-l2b-fbp',

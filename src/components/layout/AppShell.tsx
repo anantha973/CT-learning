@@ -5,6 +5,8 @@ import {
   CalendarDays,
   Clock,
   FileCheck2,
+  FileText,
+  GraduationCap,
   Home,
   Moon,
   Printer,
@@ -69,6 +71,13 @@ export function AppShell({
       icon: RotateCw,
       suffix: dueCount > 0 ? String(dueCount) : undefined,
       route: { name: 'today' },
+    },
+    { id: 'exam', label: 'Exam Mode', icon: GraduationCap, route: { name: 'exam' } },
+    {
+      id: 'notes',
+      label: 'Cheat Sheets & Notes',
+      icon: FileText,
+      route: { name: 'notes', mode: 'cheatsheets' },
     },
     { id: 'plan', label: 'Study Plan', icon: CalendarDays, route: { name: 'plan' } },
     { id: 'search', label: 'Search', icon: Search, route: { name: 'search' } },
@@ -295,8 +304,13 @@ export function AppShell({
               icon: RotateCw,
               route: { name: 'today' },
             },
-            { id: 'plan', label: 'Plan', icon: CalendarDays, route: { name: 'plan' } },
-            { id: 'coverage', label: 'Sources', icon: FileCheck2, route: { name: 'coverage' } },
+            { id: 'exam', label: 'Exam', icon: GraduationCap, route: { name: 'exam' } },
+            {
+              id: 'notes',
+              label: 'Notes',
+              icon: FileText,
+              route: { name: 'notes', mode: 'cheatsheets' },
+            },
             { id: 'search', label: 'Search', icon: Search, route: { name: 'search' } },
           ] as const
         ).map((tab) => {

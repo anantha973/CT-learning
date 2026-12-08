@@ -75,7 +75,7 @@ export const topicFilteredBackprojectionFbp: TopicData = {
       germanTerm: 'Gefilterte Projektion & Faltungskern',
       definition:
         'A 1D projection modified prior to backprojection via Fourier multiplication $\\tilde{p}_\\Theta(s) = \\mathcal{F}^{-1}[P_\\Theta(w)|w|]$ or equivalently spatial convolution $\\tilde{p}_\\Theta(s) = \\int_{-\\infty}^{\\infty} p_\\Theta(s\')h(s - s\')\\,ds\'$.',
-      prerequisiteIds: ['c-fbp-polar-jacobian', 'c-convolution-theorem'],
+      prerequisiteIds: ['c-fbp-polar-jacobian', 'c-fourier-convolution'],
       sourceTags: ['[L2B s32–s33]'],
     },
     {
