@@ -6,41 +6,41 @@ export const topicAlgebraicReconstructionArt: TopicData = {
     order: 6,
     title: 'Algebraic Reconstruction Technique (ART)',
     shortTitle: 'Algebraic Reconstruction (ART)',
-    goal: 'Derive voxel discretization, the 512 GB direct-inversion barrier, 2×2 and 3×3 iterative ART sweeps, Kaczmarz’s squared-norm update rule, sparsity, and conical beam overlap weights.',
+    goal: 'Derive voxel discretization, the 512 GB direct-inversion barrier, 2×2 and 3×3 iterative ART sweeps, Kaczmarz’s squared-norm update rule, sparsity, conical beam overlap weights, and the MATLAB ART pipeline.',
     skimMinutes: 6,
     deepMinutes: 40,
     importance: 3,
     accent: 'rose',
     pipelineStage: 'reconstruction',
     prerequisiteTopicIds: ['attenuation-lambert-beer', 'math-foundations-inverse'],
-    sourceLectures: ['L2A s1–s28', 'N2 p1–p5', 'T3 p2–p3'],
+    sourceLectures: ['L2A s1–s28', 'N2 p1–p5', 'T3 p3', 'MATLAB Bonus'],
     status: 'done',
   },
   skimBox: {
     bullets: [
       {
-        text: 'A slice of thickness $s$ is decomposed into cubical **voxels** (displayed as 2D **pixels**), converting each ray’s extinction into $\\varepsilon_k = \\sum_i d_{ki}\\mu_i$ and stacking all rays into $\\boldsymbol{\\varepsilon} = A\\boldsymbol{\\mu}$.',
+        text: 'A slice of thickness $s$ is split into cubical **voxels** (displayed as 2D **pixels**), turning each ray’s extinction into $\\varepsilon_k = \\sum_i d_{ki}\\mu_i$ and stacking all rays into $\\boldsymbol{\\varepsilon} = A\\boldsymbol{\\mu}$.',
         sourceTag: '[L2A s4–s10]',
       },
       {
-        text: 'For a $512\\times 512$ slice ($262{,}144 \\approx 1/4\\text{ mill.}$ unknowns), a dense matrix $A$ needs $512^4 \\times 8\\text{ B} = 2^{39}\\text{ B} = \\mathbf{512\\text{ GB}}$, plus noisy overdetermined data and underflow block direct $\\boldsymbol{\\mu} = A^{-1}\\boldsymbol{\\varepsilon}$.',
-        sourceTag: '[L2A s11–s15 · N2 p1–p2]',
+        text: 'For a $512\\times 512$ slice ($262{,}144 \\approx 1/4\\text{ mill.}$ unknowns), a dense matrix $A$ needs $512^4 \\times 8\\text{ B} = 2^{39}\\text{ B} = \\mathbf{512\\text{ GB}}$. Noisy overdetermined data and numerical underflow also block direct $\\boldsymbol{\\mu} = A^{-1}\\boldsymbol{\\varepsilon}$.',
+        sourceTag: '[L2A s11–s15 · N2 p2]',
       },
       {
-        text: 'The $2\\times 2$ ART grid (`[[5,7],[6,2]]`) converges in 1 sweep; the $3\\times 3$ grid (`[[2,9,4],[4,9,2],[1,5,0]]`) is close after 1 sweep (`[[2.21,8.87,3.91],[4,9.08,1.92],[1,4.88,0.13]]`) and typically needs **10–50 iterations**.',
+        text: 'The $2\\times 2$ ART grid (`[[5,7],[6,2]]`) finishes in 1 sweep; the $3\\times 3$ grid (`[[2,9,4],[4,9,2],[1,5,0]]`) is close after 1 sweep (`[[2.21,8.87,3.91],[4,9.08,1.92],[1,4.88,0.13]]`) and typically needs **10–50 iterations**.',
         sourceTag: '[L2A s13–s21]',
       },
       {
-        text: 'Complete ART / Kaczmarz update for arbitrary ray weights $d_{ki}$: $\\boldsymbol{\\mu}_k^{i+1} = \\boldsymbol{\\mu}_k^i + \\frac{P_k - \\sum_{j=1}^N d_{kj}\\mu_{kj}^i}{\\mathbf{d}_k^2}\\mathbf{d}_k$ where $\\mathbf{d}_k^2 = \\sum_{j=1}^N d_{kj}^2$ (dividing by $\\sum d_{kj}$ fails whenever $d_{ki}\\neq 1$).',
-        sourceTag: '[L2A s23–s24 · N2 p4–p5]',
+        text: 'Complete ART / Kaczmarz update for arbitrary weights $d_{ki}$: $\\boldsymbol{\\mu}_k^{i+1} = \\boldsymbol{\\mu}_k^i + \\frac{P_k - \\sum_{j=1}^N d_{kj}\\mu_{kj}^i}{\\mathbf{d}_k^2}\\mathbf{d}_k$ with $\\mathbf{d}_k^2 = \\sum_{j=1}^N d_{kj}^2$ (dividing by $\\sum d_{kj}$ fails when $d_{ki}\\neq 1$).',
+        sourceTag: '[L2A s23–s25 · N2 p4–p5]',
       },
       {
-        text: 'Two ART strengths: (1) applicable to **any beam geometry**, (2) can **compensate for measurement/computation errors**; drawback: needs regularization and ~100× more compute time than FBP.',
+        text: 'Two ART strengths: works for **any beam geometry** and **compensates measurement/computation errors**. Trade-offs: needs regularization and runs **~100× slower than FBP**.',
         sourceTag: '[L2A s22 · N2 p3]',
       },
       {
-        text: 'Real system matrix $A$ is **sparse** (mostly zeros), needs frequent **recalibration** for mechanical drift, and weights **finite-width conical rays** by ray–voxel overlap area.',
-        sourceTag: '[L2A s25–s27]',
+        text: 'Real matrix $A$ is **sparse** (mostly zeros), needs frequent **recalibration** for mechanical drift, and models **finite-width conical beams** via ray–voxel overlap area. In MATLAB, `P = D * VO` needs $R \\ge N^2$ rays and $0 < \\lambda < 2$.',
+        sourceTag: '[L2A s26–s28 · CT1_matlab_ART · ART_Bonus_Task_Notes]',
       },
     ],
     mustRemember: [
@@ -77,7 +77,7 @@ export const topicAlgebraicReconstructionArt: TopicData = {
       definition:
         'A $512\\times 512$ slice has $262{,}144$ unknowns, so a dense system matrix $A$ requires $512^4\\times 8\\text{ B} = 512\\text{ GB}$; together with noise and numerical underflow, this forbids $\\boldsymbol{\\mu} = A^{-1}\\boldsymbol{\\varepsilon}$.',
       prerequisiteIds: ['c-linear-system-lsq'],
-      sourceTags: ['[L2A s11 · N2 p1–p2]'],
+      sourceTags: ['[L2A s11 · N2 p2]'],
     },
     {
       id: 'c-art-overdetermined',
@@ -97,7 +97,7 @@ export const topicAlgebraicReconstructionArt: TopicData = {
       definition:
         'Updates voxels along ray $k$ via $\\boldsymbol{\\mu}_k^{i+1} = \\boldsymbol{\\mu}_k^i + \\frac{P_k - \\sum_j d_{kj}\\mu_{kj}^i}{\\mathbf{d}_k^2}\\mathbf{d}_k$ where $\\mathbf{d}_k^2 = \\sum_j d_{kj}^2$, guaranteeing exact ray satisfaction for $d_{ki}\\neq 1$.',
       prerequisiteIds: ['c-art-overdetermined'],
-      sourceTags: ['[L2A s22–s24 · N2 p4–p5]'],
+      sourceTags: ['[L2A s22–s25 · N2 p4–p5]'],
     },
     {
       id: 'c-art-tradeoffs',
@@ -146,63 +146,94 @@ export const topicAlgebraicReconstructionArt: TopicData = {
           {
             label: 'Speed vs. FBP',
             value: '~100× slower',
-            note: 'Trade-off for arbitrary geometry [L2A s22]',
+            note: 'Trade-off for arbitrary geometry [L2A s22 · N2 p3]',
             tone: 'sky',
           },
         ],
         paragraphs: [
-          'Computing $A^{-1}$ directly is impossible because storing $512^4$ 8-byte doubles takes **512 GB**, and noisy overdetermined measurements have no exact intersection point anyway [L2A s11, s15].',
+          'Computing $A^{-1}$ directly fails because storing $512^4$ 8-byte entries takes **512 GB**, and noisy overdetermined rays have no exact intersection point anyway [L2A s11, s15].',
+          'As Prof. Rose’s slide notes, engineers had to wait for powerful computers before building the first CT scanner [L2A s11].',
         ],
         analogy: {
           title: 'Noisy X-ray Sudoku fixed one ray at a time',
-          body: 'Picture a CT slice as a Sudoku grid where you know the sum along every row, column, and diagonal—except there are **262,144 voxels** and every ray sum carries X-ray noise. Instead of inverting all equations at once, **ART (Kaczmarz’s method)** starts from an initial guess, checks **one ray** at a time for mismatch $\\delta_k$, and nudges only the voxels touched by that ray proportionally to how far the ray travels through each voxel [L2A s4, s14, s16, s21–s24].',
+          body: 'Picture a CT slice as a Sudoku grid where you know the sum along every row, column, and diagonal—except there are **262,144 voxels** and every ray sum carries X-ray noise. Instead of inverting all equations at once, **ART (Kaczmarz’s method)** starts from a guess, checks **one ray** at a time for mismatch $\\delta_k$, and nudges only the voxels hit by that ray in proportion to each voxel’s crossing length [L2A s4, s14, s16, s21–s24].',
         },
+        keyTerms: [
+          { term: 'Algebraic Reconstruction Technique (ART)', germanTerm: 'Algebraische Rekonstruktionstechnik', note: 'Iterative ray-by-ray solver for Aμ = ε [L2A s3, s22]' },
+          { term: 'Voxel vs. Pixel', germanTerm: 'Volumenelement / Bildelement', note: '3D cubical slice unit displayed as 2D gray pixel [L2A s4]' },
+        ],
         examFocus:
-          'When a ray crosses one voxel by $1.15\\,d$ and barely clips another by $0.11\\,d$ [L2A s25], dividing the residual by $\\sum d_{kj}^2$ (NOT $\\sum d_{kj}$) guarantees the updated ray sum matches the measurement $P_k$ identically [L2A s23–s24].',
-        sourceTag: '[L2A s4–s25]',
+          'When a ray crosses one voxel by $1.15\\,d$ and barely clips another by $0.11\\,d$ [L2A s25], dividing the residual by $\\sum d_{kj}^2$ (NOT $\\sum d_{kj}$) guarantees the updated ray sum matches $P_k$ identically [L2A s23–s24].',
+        sourceTag: '[L2A s4–s25 · N2 p3]',
       },
     ],
     technical: [
       {
         heading: 'Voxel Discretization & The 512 GB Memory Proof',
         paragraphs: [
-          'Splitting a slice of thickness $s$ into cubical voxels yields $\\varepsilon_k = \\sum_{i=1}^N d_{ki}\\mu_i$. A $3\\times 3$ grid needs 9 linearly independent equations (3 horizontal, 3 vertical, 3 diagonal with $\\sqrt{2}\\,d$) [L2A s4–s10]. Scaling to a clinical $512\\times 512$ slice proves direct inversion is impossible:',
+          'Decomposing a slice of thickness $s$ into cubical voxels turns Lambert-Beer extinction into $\\varepsilon_k = \\sum_{i=1}^N d_{ki}\\mu_i$ [L2A s4–s8]. A $3\\times 3$ grid needs 9 linearly independent equations (3 horizontal, 3 vertical, 3 diagonal with $\\sqrt{2}\\,d$) [L2A s9–s10].',
+          'Standard radiography only shows the total sum $\\varepsilon$ (so single $\\mu_i$ values cannot be separated, though high-attenuation bone stands out) [L2A s5]. Scaling algebraic inversion to a $512\\times 512$ slice breaks direct solving:',
+        ],
+        steps: [
+          '**Count unknowns (`L2A s11`)**: A $512 \\times 512$ slice has $N = 512^2 = 262{,}144 \\approx 1/4\\text{ million}$ unknown voxel values $\\mu_i$.',
+          '**Count dense matrix entries (`L2A s11`)**: A square system matrix $A$ has $512^2$ rows and $512^2$ columns $\\implies 512^4 = (2^9)^4 = 2^{36}$ elements.',
+          '**Convert to bytes (`L2A s11`)**: At 8 bytes per floating-point entry, $2^{36} \\times 2^3\\,\\text{B} = 2^{39}\\,\\text{B} = 2^{10+10+10+9}\\,\\text{B} = \\mathbf{512\\,\\text{GB}}$.',
+          '**Two extra blockers (`L2A s15 · N2 p2`)**: Direct $\\boldsymbol{\\mu} = A^{-1}\\boldsymbol{\\varepsilon}$ also suffers **numerical underflow**, and noisy overdetermined data ($m > n$) have no exact solution—so CT minimizes $|A\\boldsymbol{\\mu} - \\boldsymbol{\\varepsilon}|$ iteratively.',
         ],
         formulas: [
           {
-            label: '512 × 512 Dense Matrix Memory Proof',
+            label: '512 × 512 Dense Matrix Memory Proof [L2A s11]',
             latex:
               'N = 512^2 = 262{,}144 \\implies \\text{Memory}(A) = 512^4 \\times 8\\,\\text{B} = (2^9)^4\\cdot 2^3 = 2^{39}\\,\\text{B} = 512\\,\\text{GB}',
-            caption: 'Plus numerical underflow and noisy overdetermined equations force iterative least-squares [L2A s11, s15 · N2 p2].',
+            caption: 'Dense A⁻¹ is impossible; also note the green callout on s8: "Do we really know I₀?" (air calibration!).',
           },
+        ],
+        keyTerms: [
+          { term: 'Overdetermined system', germanTerm: 'Überbestimmtes Gleichungssystem', note: 'More noisy rays than unknowns → solve |Aμ − ε| = min [L2A s15]' },
+          { term: 'Numerical underflow', germanTerm: 'Numerischer Unterlauf', note: 'Values become too small for direct inversion A⁻¹ [N2 p2]' },
         ],
         sourceTag: '[L2A s4–s15 · N2 p1–p2]',
       },
       {
         heading: 'Exact Derivation of Kaczmarz / ART Update for d_ki ≠ 1',
         paragraphs: [
-          'Let measured extinction be $P_k = \\varepsilon_k + \\delta_k$, where $\\varepsilon_k = \\sum_i d_{ki}\\mu_{ki}^i$ is the current forward estimate. Updating $\\mu_{ki}^i \\to \\mu_{ki}^i + \\delta_{ki}$ must satisfy $\\varepsilon_k + \\delta_k = \\sum_i d_{ki}(\\mu_{ki}^i + \\delta_{ki})$, i.e. $\\delta_k = \\sum_i d_{ki}\\delta_{ki}$ [L2A s23].',
+          'For an arbitrary ray $k$, the forward projection is $p_k = \\varepsilon_k = \\sum_{i=1}^N d_{ki}\\mu_{ki} = \\mathbf{d}_k\\boldsymbol{\\mu}_k$, and the residual against the real measurement $P_k$ is $\\delta_k = P_k - p_k$ [L2A s23, s25].',
+          'Updating each voxel along ray $k$ by $\\delta_{ki}$ must increase the ray sum by exactly $\\delta_k$—which forces squared-norm normalization:',
         ],
-        bullets: [
-          '**Why naive $\\sum d_{kj}$ fails**: Plugging $\\delta_{ki} = \\frac{\\delta_k}{\\sum_j d_{kj}}d_{ki}$ gives $\\sum_i d_{ki}\\delta_{ki} = \\delta_k \\frac{\\sum_i d_{ki}^2}{\\sum_j d_{kj}} \\neq \\delta_k$ whenever $d_{ki} \\neq 1$ [L2A s23].',
-          '**Why squared norm $\\mathbf{d}_k^2 = \\sum d_{kj}^2$ succeeds**: Plugging $\\delta_{ki} = \\frac{\\delta_k}{\\mathbf{d}_k^2}d_{ki}$ gives $\\sum_i d_{ki}\\delta_{ki} = \\frac{\\delta_k}{\\mathbf{d}_k^2}\\sum_i d_{ki}^2 = \\delta_k$ identically [L2A s23–s24].',
+        steps: [
+          '**Consistency requirement (`L2A s23`, eq. 2–3)**: Enforcing $\\varepsilon_k + \\delta_k = \\sum_i d_{ki}(\\mu_{ki} + \\delta_{ki})$ yields the exact constraint $\\delta_k = \\sum_i d_{ki}\\delta_{ki}$.',
+          '**Unit-weight special case (`L2A s23`)**: If every hit voxel has $d_{ki} = 1$, simply split equally: $\\delta_{ki} = \\delta_k / N$.',
+          '**Why naive $\\sum d_{kj}$ FAILS (`L2A s23–s24`)**: Trying $\\delta_{ki} = \\frac{\\delta_k}{\\sum_j d_{kj}}d_{ki}$ gives $\\sum_i d_{ki}\\delta_{ki} = \\delta_k \\frac{\\sum_i d_{ki}^2}{\\sum_j d_{kj}} \\neq \\delta_k$ whenever $d_{ki} \\neq 1$.',
+          '**Why squared norm $\\mathbf{d}_k^2$ SUCCEEDS (`L2A s24`, eq. 5)**: Dividing by $\\mathbf{d}_k^2 = \\sum_j d_{kj}^2$ gives $\\sum_i d_{ki}\\delta_{ki} = \\frac{\\delta_k}{\\mathbf{d}_k^2}\\sum_i d_{ki}^2 = \\delta_k$ identically!',
         ],
         formulas: [
           {
-            label: 'Complete ART / Kaczmarz Vector Update',
+            label: 'Naive Guess Fails vs. Kaczmarz Squared-Norm Cancellation [L2A s23–s24]',
             latex:
-              '\\boldsymbol{\\mu}_k^{i+1} = \\boldsymbol{\\mu}_k^{i} + \\frac{P_k - \\sum_{j=1}^{N} d_{kj}\\mu_{kj}^{i}}{\\mathbf{d}_k^2}\\,\\mathbf{d}_k, \\qquad \\mathbf{d}_k^2 = \\sum_{j=1}^{N} d_{kj}^2',
-            caption: 'Evaluated ray by ray across all angles for 10–50 iterations [L2A s21, s24].',
+              '\\sum_i d_{ki}\\!\\left(\\frac{\\delta_k}{\\sum_j d_{kj}}d_{ki}\\right) = \\delta_k\\frac{\\sum_i d_{ki}^2}{\\sum_j d_{kj}} \\neq \\delta_k, \\qquad \\sum_i d_{ki}\\!\\left(\\frac{\\delta_k}{\\mathbf{d}_k^2}d_{ki}\\right) = \\delta_k\\frac{\\mathbf{d}_k^2}{\\mathbf{d}_k^2} = \\delta_k',
+            caption: 'Mirko’s concrete 5-voxel check [N2 p4]: for weights [2, 3, 5, 1, 2], voxel 1 divides by 2²+3²+5²+1²+2² = 43, NOT 2+3+5+1+2 = 13.',
+          },
+          {
+            label: 'Complete ART / Kaczmarz Vector Update [L2A s24–s25]',
+            latex:
+              '\\boldsymbol{\\mu}_k^{i+1} = \\boldsymbol{\\mu}_k^{i} + \\frac{P_k - p_k^i}{\\mathbf{d}_k^2}\\,\\mathbf{d}_k = \\boldsymbol{\\mu}_k^{i} + \\frac{P_k - \\sum_{j=1}^{N} d_{kj}\\mu_{kj}^{i}}{\\mathbf{d}_k^2}\\,\\mathbf{d}_k, \\qquad \\mathbf{d}_k^2 = \\sum_{j=1}^{N} d_{kj}^2',
+            caption: 'Applied ray by ray across all angles for 10–50 iterations; a slice historically took ~1 hour (~100× slower than FBP) [L2A s21 · N2 p3].',
           },
         ],
         memoryHook:
           'Squared-norm sanity check: in $\\delta_{ki} = (\\delta_k / \\mathbf{d}_k^2)\\,d_{ki}$, the denominator MUST be $\\mathbf{d}_k^2 = \\sum d_{kj}^2$. Multiplying by $d_{ki}$ and summing over $i$ cancels $\\sum d_{ki}^2 / \\sum d_{kj}^2 = 1$, forcing the updated ray sum to hit $P_k$ identically [L2A s23–s24].',
-        sourceTag: '[L2A s21–s24 · N2 p4–p5]',
+        keyTerms: [
+          { term: 'Kaczmarz method', germanTerm: 'Kaczmarz-Verfahren', note: 'Iterative row-action solver underlying ART [L2A s22]' },
+          { term: 'Squared ray norm d_k²', germanTerm: 'Quadrierte Strahlnorm', note: 'Σ d_kj² denominator ensuring exact ray satisfaction [L2A s24]' },
+          { term: 'Forward projection p_k', germanTerm: 'Vorwärtsprojektion', note: 'Current model ray sum Σ d_kj μ_kj^i [L2A s25]' },
+          { term: 'Regularization', germanTerm: 'Regularisierung', note: 'Required for fast, reliable ART convergence [L2A s22 · N2 p3]' },
+        ],
+        sourceTag: '[L2A s21–s25 · N2 p3–p5]',
       },
       {
         heading: 'Oblique Rays, Sparsity, Calibration & Conical Beams',
         paragraphs: [
-          'On a $5\\times 5$ grid (25 voxels total), a single $30^\\circ$ parallel ray intersects only **7 voxels** with unequal path lengths—leaving the other 18 entries in that row of $A$ equal to zero [L2A s25–s26]:',
+          'On a $5\\times 5$ grid (25 voxels total), a single $30^\\circ$ parallel ray intersects only **7 voxels** with unequal path lengths—leaving the other 18 entries in that row of $A$ equal to zero [L2A s25–s26].',
         ],
         miniTable: {
           caption: '30° oblique parallel ray weights across a 5 × 5 voxel grid [L2A s25]',
@@ -218,23 +249,91 @@ export const topicAlgebraicReconstructionArt: TopicData = {
           ],
         },
         bullets: [
-          '**Sparsity & Recalibration (`L2A s26`)**: Matrix $A$ is mostly zeros (sparse, enabling practical storage), yet encodes scanner geometry factors that require frequent recalibration due to mechanical instabilities.',
-          '**Finite-thickness conical beams (`L2A s27`)**: Real rays have finite width set by detector pixel size and diverge conically — the **area of ray–voxel overlap** gives a better weight estimate $d_{ki}$ than 1D line length.',
-          '**MATLAB ART exercise (`L2A s28`)**: Object $O$ ($N\\times N$) reshaped to $VO$ ($N^2\\times 1$), system matrix $D$ ($R\\times N^2$), forward projection $P = D\\cdot VO$, reconstructed by `VART`.',
+          '**Sparsity (`L2A s26 · N2 p2`)**: Because one ray crosses only a small strip of voxels, matrix $A$ is mostly zeros (**sparse**) and stored compactly by saving only non-zero entries and positions.',
+          '**Frequent Recalibration (`L2A s26`)**: In theory $A$’s geometry factors are estimated once, but mechanical scanner instabilities cause continuous maladjustment—requiring frequent recalibration.',
+          '**Finite-Thickness Conical Beams (`L2A s27 · N2 p5`)**: Real rays are not zero-width needle lines; width is set by **detector pixel size** and the beam is **conical** (*Kegelstrahl*), so **ray–voxel overlap area** estimates $d_{ki}$.',
         ],
         clinicalPearl:
-          'Unlike analytical FBP (which requires regular parallel or rebinned fan geometry), ART natively models **arbitrary beam geometries**—including diverging conical beams weighted by ray–voxel overlap area—and compensates measurement/computation errors, at the cost of frequent mechanical recalibration and ~100× slower compute time [L2A s22, s26–s27].',
-        sourceTag: '[L2A s25–s28]',
+          'Unlike analytical FBP (which requires regular parallel or rebinned fan geometry), ART natively models **arbitrary beam geometries**—including diverging conical beams weighted by ray–voxel overlap area—and compensates measurement/computation errors, at the cost of frequent mechanical recalibration and ~100× slower compute time [L2A s22, s26–s27 · N2 p3].',
+        keyTerms: [
+          { term: 'Sparse matrix', germanTerm: 'Dünnbesetzte Matrix', note: 'Mostly zeros; stores only non-zero entries & indices [L2A s26 · N2 p2]' },
+          { term: 'Conical beam', germanTerm: 'Kegelstrahl', note: 'Real finite-thickness beam weighted by voxel overlap area [L2A s27]' },
+          { term: 'Ray row labels', germanTerm: 'Strahl (Waag / Senk / Diag)', note: 'German matrix labels on L2A s26 (horiz / vert / diag)' },
+          { term: 'Recalibration', germanTerm: 'Rekalibrierung', note: 'Re-estimates geometry factors after mechanical drift [L2A s26]' },
+        ],
+        sourceTag: '[L2A s25–s27 · N2 p2, p5]',
+      },
+      {
+        heading: 'MATLAB ART Pipeline & Bonus Task Experimental Findings',
+        highlights: [
+          {
+            label: '10 × 10 Phantom',
+            value: '4.88% error',
+            note: '270 rays (18 × 15), λ = 0.5, 25 loops',
+            tone: 'sky',
+          },
+          {
+            label: '50 × 50 Phantom',
+            value: '2.63% error',
+            note: '5,625 rays (75 × 75), λ = 0.5, 25 loops',
+            tone: 'emerald',
+          },
+          {
+            label: 'Step Size λ',
+            value: '0 < λ < 2',
+            note: 'λ = 1.0 fastest; λ ≥ 2 diverges',
+            tone: 'amber',
+          },
+          {
+            label: 'Ray Order',
+            value: 'Shuffled wins',
+            note: 'Loop 1 residual ~97 vs. ~320 sequential',
+            tone: 'rose',
+          },
+        ],
+        paragraphs: [
+          'The MATLAB ART assignment simulates a complete CT scan from a known phantom $O$, then hides $O$ and $V_O$ so the solver reconstructs $V_{\\text{ART}}$ using only $P$ and $D$ [L2A s28 · CT1_matlab_ART p1–p2].',
+        ],
+        steps: [
+          '**Load & flatten phantom (`O` → `VO`)**: Load $N\\times N$ attenuation phantom `O` (`phantom.m`, inspect via `imshow`) and vectorize sequentially into $V_O \\in \\mathbb{R}^{N^2}$ [CT1_matlab_ART p1].',
+          '**Build sparse projection matrix `D`**: Compute $D \\in \\mathbb{R}^{R\\times N^2}$ storing ray–voxel intersection lengths $d_{ij}$ across $0^\\circ\\text{–}180^\\circ$ (since $180^\\circ\\text{–}360^\\circ$ repeats the same parallel rays backwards) and beam width $\\sqrt{2}N$ to hit corners at $45^\\circ$ [CT1_matlab_ART p1 · ART_Bonus_Task_Notes p2].',
+          '**Simulate measurement (`P = D * VO`)**: Compute synthetic sinogram vector $P = D V_O$, then **hide `O` and `VO`** (no cheating during ART!) [L2A s28 · CT1_matlab_ART p1].',
+          '**Initialize & iterate (`VART`)**: Set `VART = zeros(N^2, 1)` and sweep through rays $i = 1\\dots R$ updating $V_{\\text{ART}}$ with relaxation step size $\\lambda$ using only `P` and `D` [CT1_matlab_ART p2 · ART_Bonus_Task_Notes p1].',
+        ],
+        formulas: [
+          {
+            label: 'MATLAB Forward Model & Relaxed ART Update [CT1_matlab_ART p1 · ART_Bonus_Task_Notes p1]',
+            latex:
+              'P = D V_O, \\qquad V_{\\text{ART}} \\leftarrow V_{\\text{ART}} + \\lambda\\,\\frac{P_i - (d_i \\cdot V_{\\text{ART}})}{\\sum_j d_{ij}^2}\\,d_i',
+            caption: 'Relaxation factor λ ∈ (0, 2) controls convergence speed vs. noise sensitivity (λ = 0.5 used in baseline runs).',
+          },
+        ],
+        miniTable: {
+          caption: 'Bonus Task Q1–Q3 verification, ray-count, and convergence benchmarks [ART_Bonus_Task_Notes p1–p2]',
+          headers: ['Bonus Question', 'Key Quantitative Result & Takeaway'],
+          rows: [
+            ['**Q1: Verification**', '(1) Compare visually & % error vs. $O$ (`4.88%` on $10\\times 10$, `2.63%` on $50\\times 50$); (2) Check data residual $\\|D\\cdot V_{\\text{ART}} - P\\|_2$ without $O$ (`0.11` & `2.09`); (3) **All-ones test** (all pixels $=1 \\implies$ output equals chord length, max `13.05` $< 10\\sqrt{2} = 14.14$).'],
+            ['**Q2: Ray Count ($50\\times 50$, $N^2 = 2{,}500$)**', 'Need $R \\ge N^2$: `750` rays $\\to 35.4\\%$ error (streaks); `2,520` rays $\\to 12.4\\%$; `5,625` rays ($75\\times 75$) $\\to 2.9\\%$ clean image. Use $0^\\circ\\text{–}180^\\circ$ and width $\\sqrt{2}N$.'],
+            ['**Q3: Convergence & $\\lambda$**', 'Error drops sharply in loops 1–5 (`~30% → 8–12%`), then refines edges in loops 10–25. $\\lambda = 1.0$ (`~2%`) beats $\\lambda = 0.5$ (`~3%`) and $\\lambda = 0.2$ (`~5%`); $\\lambda \\ge 2$ diverges.'],
+            ['**Q3: Ray Ordering**', 'Shuffled ray order cuts loop-1 residual dramatically (`~97` vs. `~320` sequential, which repeats adjacent parallel rays back-to-back); both catch up by loops 12–15.'],
+          ],
+        },
+        keyTerms: [
+          { term: 'Projection matrix D', germanTerm: 'Projektionsmatrix', note: 'Sparse R × N² matrix of crossing lengths d_ij [CT1_matlab_ART p1]' },
+          { term: 'Relaxation parameter λ', germanTerm: 'Relaxationsparameter', note: 'Step size 0 < λ < 2; λ ≥ 2 diverges [ART_Bonus_Task_Notes p2]' },
+          { term: 'Data residual', germanTerm: 'Residuum', note: '||D · V_ART − P||₂ checks fit without ground truth O [ART_Bonus_Task_Notes p1]' },
+        ],
+        sourceTag: '[L2A s28 · CT1_matlab_ART p1–p3 · ART_Bonus_Task_Notes p1–p2]',
       },
     ],
     formulasAndEdgeCases: [
       {
         heading: 'Exact Lecture 2×2 ART Hand Walkthrough (Exact Convergence in 1 Sweep)',
         paragraphs: [
-          'With vertical sums $[11, 9]$, horizontal sums $[12, 8]$, and diagonal sums $\\searrow = 7$, $\\swarrow = 13$, three sequential projection steps recover the exact $2\\times 2$ ground truth in a single sweep [L2A s13, s16 · T3 p2–p3]:',
+          'With vertical sums $[11, 9]$, horizontal sums $[12, 8]$, and diagonal sums $\\searrow = 7$, $\\swarrow = 13$ (simplified $d = 1\\text{ mm}$), three sequential projection steps recover the exact $2\\times 2$ ground truth in a single sweep [L2A s12–s16]:',
         ],
         matrixWalkthrough: {
-          title: '2 × 2 ART Voxel Grid Progression [L2A s13, s16 · T3 p2–p3]',
+          title: '2 × 2 ART Voxel Grid Progression [L2A s13–s16]',
           grids: [
             {
               label: '1. Init from verticals [11, 9]',
@@ -262,12 +361,12 @@ export const topicAlgebraicReconstructionArt: TopicData = {
             },
           ],
         },
-        sourceTag: '[L2A s13, s16 · T3 p2–p3]',
+        sourceTag: '[L2A s12–s16]',
       },
       {
         heading: 'Exact Lecture 3×3 ART Grid & Why 10–50 Iterations Are Needed',
         paragraphs: [
-          'For the $3\\times 3$ lecture grid (horizontal sums $[15, 15, 6]$, vertical sums $[7, 23, 6]$), one full pass across all four projection directions gets close to the truth—but leaves residual errors that require **10–50 sweeps** to converge [L2A s17–s21]:',
+          'For the $3\\times 3$ lecture grid (horizontal sums $[15, 15, 6]$, vertical sums $[7, 23, 6]$, all $d = 1$), one full pass across all four directions approaches the truth—but leaves residual errors requiring **10–50 sweeps** [L2A s17–s21]:',
         ],
         matrixWalkthrough: {
           title: '3 × 3 Ground Truth vs. After 1 Full ART Sweep [L2A s17–s21]',
@@ -293,11 +392,41 @@ export const topicAlgebraicReconstructionArt: TopicData = {
           ],
         },
         steps: [
-          '**ART vs. FBP trade-off (`L2A s22 · N2 p3`)**: ART delivers two major advantages (works for any beam geometry and compensates measurement/computation errors), but runs **~100× slower than FBP** and requires regularization against noise.',
+          '**Sweep sequence (`L2A s18–s21`)**: Init from horiz `[15,15,6]` $\\to$ update diag $\\searrow$ `[1,9,11,11,4]` $\\to$ update vert `[7,23,6]` $\\to$ update diag $\\swarrow$ `[2,13,14,7,0]` $\\to$ repeat horiz `[15,15,6]`.',
+          '**ART vs. FBP trade-off (`L2A s22 · N2 p3`)**: ART works for any beam geometry and compensates measurement/computation errors, but runs **~100× slower than FBP** and requires regularization against noise.',
         ],
         checkWithLecturer:
-          'Student notes N2 p1 misread L2A s11 ("≈ 1/4 mill." = 262,144 voxels) as "1.4 million". Always use 512² = 262,144 so 512⁴ × 8 B = 512 GB stays exact [L2A s11].',
-        sourceTag: '[L2A s11–s24 · N2 p1–p3]',
+          'Student notes N2 p2 misread L2A s11 ("≈ 1/4 mill." = 262,144 voxels) as "1.4 million". Always use 512² = 262,144 so 512⁴ × 8 B = 512 GB stays exact [L2A s11 · N2 p2].',
+        sourceTag: '[L2A s17–s22 · N2 p2–p3]',
+      },
+      {
+        heading: 'Tutorial 3 Binary 2×2 ART Exercise & Missing-Diagonal Rank Drop',
+        paragraphs: [
+          'Tutorial 3 p3 tests a binary $2\\times 2$ model ($a_{ij} \\in \\{0, 1\\}$) with vertical sums `[0.7, 1.0]`, horizontal sums `[0.3, 1.4]`, and one main diagonal `0.9` [T3 p3].',
+          'Without the `0.9` diagonal, the remaining four equations satisfy $\\text{Row}_1 + \\text{Row}_2 = \\text{Col}_1 + \\text{Col}_2 = 1.7$, dropping rank from 4 to 3 and leaving an unresolvable checkerboard nullspace [T3 p3].',
+        ],
+        matrixWalkthrough: {
+          title: 'Tutorial 3 Binary 2×2 System: Exact Solution vs. Missing Diagonal [T3 p3]',
+          grids: [
+            {
+              label: 'Exact Solution (5 rays, rank 4)',
+              values: [
+                ['0.1', '0.2'],
+                ['0.6', '0.8'],
+              ],
+              caption: 'Rows [0.3, 1.4], cols [0.7, 1.0], diag ↘ 0.1 + 0.8 = 0.9',
+            },
+            {
+              label: 'Missing 0.9 Diag (rank 3)',
+              values: [
+                ['t', '0.3 − t'],
+                ['0.7 − t', '0.7 + t'],
+              ],
+              caption: 'Infinitely many solutions for any t (checkerboard nullspace ±c)!',
+            },
+          ],
+        },
+        sourceTag: '[T3 p3]',
       },
     ],
   },
@@ -309,7 +438,7 @@ export const topicAlgebraicReconstructionArt: TopicData = {
         {
           criterion: 'Memory (512 × 512)',
           values: ['Impossible: 512 GB dense + underflow', 'Feasible via sparse matrix A', 'Very low memory'],
-          sourceTag: '[L2A s11, s26]',
+          sourceTag: '[L2A s11, s26 · N2 p2]',
         },
         {
           criterion: 'Compute speed',
@@ -335,12 +464,12 @@ export const topicAlgebraicReconstructionArt: TopicData = {
         {
           criterion: 'Naive: δ_ki = (δ_k / Σ d_kj) · d_ki',
           values: ['δ_k · (Σ d_ki² / Σ d_kj) ≠ δ_k', 'No — mis-scales oblique and conical rays'],
-          sourceTag: '[L2A s23]',
+          sourceTag: '[L2A s23–s24]',
         },
         {
           criterion: 'Kaczmarz: δ_ki = (δ_k / Σ d_kj²) · d_ki',
           values: ['δ_k · (Σ d_ki² / Σ d_kj²) = δ_k', 'Yes — satisfies ray k identically'],
-          sourceTag: '[L2A s23–s24]',
+          sourceTag: '[L2A s24]',
         },
       ],
     },
@@ -350,7 +479,7 @@ export const topicAlgebraicReconstructionArt: TopicData = {
       id: 'eq-art-512gb',
       question:
         'Show quantitatively why direct matrix inversion μ = A⁻¹ε is impractical for a 512×512 CT slice, and state two additional practical reasons why CT uses iterative algebraic methods instead.',
-      sourceTag: '[L2A s11–s15, s26 · N2 p1–p2]',
+      sourceTag: '[L2A s11–s15, s26 · N2 p2]',
       keyTerms: ['512² = 262,144', '512⁴ × 8 bytes', '512 GB', 'sparse', 'overdetermined / noise', 'underflow'],
       oneSentence:
         'A 512×512 slice has 512² = 262,144 voxels, so a dense system matrix has 512⁴ × 8 B = 512 GB (plus noisy overdetermined data and numerical underflow block exact inversion), whereas ART exploits A’s sparsity iteratively [L2A s11–s15, s26 · N2 p2].',
@@ -363,14 +492,14 @@ export const topicAlgebraicReconstructionArt: TopicData = {
       id: 'eq-art-kaczmarz-proof',
       question:
         'Derive the ART (Kaczmarz) update formula for arbitrary ray–voxel path lengths d_ki ≠ 1, and prove why dividing by Σ d_kj fails.',
-      sourceTag: '[L2A s23–s24 · N2 p4–p5]',
+      sourceTag: '[L2A s23–s25 · N2 p4–p5]',
       keyTerms: ['δ_k = Σ d_ki δ_ki', 'naive Σ d_kj fails', 'squared norm d_k² = Σ d_kj²', 'μ_k^(i+1) formula'],
       oneSentence:
         'To satisfy δ_k = Σ d_ki δ_ki when path lengths d_ki ≠ 1, the correction must be δ_ki = (δ_k / d_k²) d_ki with d_k² = Σ d_kj², because dividing by Σ d_kj leaves a mismatch factor (Σ d_ki²)/(Σ d_kj) ≠ 1 [L2A s23–s24].',
       fiveLines:
-        '1. Let P_k be measured extinction and Σ d_kj μ_kjⁱ be the current forward estimate, leaving residual δ_k = P_k − Σ d_kj μ_kjⁱ.\n2. Exact ray consistency ε_k + δ_k = Σ d_ki(μ_ki + δ_ki) requires Σ d_ki δ_ki = δ_k.\n3. Trying naive δ_ki = (δ_k / Σ d_kj) d_ki gives Σ d_ki δ_ki = δ_k (Σ d_ki² / Σ d_kj) ≠ δ_k whenever d_ki ≠ 1.\n4. Choosing δ_ki = (δ_k / d_k²) d_ki with d_k² = Σ d_kj² gives Σ d_ki δ_ki = (δ_k / d_k²) Σ d_ki² = δ_k identically.\n5. Thus μ_k^(i+1) = μ_k^i + [(P_k − Σ d_kj μ_kj^i) / d_k²] d_k [L2A s23–s24].',
+        '1. Let P_k be measured extinction and Σ d_kj μ_kjⁱ be the current forward estimate, leaving residual δ_k = P_k − Σ d_kj μ_kjⁱ.\n2. Exact ray consistency ε_k + δ_k = Σ d_ki(μ_ki + δ_ki) requires Σ d_ki δ_ki = δ_k.\n3. Trying naive δ_ki = (δ_k / Σ d_kj) d_ki gives Σ d_ki δ_ki = δ_k (Σ d_ki² / Σ d_kj) ≠ δ_k whenever d_ki ≠ 1.\n4. Choosing δ_ki = (δ_k / d_k²) d_ki with d_k² = Σ d_kj² gives Σ d_ki δ_ki = (δ_k / d_k²) Σ d_ki² = δ_k identically.\n5. Thus μ_k^(i+1) = μ_k^i + [(P_k − Σ d_kj μ_kj^i) / d_k²] d_k [L2A s23–s25].',
       fullParagraph:
-        'In ART, when ray k intersects voxels with unequal geometric weights d_ki (e.g., oblique or finite-width rays), updating the voxel estimates from μ_ki^i to μ_ki^i + δ_ki must increase the predicted ray sum by the exact residual δ_k = P_k − Σ_{j=1}^N d_kj μ_kj^i, meaning Σ_i d_ki δ_ki = δ_k [L2A s23]. If one naively normalizes by the linear sum δ_ki = (δ_k / Σ_j d_kj) d_ki, substituting back yields Σ_i d_ki δ_ki = δ_k (Σ_i d_ki² / Σ_j d_kj), which fails to equal δ_k whenever nonzero weights differ from 1 [L2A s23]. Replacing the denominator with the squared norm d_k² = Σ_{j=1}^N d_kj² gives δ_ki = (δ_k / d_k²) d_ki, so Σ_i d_ki δ_ki = δ_k (d_k² / d_k²) = δ_k identically [L2A s23–s24]. In vector notation, this yields the complete Kaczmarz/ART update μ_k^{i+1} = μ_k^i + [(P_k − Σ_{j=1}^N d_kj μ_kj^i) / d_k²] d_k [L2A s24].',
+        'In ART, when ray k intersects voxels with unequal geometric weights d_ki (e.g., oblique or finite-width rays), updating the voxel estimates from μ_ki^i to μ_ki^i + δ_ki must increase the predicted ray sum by the exact residual δ_k = P_k − Σ_{j=1}^N d_kj μ_kj^i, meaning Σ_i d_ki δ_ki = δ_k [L2A s23]. If one naively normalizes by the linear sum δ_ki = (δ_k / Σ_j d_kj) d_ki, substituting back yields Σ_i d_ki δ_ki = δ_k (Σ_i d_ki² / Σ_j d_kj), which fails to equal δ_k whenever nonzero weights differ from 1 [L2A s24]. Replacing the denominator with the squared norm d_k² = Σ_{j=1}^N d_kj² gives δ_ki = (δ_k / d_k²) d_ki, so Σ_i d_ki δ_ki = δ_k (d_k² / d_k²) = δ_k identically [L2A s24]. In vector notation, this yields the complete Kaczmarz/ART update μ_k^{i+1} = μ_k^i + [(P_k − Σ_{j=1}^N d_kj μ_kj^i) / d_k²] d_k [L2A s25].',
     },
     {
       id: 'eq-art-pros-cons-geometry',
@@ -389,10 +518,10 @@ export const topicAlgebraicReconstructionArt: TopicData = {
   commonMistakes: [
     {
       id: 'cm-t6-14m',
-      misconception: 'Writing 1.4 million voxels for a 512×512 CT slice (copying the N2 p1 typo).',
+      misconception: 'Writing 1.4 million voxels for a 512×512 CT slice (copying the N2 p2 typo).',
       correction:
-        '512² = 262,144 ≈ 1/4 million (0.25 million), NOT 1.4 million! That is why 512⁴ × 8 B = 2³⁹ B = 512 GB [L2A s11].',
-      sourceTag: '[L2A s11 · N2 p1]',
+        '512² = 262,144 ≈ 1/4 million (0.25 million), NOT 1.4 million! That is why 512⁴ × 8 B = 2³⁹ B = 512 GB [L2A s11 · N2 p2].',
+      sourceTag: '[L2A s11 · N2 p2]',
     },
     {
       id: 'cm-t6-denom',
@@ -533,8 +662,8 @@ export const topicAlgebraicReconstructionArt: TopicData = {
         'Update voxels μ_ki^(i+1) = μ_ki^i + δ_ki and advance to ray k + 1',
       ],
       explanation:
-        'This four-step loop executes the exact Kaczmarz update μ_k^(i+1) = μ_k^i + [(P_k − Σ d_kj μ_kj^i) / d_k²] d_k ray by ray [L2A s23–s24].',
-      sourceTag: '[L2A s23–s24]',
+        'This four-step loop executes the exact Kaczmarz update μ_k^(i+1) = μ_k^i + [(P_k − Σ d_kj μ_kj^i) / d_k²] d_k ray by ray [L2A s23–s25].',
+      sourceTag: '[L2A s23–s25]',
     },
   ],
   explainBack: [
@@ -542,7 +671,7 @@ export const topicAlgebraicReconstructionArt: TopicData = {
       id: 'eb-t6-why-art',
       prompt:
         'Explain why we cannot simply solve μ = A⁻¹ε for a clinical 512×512 CT slice, and explain intuitively how ART/Kaczmarz solves the problem instead.',
-      sourceTag: '[L2A s11–s16, s23–s26]',
+      sourceTag: '[L2A s11–s16, s23–s26 · N2 p2]',
       modelAnswer:
         'A 512×512 slice has 512² = 262,144 voxels, so a dense system matrix A requires 512⁴ × 8 B = 512 GB, while noisy overdetermined measurements make Aμ = ε inconsistent and prone to numerical underflow. Because A is actually sparse, ART starts from an initial guess and updates only the voxels crossed by each ray k one ray at a time, repeating 10–50 cycles to minimize |Aμ − ε|.',
       rubricPoints: [
@@ -555,7 +684,7 @@ export const topicAlgebraicReconstructionArt: TopicData = {
       id: 'eb-t6-sq-norm',
       prompt:
         'Walk through the proof of why ART divides by Σ d_kj² rather than Σ d_kj when rays cross voxels obliquely.',
-      sourceTag: '[L2A s23–s24 · N2 p4–p5]',
+      sourceTag: '[L2A s23–s25 · N2 p4–p5]',
       modelAnswer:
         'After adding voxel corrections δ_ki along ray k, the total ray change must equal the residual: Σ d_ki δ_ki = δ_k. Weighting each correction proportionally to d_ki with naive denominator Σ d_kj produces δ_k · (Σ d_ki² / Σ d_kj), which fails whenever d_ki ≠ 1. Dividing by the squared norm d_k² = Σ d_kj² instead makes Σ d_ki δ_ki = δ_k · (Σ d_ki² / Σ d_kj²) = δ_k identically.',
       rubricPoints: [
@@ -567,14 +696,19 @@ export const topicAlgebraicReconstructionArt: TopicData = {
   ],
   flaggedSlides: [
     {
-      sourceTag: '[L2A s11 · N2 p1]',
+      sourceTag: '[L2A s11 · N2 p2]',
       issue:
-        'Mirko’s notes (N2 p1) misread "≈ 1/4 mill." on L2A s11 as "1.4 million" unknowns for 512×512. The exact count is 512² = 262,144 (≈ 0.25 million), consistent with 512⁴ × 8 B = 512 GB.',
+        'Mirko’s handwritten notes (N2 p2) misread "≈ 1/4 mill." on L2A s11 as "1.4 millions" unknowns for 512×512. The exact count is 512² = 262,144 (≈ 0.25 million), matching 512⁴ × 8 B = 512 GB.',
+    },
+    {
+      sourceTag: '[L2A s10, s15, s20, s26]',
+      issue:
+        'Minor slide typos verified visually: s10/s11/s26 print ε_A2 instead of ε_A3 on horiz3/Waag3; s15’s matrix prints last row [0 0 1 1] instead of [0 1 1 0] for μ₂₁+μ₁₂=13; s20 copies bottom-left −0.47 from s19 as −0.57.',
     },
     {
       sourceTag: '[L2A s24–s25]',
       issue:
-        'Slide L2A s25 prints a typo superscript μ_k^{i+i} instead of μ_k^{i+1}, and s24 uses subscript k on both μ_k^{i+1} (update step) and d_k / P_k.',
+        'Slide L2A s24 prints Δ_k = (δ_{k1}, δ_{k1}, …, δ_{kN}) (duplicate index k1) and s25 prints superscript μ_k^{i+i} instead of μ_k^{i+1}.',
     },
   ],
 };

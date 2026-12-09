@@ -13,43 +13,43 @@ export const topicMathFoundationsInverse: TopicData = {
     accent: 'amber',
     pipelineStage: 'reconstruction',
     prerequisiteTopicIds: ['attenuation-lambert-beer'],
-    sourceLectures: ['T1 p1–p3', 'T2 p1–p5'],
+    sourceLectures: ['T1 p1–p3', 'T2 p1–p5', 'L2B s5'],
     status: 'done',
   },
   skimBox: {
     bullets: [
       {
-        text: 'An operator $\\mathcal{A}[f] = g$ maps an attenuation function $f$ to projection data $g$; it is linear when $\\mathcal{A}[\\alpha f_1 + \\beta f_2] = \\alpha\\mathcal{A}[f_1] + \\beta\\mathcal{A}[f_2]$, and its $L^2$ adjoint $\\mathcal{A}^*$ satisfies $\\langle \\mathcal{A}[f], g\\rangle = \\langle f, \\mathcal{A}^*[g]\\rangle$.',
+        text: 'A linear operator $\\mathcal{A}[f] = g$ maps an attenuation function $f$ to measured data $g$. Its $L^2$ adjoint $\\mathcal{A}^*$ satisfies $\\langle \\mathcal{A}[f], g\\rangle = \\langle f, \\mathcal{A}^*[g]\\rangle$ (backprojection is the adjoint of Radon, not its inverse).',
         sourceTag: '[T1 p1]',
       },
       {
-        text: 'Fourier scaling $g(x) = f(ax) \\implies \\tilde{g}(\\nu) = \\frac{1}{|a|}\\tilde{f}(\\nu/a)$ shows that narrower features in space require wider frequency spectra; exact pairs: $e^{-a|x|} \\leftrightarrow \\frac{2a}{a^2+(2\\pi\\nu)^2}$ and $\\delta(x) \\leftrightarrow 1$.',
+        text: 'Fourier scaling $g(x) = f(ax) \\implies \\tilde{g}(\\nu) = \\frac{1}{|a|}\\tilde{f}(\\nu/a)$ links narrow spatial detail to wide frequency spectra. Exact pairs: $e^{-a|x|} \\leftrightarrow \\frac{2a}{a^2+(2\\pi\\nu)^2}$ and $\\delta(x) \\leftrightarrow 1$.',
         sourceTag: '[T1 p2]',
       },
       {
-        text: 'The Convolution Theorem $\\mathcal{F}[f * g] = \\mathcal{F}[f]\\cdot\\mathcal{F}[g]$ turns spatial projection filtering into simple frequency-domain multiplication.',
+        text: 'The Convolution Theorem $\\mathcal{F}[f * g] = \\mathcal{F}[f] \\cdot \\mathcal{F}[g]$ turns spatial projection filtering into simple frequency-domain multiplication.',
         sourceTag: '[T1 p2]',
       },
       {
-        text: 'Hadamard well-posedness requires (1) existence, (2) uniqueness, and (3) stability; even a bounded forward operator $\\|\\mathcal{A}[f]\\|\\le C\\|f\\|$ can have an unbounded, noise-amplifying inverse requiring regularization.',
+        text: 'Hadamard well-posedness demands (1) existence, (2) uniqueness, and (3) stability. Even a bounded forward operator $\\|\\mathcal{A}[f]\\| \\le C\\|f\\|$ can have an unbounded inverse that amplifies noise.',
         sourceTag: '[T2 p1–p2]',
       },
       {
-        text: 'Continuous integrals are discretized by Riemann sums and the Midpoint Rule $Q_n = \\sum_{i=1}^n f(t_i)\\Delta x$ ($Q_4 = 2.625$ vs. exact $8/3 \\approx 2.6667$ for $\\int_0^2 x^2\\,dx$).',
+        text: 'Riemann sums and the Midpoint Rule $Q_n = \\sum_{i=1}^n f(t_i)\\Delta x$ discretize continuous integrals ($Q_4 = 2.625$ vs. exact $8/3 \\approx 2.6667$ for $\\int_0^2 x^2\\,dx$).',
         sourceTag: '[T2 p2–p3]',
       },
       {
-        text: 'Discretized CT yields $Au = f$ (row picture = intersecting hyperplanes; column picture = linear combination of columns); huge noisy inconsistent CT systems are solved via iterative least-squares $\\min_u \\|Au - f\\|_2^2$ instead of $A^{-1}$.',
+        text: 'Discretizing CT gives $Au = f$ (row picture = intersecting lines; column picture = linear combination of columns). Huge noisy CT systems minimize $\\|Au - f\\|_2^2$ iteratively instead of forming $A^{-1}$.',
         sourceTag: '[T2 p3–p5]',
       },
     ],
     mustRemember: [
       {
-        text: 'Bounded forward operator $\\mathcal{A}$ does NOT guarantee a bounded/stable inverse $\\mathcal{A}^{-1}$ — CT reconstruction is ill-posed and needs regularization.',
+        text: 'Bounded forward operator $\\mathcal{A}$ does NOT guarantee a bounded/stable inverse $\\mathcal{A}^{-1}$ — CT reconstruction is ill-posed and requires regularization.',
         sourceTag: '[T2 p1–p2]',
       },
       {
-        text: 'Convolution Theorem $\\mathcal{F}[f * g] = \\mathcal{F}[f]\\cdot\\mathcal{F}[g]$ + Scaling duality (narrow in space = wide in frequency) underpin analytical FBP filtering.',
+        text: 'Convolution Theorem $\\mathcal{F}[f * g] = \\mathcal{F}[f] \\cdot \\mathcal{F}[g]$ + Scaling duality (narrow in space = wide in frequency) drive analytical FBP filtering.',
         sourceTag: '[T1 p2]',
       },
       {
@@ -75,7 +75,7 @@ export const topicMathFoundationsInverse: TopicData = {
       name: '1D/2D Fourier Transform, Scaling & Convolution Theorem',
       germanTerm: 'Fourier-Transformation & Faltungssatz',
       definition:
-        'Decomposes spatial signals into frequency components $\\tilde{f}(\\nu) = \\int f(x)e^{-2\\pi i\\nu x}\\,dx$; spatial compression widens the spectrum, and spatial convolution equals frequency multiplication $\\mathcal{F}[f * g] = \\mathcal{F}[f]\\cdot\\mathcal{F}[g]$.',
+        'Decomposes spatial signals into frequency components $\\tilde{f}(\\nu) = \\int f(x)e^{-2\\pi i\\nu x}\\,dx$; spatial compression widens the spectrum, and spatial convolution equals frequency multiplication $\\mathcal{F}[f * g] = \\mathcal{F}[f] \\cdot \\mathcal{F}[g]$.',
       prerequisiteIds: ['c-linear-operator-adjoint'],
       sourceTags: ['[T1 p2]'],
     },
@@ -123,106 +123,343 @@ export const topicMathFoundationsInverse: TopicData = {
   layered: {
     intuition: [
       {
-        heading: 'Two Mathematical Languages for One Physical CT Problem',
+        heading: 'Two Mathematical Languages for One CT Problem',
+        highlights: [
+          {
+            label: 'Forward Model',
+            value: 'A[f] = g',
+            note: 'Object → scanner → smooth data [T2 p1]',
+            tone: 'emerald',
+          },
+          {
+            label: 'Inverse Problem',
+            value: 'f = A⁻¹[g]',
+            note: 'Noisy projections → hidden interior [T2 p1]',
+            tone: 'rose',
+          },
+          {
+            label: 'Hadamard Criteria',
+            value: '3 Tests',
+            note: 'Existence, uniqueness & stability [T2 p2]',
+            tone: 'amber',
+          },
+          {
+            label: 'Midpoint Quadrature',
+            value: 'O(Δx²)',
+            note: 'Q₄ = 2.625 vs. exact 8/3 [T2 p3]',
+            tone: 'sky',
+          },
+        ],
         paragraphs: [
-          'Going from a known internal object density $f(x,y)$ to measured X-ray shadows $g$ is the **forward problem** $\\mathcal{A}[f] = g$ — smooth, predictable, and well-behaved [T2 p1]. Going backwards from noisy external projections to the hidden interior is the **inverse problem**.',
-          'Tutorials 1 and 2 build the exact two mathematical roads used throughout the rest of the course:',
+          'Predicting X-ray shadows $g$ from a known internal density $f(x,y)$ is the **forward problem** $\\mathcal{A}[f] = g$—smooth and predictable [T2 p1]. Recovering $f$ from noisy measurements is the **inverse problem**.',
+          'Tutorials 1 and 2 build the exact two mathematical toolkits used for every CT reconstruction method that follows:',
         ],
         bullets: [
-          '**Language 1 — Waves, Operators & Fourier (Tutorial 1)**: Treat the scanner as a linear operator $\\mathcal{A}$, represent sharp structures as spatial frequencies, and turn projection filtering into multiplication via the Convolution Theorem $\\mathcal{F}[f*g]=\\mathcal{F}[f]\\cdot\\mathcal{F}[g]$ [T1 p1–p2].',
-          '**Language 2 — Quadrature & Matrices (Tutorial 2)**: Replace continuous integrals with finite sums (Riemann / Midpoint rule) to build $Au = f$, then solve noisy overdetermined systems via iterative least-squares $\\min_u \\|Au - f\\|_2^2$ [T2 p2–p5].',
+          '**Language 1 — Operators & Fourier (Tutorial 1)**: Model the scanner as a linear operator $\\mathcal{A}$, represent edges as spatial frequencies, and turn spatial filtering into multiplication via $\\mathcal{F}[f * g] = \\mathcal{F}[f] \\cdot \\mathcal{F}[g]$ [T1 p1–p2].',
+          '**Language 2 — Quadrature & Matrices (Tutorial 2)**: Replace integrals with finite Midpoint sums to form $Au = f$, then solve noisy overdetermined systems via iterative least-squares $\\min_u \\|Au - f\\|_2^2$ [T2 p2–p5].',
         ],
+        analogy: {
+          title: 'Blending a smoothie vs. un-blending it',
+          body: 'Forward X-ray integration acts like a blender: it mixes crisp internal densities into smooth projection totals. Reconstructing CT is trying to un-blend a noisy smoothie back into exact ingredients—tiny measurement ripples get magnified wildly unless you add **regularization** [T2 p1–p2].',
+        },
+        clinicalPearl:
+          'These two tutorials directly split into the two pillars of clinical CT reconstruction: **Tutorial 1** (Fourier & Convolution) powers analytical **Filtered Backprojection (FBP)**, while **Tutorial 2** (Quadrature, $Au = f$, iterative least-squares) powers **Algebraic Reconstruction (ART)** [T1 p2 · T2 p3–p5].',
         examFocus:
-          'Integration smooths away fine wiggles, so inverting integration amplifies high-frequency measurement noise — that is the intuitive core of why CT is an ill-posed inverse problem requiring regularization [T2 p1–p2].',
+          'Integration smooths fine wiggles, so inverting it amplifies high-frequency noise—that is the core reason CT is an ill-posed inverse problem requiring regularization [T2 p1–p2].',
         sourceTag: '[T1 p1–p2 · T2 p1–p5]',
       },
     ],
     technical: [
       {
-        heading: 'Linear Operators, L² Inner Product, and Adjoint A*',
+        heading: 'Linear Operators, L² Inner Product & Adjoint A*',
         paragraphs: [
-          'A function maps a scalar $x \\in [a,b]$ to a number $f(x)$, whereas an **operator** $\\mathcal{A}[f] = g$ maps an entire function to another function (examples: derivative, definite integral, Fourier transform, Radon transform) [T1 p1].',
-          'In the function space $L^2[a,b]$, the inner product, 2-norm, and adjoint operator $\\mathcal{A}^*$ are defined by:',
+          'A function maps a scalar $x \\in [a,b]$ to a number $f(x)$. An **operator** $\\mathcal{A}[f] = g$ maps an entire function to another function—such as transforms, derivatives, filters, and integrals [T1 p1].',
+          'Tomography works in $L^2[a,b]$, the space of **square-integrable functions** ($\\int_a^b |f(x)|^2\\,dx < \\infty$), equipped with an inner product, 2-norm, and adjoint operator $\\mathcal{A}^*$ [T1 p1].',
         ],
         formulas: [
           {
-            label: 'L² inner product, 2-norm & adjoint',
+            label: 'Linearity of an operator [T1 p1]',
+            latex: '\\mathcal{A}[\\alpha f_1 + \\beta f_2] = \\alpha \\mathcal{A}[f_1] + \\beta \\mathcal{A}[f_2]',
+            caption: 'Examples: derivative, definite integral, Fourier transform, and Radon transform.',
+          },
+          {
+            label: 'L² inner product, 2-norm & adjoint [T1 p1]',
             latex:
-              '\\langle f, g\\rangle = \\int_a^b f(x)\\overline{g(x)}\\,dx, \\quad \\|f\\|_2 = \\sqrt{\\langle f, f\\rangle}, \\quad \\langle \\mathcal{A}[f], g\\rangle = \\langle f, \\mathcal{A}^*[g]\\rangle',
-            caption: 'Note the complex conjugate on g(x) and that A* is generally NOT the inverse A⁻¹ [T1 p1].',
+              '\\langle f, g\\rangle = \\int_a^b f(x)\\overline{g(x)}\\,dx, \\qquad \\|f\\|_2 = \\sqrt{\\langle f, f\\rangle}, \\qquad \\langle \\mathcal{A}[f], g\\rangle = \\langle f, \\mathcal{A}^*[g]\\rangle',
+            caption: 'Keep the complex conjugate on g(x); in general A* ≠ A⁻¹.',
           },
         ],
+        miniTable: {
+          caption: 'Core operator building blocks from Tutorial 1 [T1 p1]',
+          headers: ['Concept', 'Defining Rule', 'Direct CT Role'],
+          rows: [
+            ['Linearity', '$\\mathcal{A}[\\alpha f_1 + \\beta f_2] = \\alpha\\mathcal{A}[f_1] + \\beta\\mathcal{A}[f_2]$', 'Attenuation sums linearly across ray paths'],
+            ['$L^2$ Inner Product', '$\\langle f, g\\rangle = \\int_a^b f(x)\\overline{g(x)}\\,dx$', 'Measures similarity between functions/data'],
+            ['$L^2$ 2-Norm', '$\\|f\\|_2 = \\sqrt{\\langle f, f\\rangle}$', 'Quantifies signal energy and residual error'],
+            ['Adjoint $\\mathcal{A}^*$', '$\\langle \\mathcal{A}[f], g\\rangle = \\langle f, \\mathcal{A}^*[g]\\rangle$', 'Backprojection is the adjoint of Radon (not $A^{-1}$!)'],
+          ],
+        },
         keyTerms: [
-          { term: 'Linear operator', germanTerm: 'Linearer Operator', note: 'A[αf₁ + βf₂] = αA[f₁] + βA[f₂]' },
-          { term: 'Adjoint operator A*', germanTerm: 'Adjungierter Operator', note: 'In CT, backprojection is the adjoint of the Radon transform' },
+          { term: 'Linear operator', germanTerm: 'Linearer Operator', note: 'Preserves scaling and superposition [T1 p1]' },
+          { term: 'L² space', germanTerm: 'Quadratintegrable Funktionen', note: 'Square-integrable functions on [a, b] [T1 p1]' },
+          { term: 'Adjoint operator A*', germanTerm: 'Adjungierter Operator', note: 'Backprojection is Radon’s adjoint, not its inverse [T1 p1]' },
         ],
         sourceTag: '[T1 p1]',
       },
       {
         heading: 'Fourier Transform, Scaling Duality & Convolution Theorem',
         paragraphs: [
-          'Tutorial 1 adopts the ordinary-frequency Fourier convention $\\mathcal{F}[f](\\nu) = \\tilde{f}(\\nu)$ matching Prof. Rose’s CT reconstruction lectures:',
+          'Tutorial 1 writes the Fourier transform as $\\mathcal{F}[f](\\nu) = \\tilde{f}(\\nu)$ using ordinary spatial frequency $\\nu$, matching Prof. Rose’s analytical CT reconstruction lectures [T1 p2].',
+          'Because the Fourier transform is linear and converts spatial convolution into pointwise multiplication, it turns expensive integral filtering into fast spectral weighting [T1 p2].',
         ],
         formulas: [
           {
-            label: '1D Fourier Transform & Inverse',
+            label: '1D Fourier Transform & Inverse [T1 p2]',
             latex:
               '\\tilde{f}(\\nu) = \\int_{-\\infty}^{\\infty} f(x)e^{-2\\pi i\\nu x}\\,dx, \\qquad f(x) = \\int_{-\\infty}^{\\infty} \\tilde{f}(\\nu)e^{2\\pi i\\nu x}\\,d\\nu',
+            caption: 'Decomposes spatial signal f(x) into complex frequency weights at ν.',
           },
           {
-            label: 'Convolution Theorem',
+            label: '2D Fourier Transform & Inverse [T1 p2]',
             latex:
-              '(f * g)(x) = \\int_{-\\infty}^{\\infty} f(t)g(x-t)\\,dt \\implies \\mathcal{F}[f * g] = \\mathcal{F}[f]\\cdot\\mathcal{F}[g]',
+              '\\tilde{f}(\\nu_x, \\nu_y) = \\iint_{\\mathbb{R}^2} f(x,y)e^{-2\\pi i(\\nu_x x + \\nu_y y)}\\,dx\\,dy, \\qquad f(x,y) = \\iint_{\\mathbb{R}^2} \\tilde{f}(\\nu_x, \\nu_y)e^{2\\pi i(\\nu_x x + \\nu_y y)}\\,d\\nu_x\\,d\\nu_y',
+            caption: 'Foundation for the 2D Fourier-Slice Theorem in CT.',
+          },
+          {
+            label: 'Convolution & Convolution Theorem [T1 p2]',
+            latex:
+              '(f * g)(x) = \\int_{-\\infty}^{\\infty} f(t)g(x-t)\\,dt \\implies \\mathcal{F}[f * g] = \\mathcal{F}[f] \\cdot \\mathcal{F}[g]',
+            caption: 'Spatial convolution with a filter kernel equals frequency multiplication.',
           },
         ],
-        bullets: [
-          '**Hermitian symmetry**: For real-valued $f(x)$, $\\tilde{f}(-\\nu) = \\overline{\\tilde{f}(\\nu)}$, so $\\nu \\ge 0$ suffices [T1 p2].',
-          '**Scaling property**: $g(x) = f(ax)\\;(a\\neq 0) \\implies \\tilde{g}(\\nu) = \\frac{1}{|a|}\\tilde{f}(\\nu/a)$ — spatial compression stretches the frequency spectrum [T1 p2].',
-          '**2D FT**: $\\tilde{f}(\\nu_x, \\nu_y) = \\iint f(x,y)e^{-2\\pi i(\\nu_x x + \\nu_y y)}\\,dx\\,dy$ [T1 p2].',
+        miniTable: {
+          caption: 'Essential Fourier properties & exact transform pairs [T1 p2]',
+          headers: ['Property / Signal', 'Exact Formula', 'Physical / CT Meaning'],
+          rows: [
+            ['Linearity', '$\\mathcal{F}[\\alpha f + \\beta g] = \\alpha\\tilde{f} + \\beta\\tilde{g}$', 'Superposition holds in frequency space'],
+            ['Hermitian Symmetry', 'Real $f(x) \\implies \\tilde{f}(-\\nu) = \\overline{\\tilde{f}(\\nu)}$', 'Only $\\nu \\ge 0$ is needed for real CT images'],
+            ['Scaling Duality', '$g(x)=f(ax) \\implies \\tilde{g}(\\nu) = \\frac{1}{|a|}\\tilde{f}(\\nu/a)$', 'Narrower in space $\\leftrightarrow$ broader in frequency'],
+            ['Two-sided Exponential', '$e^{-a|x|}\\;(a>0) \\longleftrightarrow \\frac{2a}{a^2 + (2\\pi\\nu)^2}$', 'Faster decay (large $a$) widens the Lorentzian spectrum'],
+            ['Dirac Delta', '$\\delta(x) \\longleftrightarrow 1$', 'Infinitely sharp spike contains all frequencies equally'],
+            ['Convolution Theorem', '$\\mathcal{F}[f * g] = \\mathcal{F}[f] \\cdot \\mathcal{F}[g]$', 'Enables FBP ramp filtering in frequency or space'],
+          ],
+        },
+        memoryHook:
+          '**Squeeze in space $\\implies$ stretch in frequency.** Compressing a structure by $|a| > 1$ spreads its spectrum $\\tilde{f}(\\nu/a)$ across higher frequencies—so tiny lesions need high bandwidth, while low-pass noise filters blur sharp edges [T1 p2].',
+        keyTerms: [
+          { term: 'Fourier transform', germanTerm: 'Fourier-Transformation', note: 'Linear operator mapping space x to frequency ν [T1 p2]' },
+          { term: 'Hermitian symmetry', germanTerm: 'Hermitesche Symmetrie', note: 'f̃(−ν) = conj(f̃(ν)) when f is real [T1 p2]' },
+          { term: 'Scaling duality', germanTerm: 'Skalierungseigenschaft', note: 'Broader in space ↔ narrower in frequency [T1 p2]' },
+          { term: 'Convolution theorem', germanTerm: 'Faltungssatz', note: 'F[f * g] = F[f] · F[g] [T1 p2]' },
         ],
         sourceTag: '[T1 p2]',
       },
       {
-        heading: 'Boundedness, Hadamard Well-Posedness, Quadrature & Au = f',
+        heading: 'Bounded Operators & Hadamard Well-Posedness',
+        highlights: [
+          {
+            label: '1. Existence',
+            value: 'g ∈ Ran(A)',
+            note: 'Broken by measurement noise [T2 p2]',
+            tone: 'amber',
+          },
+          {
+            label: '2. Uniqueness',
+            value: 'Ker(A) = {0}',
+            note: 'Broken by missing angles [T2 p2]',
+            tone: 'sky',
+          },
+          {
+            label: '3. Stability',
+            value: 'Bounded A⁻¹',
+            note: 'Broken by smoothing inverse [T2 p2]',
+            tone: 'rose',
+          },
+        ],
         paragraphs: [
-          'An operator $\\mathcal{A}$ is **bounded** when $\\exists C > 0$ such that $\\|\\mathcal{A}[f]\\| \\le C\\|f\\|$ [T2 p1]. Boundedness guarantees forward physical continuity, NOT a stable inverse. Hadamard defines a problem as **well-posed** only if all three conditions hold:',
+          'In Tutorial 2 Figure 1, the CT scanner maps `Object → Measurements` via $\\mathcal{A}[f] = g$, while reconstruction reverses `Measurements → Object` [T2 p1].',
+          'A linear operator $\\mathcal{A}$ is **bounded** if $\\exists C > 0$ with $\\|\\mathcal{A}[f]\\| \\le C\\|f\\|$ [T2 p1]. Forward boundedness guarantees physical continuity, but it **never** guarantees a bounded inverse $\\mathcal{A}^{-1}$.',
         ],
+        formulas: [
+          {
+            label: 'Operator Boundedness (Forward Only) [T2 p1]',
+            latex: '\\exists\\, C > 0 : \\quad \\|\\mathcal{A}[f]\\| \\le C\\|f\\| \\quad \\forall f',
+            caption: 'Small object changes give bounded projection changes—yet A⁻¹ can still blow up on noise.',
+          },
+        ],
+        miniTable: {
+          caption: 'Hadamard well-posedness criteria & why CT fails them [T2 p1–p2]',
+          headers: ['Hadamard Condition', 'Operator Criterion', 'CT Failure Mode & Fix'],
+          rows: [
+            ['1. Existence', '$g \\in \\operatorname{Ran}(\\mathcal{A})$', 'Photon noise pushes $g$ outside exact range → least-squares fit'],
+            ['2. Uniqueness', 'Trivial nullspace $\\operatorname{Ker}(\\mathcal{A}) = \\{0\\}$', 'Too few view angles leave phantom nullspace modes → acquire sufficient views'],
+            ['3. Stability', 'Inverse $\\mathcal{A}^{-1}$ is bounded/continuous', 'Inverting smoothing line integrals amplifies noise → **regularization**'],
+          ],
+        },
+        keyTerms: [
+          { term: 'Well-posed problem', germanTerm: 'Korrekt gestelltes Problem', note: 'Existence + uniqueness + stability (Hadamard) [T2 p2]' },
+          { term: 'Ill-posed problem', germanTerm: 'Schlecht gestelltes Problem', note: 'Violates at least one Hadamard criterion [T2 p2]' },
+          { term: 'Bounded operator', germanTerm: 'Beschränkter Operator', note: '||A[f]|| ≤ C||f||; does not ensure bounded A⁻¹ [T2 p1]' },
+          { term: 'Regularization', germanTerm: 'Regularisierung', note: 'Stabilizes noisy CT inversion against oscillations [T2 p1–p2]' },
+        ],
+        sourceTag: '[T2 p1–p2]',
+      },
+      {
+        heading: 'From Quadrature Integrals to Au = f & Iterative Least-Squares',
+        paragraphs: [
+          'Digital CT acquires finite samples, so continuous line integrals are replaced by **Riemann sums** and the **Midpoint Rule** [T2 p2–p3].',
+          'Stacking every discretized ray integral produces a linear system $Au = f$ ($A \\in \\mathbb{R}^{m\\times n}$, unknown attenuations $u \\in \\mathbb{R}^n$, preprocessed projections $f \\in \\mathbb{R}^m$) [T2 p3].',
+        ],
+        formulas: [
+          {
+            label: 'Riemann Sum & Definite Integral [T2 p2]',
+            latex:
+              'R_f(P, T) = \\sum_{i=1}^n f(t_i)\\Delta x_i, \\qquad \\int_a^b f(x)\\,dx = \\lim_{\\|P\\|\\to 0} \\sum_{i=1}^n f(t_i)\\Delta x_i, \\quad \\|P\\| = \\max_{1\\le i\\le n} \\Delta x_i',
+            caption: 'Partition P with sample points x_{i-1} ≤ t_i ≤ x_i and step widths Δx_i.',
+          },
+          {
+            label: 'Midpoint Rule & Least-Squares Objective [T2 p2–p3, p5]',
+            latex:
+              'Q_n = \\sum_{i=1}^n f(t_i)\\Delta x, \\;\\; t_i = a + \\Bigl(i - \\tfrac{1}{2}\\Bigr)\\Delta x \\qquad \\Longrightarrow \\qquad \\min_{u \\in \\mathbb{R}^n} \\|Au - f\\|_2^2',
+            caption: 'Equal spacing Δx = (b−a)/n discretizes rays into Au = f; noisy CT minimizes ||Au − f||₂².',
+          },
+        ],
+        miniTable: {
+          caption: 'Rank & consistency classification of linear systems Au = f [T2 p4]',
+          headers: ['Solution Case', 'Rank Criterion', 'CT Meaning'],
+          rows: [
+            ['Unique solution', '$\\operatorname{rank}(A) = \\operatorname{rank}([A|f]) = n$', 'Ideal noise-free, full-rank square system'],
+            ['Infinitely many solutions', '$\\operatorname{rank}(A) = \\operatorname{rank}([A|f]) < n$', 'Underdetermined / too few rays (non-trivial nullspace)'],
+            ['No exact solution (Inconsistent)', '$\\operatorname{rank}(A) < \\operatorname{rank}([A|f])$', 'Realistic noisy overdetermined CT → solve least-squares'],
+          ],
+        },
         steps: [
-          '**Existence**: $g \\in \\operatorname{Range}(\\mathcal{A})$ (broken when measurement noise pushes $g$ outside the exact range) [T2 p2].',
-          '**Uniqueness**: Trivial nullspace $\\mathcal{N}(\\mathcal{A}) = \\{0\\}$ (broken by too few projection angles) [T2 p2].',
-          '**Stability**: Bounded inverse $\\mathcal{A}^{-1}$ (broken in CT because inverting smoothing integration amplifies noise → requires regularization) [T2 p2].',
+          '**Why $A^{-1}$ is impractical (`T2 p4–p5`)**: Clinical CT matrices $A$ are huge, often rectangular (non-square), and ill-conditioned—making explicit $A^{-1}$ impossible to store or stabilize.',
+          '**Iterative framework (`T2 p5`)**: Start from an initial estimate $u^{(0)}$ and repeatedly refine $u^{(k)} \\to u^{(k+1)}$ to reduce $\\|Au - f\\|_2^2$ using only matrix–vector products.',
+          '**Two key advantages (`T2 p5`)**: (1) Exploits sparsity without ever forming $A^{-1}$ (dramatically lower memory/cost); (2) handles rectangular/inconsistent noisy systems and naturally allows regularization (e.g., early stopping).',
         ],
-        bullets: [
-          '**Riemann sum & Midpoint Rule**: $R_f(P,T) = \\sum_{i=1}^n f(t_i)\\Delta x_i$; with uniform $\\Delta x = \\frac{b-a}{n}$ and $t_i = a + (i-\\tfrac{1}{2})\\Delta x$, $Q_n = \\sum_{i=1}^n f(t_i)\\Delta x$ [T2 p2–p3].',
-          '**Row vs. Column Picture of $Au = f$**: Row picture = intersecting lines/hyperplanes; Column picture = linear combination of columns of $A$ producing $f$ [T2 p3–p4].',
-          '**Rank & Consistency**: Unique iff $\\operatorname{rank}(A)=\\operatorname{rank}([A|f])=n$; infinitely many iff $\\operatorname{rank}(A)=\\operatorname{rank}([A|f])<n$; inconsistent (no exact solution) iff $\\operatorname{rank}(A)<\\operatorname{rank}([A|f])$ [T2 p4].',
-          '**Iterative Least-Squares**: Minimize $\\|Au - f\\|_2^2$ starting from $u^{(0)}$ using only matrix–vector products — avoids impossible $A^{-1}$ storage and supports regularization [T2 p5].',
+        keyTerms: [
+          { term: 'Riemann sum', germanTerm: 'Riemann-Summe', note: 'Finite partition sum approximating ∫ f(x) dx [T2 p2]' },
+          { term: 'Midpoint rule', germanTerm: 'Mittelpunktsregel', note: 'Evaluates f at subinterval centers t_i [T2 p2–p3]' },
+          { term: 'Least-squares problem', germanTerm: 'Kleinste-Quadrate-Problem', note: 'Minimizes ||Au − f||₂² when Au = f is inconsistent [T2 p5]' },
+          { term: 'Iterative method', germanTerm: 'Iteratives Verfahren', note: 'Updates u^(k) without forming dense A⁻¹ [T2 p5]' },
         ],
-        sourceTag: '[T2 p1–p5]',
+        sourceTag: '[T2 p2–p5]',
       },
     ],
     formulasAndEdgeCases: [
       {
-        heading: 'Exact Worked Tutorial 1 & Tutorial 2 Exercises',
+        heading: 'Worked Tutorial 1 & 2 Calculations: Fourier Pairs & Midpoint Rule',
+        highlights: [
+          {
+            label: 'Midpoint Q₄',
+            value: '2.625',
+            note: '∫₀² x² dx with n = 4, Δx = 0.5 [T2 p3]',
+            tone: 'accent',
+          },
+          {
+            label: 'Exact Integral',
+            value: '8/3 ≈ 2.6667',
+            note: 'Error 0.0417 (1.56%) [T2 p3]',
+            tone: 'emerald',
+          },
+          {
+            label: 'Dirac Spectrum',
+            value: 'δ̃(ν) = 1',
+            note: 'Flat across all frequencies [T1 p2]',
+            tone: 'sky',
+          },
+        ],
+        paragraphs: [
+          'Tutorial 1 and Tutorial 2 include exact benchmark calculations that frequently appear verbatim on CT1 exams [T1 p2 · T2 p2–p3].',
+        ],
         formulas: [
           {
-            label: 'Exact 1D Fourier Pairs [T1 p2]',
+            label: 'Exact 1D Fourier Transform Pairs [T1 p2]',
             latex:
-              'e^{-a|x|} \\longleftrightarrow \\frac{2a}{a^2 + (2\\pi\\nu)^2} \\;(a > 0), \\qquad \\delta(x) \\longleftrightarrow 1',
+              '\\mathcal{F}\\bigl[e^{-a|x|}\\bigr](\\nu) = \\frac{2a}{a^2 + (2\\pi\\nu)^2} \\;\\;(a > 0), \\qquad \\mathcal{F}\\bigl[\\delta(x)\\bigr](\\nu) = \\int_{-\\infty}^{\\infty} \\delta(x)e^{-2\\pi i\\nu x}\\,dx = 1',
+            caption: 'Split e^{−a|x|} into (−∞,0] and [0,∞) integrals; use the sifting property at x = 0 for δ(x).',
           },
           {
-            label: 'Midpoint Rule Exercise [T2 p3]',
+            label: 'Midpoint Rule Calculation for ∫₀² x² dx (n = 4) [T2 p3]',
             latex:
-              '\\int_0^2 x^2\\,dx \\approx Q_4 = 0.5\\,(0.25^2 + 0.75^2 + 1.25^2 + 1.75^2) = 0.5\\times 5.25 = 2.625 \\quad (\\text{exact } \\tfrac{8}{3} \\approx 2.6667)',
+              'Q_4 = 0.5\\,(0.25^2 + 0.75^2 + 1.25^2 + 1.75^2) = 0.5\\,(0.0625 + 0.5625 + 1.5625 + 3.0625) = 0.5 \\times 5.25 = 2.625',
+            caption: 'Exact value is [x³/3]₀² = 8/3 ≈ 2.6667 → absolute error 0.0417 (1.56%).',
           },
         ],
-        bullets: [
-          '**Strang Row/Column example (`T2 p3–p4`)**: $2x - y = 1,\\; 2x + y = 7 \\implies (x,y)=(2,3)$, i.e., $2\\begin{bmatrix}2\\\\2\\end{bmatrix} + 3\\begin{bmatrix}-1\\\\1\\end{bmatrix} = \\begin{bmatrix}1\\\\7\\end{bmatrix}$.',
-          '**Tutorial 2 p5 linear systems**: (i) $x+3y=6,\\; 2x+4y=8 \\implies (0,2)$ ($\\det=-2$); (ii) $2x-3y=3,\\; 4x-5y+z=7,\\; 2x-y-3z=5 \\implies (3,1,0)$.',
+        steps: [
+          '**Step 1 — Partition width (`T2 p2–p3`)**: On $[0, 2]$ with $n = 4$, compute $\\Delta x = \\frac{2 - 0}{4} = 0.5$.',
+          '**Step 2 — Midpoints (`T2 p2–p3`)**: Evaluate $t_i = 0 + (i - \\tfrac{1}{2})(0.5) \\implies 0.25,\\; 0.75,\\; 1.25,\\; 1.75$.',
+          '**Step 3 — Sum & compare (`T2 p3`)**: Multiply $\\sum t_i^2 = 5.25$ by $\\Delta x = 0.5$ to get $Q_4 = 2.625$ vs. exact $8/3 \\approx 2.6667$ (high accuracy even at $n = 4$).',
+          '**WolframAlpha Riemann benchmarks (`T2 p2`)**: $y = 2x$ on $[0, 3]$ converges to exact $9$ ($n = 5, 10, 1000$); $y = x^2$ on $[0, 4]$ converges to exact $64/3 \\approx 21.333$.',
         ],
+        sourceTag: '[T1 p2 · T2 p2–p3]',
+      },
+      {
+        heading: 'Strang Row vs. Column Picture & Tutorial 2 Linear Systems',
+        paragraphs: [
+          'Tutorial 2 follows Gilbert Strang’s dual view of $Au = b$ using $2x - y = 1,\\; 2x + y = 7$, solved at $(x, y) = (2, 3)$ [T2 p3–p4].',
+        ],
+        matrixWalkthrough: {
+          title: 'Visualizing Au = b: Strang 2×2 & Tutorial 2 Exercise 3.2 [T2 p3–p5]',
+          grids: [
+            {
+              label: 'Strang System: A | b',
+              values: [
+                ['2', '−1', '1'],
+                ['2', '1', '7'],
+              ],
+              caption: 'Rows intersect at (2, 3); col check: 2[2,2]ᵀ + 3[−1,1]ᵀ = [1,7]ᵀ',
+            },
+            {
+              label: 'Ex 3.2(i): A | b (det = −2)',
+              values: [
+                ['1', '3', '6'],
+                ['2', '4', '8'],
+              ],
+              caption: 'Elimination & A⁻¹b both give u = (0, 2)ᵀ',
+            },
+            {
+              label: 'Ex 3.2(ii): A | b (det = −10)',
+              values: [
+                ['2', '−3', '0', '3'],
+                ['4', '−5', '1', '7'],
+                ['2', '−1', '−3', '5'],
+              ],
+              caption: 'Elimination & A⁻¹b both give u = (3, 1, 0)ᵀ',
+            },
+          ],
+        },
+        miniTable: {
+          caption: 'Row Picture vs. Column Picture for 2x − y = 1, 2x + y = 7 [T2 p3–p4]',
+          headers: ['Perspective', 'Geometric Interpretation', 'Result on Strang Example'],
+          rows: [
+            ['Row Picture (`Fig. 2`)', 'Each equation defines a line (or hyperplane); solution is their intersection', 'Lines $2x - y = 1$ and $2x + y = 7$ meet at $(2, 3)$'],
+            ['Column Picture (`Fig. 3`)', 'Unknowns $x, y$ weight columns of $A$ to build right-hand side $b$', '$2\\begin{bmatrix}2\\\\2\\end{bmatrix} + 3\\begin{bmatrix}-1\\\\1\\end{bmatrix} = \\begin{bmatrix}4\\\\4\\end{bmatrix} + \\begin{bmatrix}-3\\\\3\\end{bmatrix} = \\begin{bmatrix}1\\\\7\\end{bmatrix}$'],
+          ],
+        },
         examFocus:
           'Never claim that a bounded forward operator $\\mathcal{A}$ implies a stable inverse. Smoothing integral operators are bounded forward yet unbounded in reverse [T2 p1–p2].',
-        sourceTag: '[T1 p2 · T2 p3–p5]',
+        sourceTag: '[T2 p3–p5]',
+      },
+      {
+        heading: 'Quadrature Accuracy Benchmark: Riemann vs. Midpoint vs. Trapezoidal',
+        beyondSlides: true,
+        beyondSlidesNote:
+          'Tutorial 2 explicitly covers Left-endpoint Riemann sums and the Midpoint Rule; the Trapezoidal benchmark is added to explain why Midpoint beats both at the same step size.',
+        paragraphs: [
+          'Comparing all three rules on Tutorial 2’s exact integral $\\int_0^2 x^2\\,dx = 8/3 \\approx 2.6667$ with $n = 4$ ($\\Delta x = 0.5$) shows why the Midpoint Rule is unusually accurate:',
+        ],
+        miniTable: {
+          caption: 'Numerical error on ∫₀² x² dx with n = 4 (Δx = 0.5)',
+          headers: ['Quadrature Rule', 'Sample Points', 'Error Order', 'Result (Error vs. 2.6667)'],
+          rows: [
+            ['Left Riemann (`T2 p2`)', 'Left endpoints $0, 0.5, 1.0, 1.5$', '$O(\\Delta x)$', '$1.7500$ ($-0.9167$, $34.4\\%$ error)'],
+            ['Midpoint Rule (`T2 p3`)', 'Centers $0.25, 0.75, 1.25, 1.75$', '$O(\\Delta x^2)$', '$2.6250$ ($-0.0417$, $1.56\\%$ error)'],
+            ['Trapezoidal Rule', 'Endpoints averaged pairwise', '$O(\\Delta x^2)$', '$2.7500$ ($+0.0833$, $3.13\\%$ error)'],
+          ],
+        },
+        sourceTag: '[T2 p2–p3]',
       },
     ],
   },
@@ -291,7 +528,7 @@ export const topicMathFoundationsInverse: TopicData = {
       sourceTag: '[T1 p2]',
       keyTerms: ['scaling property', 'narrow in space / broad in frequency', 'convolution theorem', 'frequency multiplication', 'filtering'],
       oneSentence:
-        'Scaling g(x)=f(ax) yields F[g](ν)=(1/|a|)F[f](ν/a) (narrower spatial features demand wider frequency bandwidth), and the Convolution Theorem F[f*g]=F[f]·F[g] turns spatial projection filtering into simple frequency-domain multiplication [T1 p2].',
+        'Scaling g(x)=f(ax) yields F[g](ν)=(1/|a|)F[f](ν/a) (narrower spatial features demand wider frequency bandwidth), and the Convolution Theorem F[f * g] = F[f]·F[g] turns spatial projection filtering into simple frequency-domain multiplication [T1 p2].',
       fiveLines:
         '1. Scaling property: for g(x) = f(ax) with a ≠ 0, g̃(ν) = (1/|a|)f̃(ν/a).\n2. Compressing a structure in space broadens its Fourier spectrum, so sharp edges and small lesions require high spatial frequencies.\n3. Convolution Theorem: F[f * g] = F[f] · F[g].\n4. In CT reconstruction, filtering each projection by spatial convolution with h(s) is identical to multiplying its 1D spectrum by transfer function H(ω).\n5. This also explains why low-pass filtering suppresses high-frequency noise at the cost of blurring sharp spatial edges [T1 p2].',
       fullParagraph:
@@ -482,7 +719,7 @@ export const topicMathFoundationsInverse: TopicData = {
         'Compare the two mathematical routes introduced in Tutorials 1 and 2: how does the Fourier/Convolution toolkit differ from the Midpoint/Au=f toolkit?',
       sourceTag: '[T1 p2 · T2 p2–p5]',
       modelAnswer:
-        'Tutorial 1 stays in continuous function space: using the Fourier transform, scaling duality, and the Convolution Theorem F[f*g] = F[f]·F[g], it lays the groundwork for analytical reconstruction (Fourier-Slice Theorem and Filtered Backprojection). Tutorial 2 discretizes continuous integrals via quadrature like the Midpoint Rule into a matrix equation Au = f, laying the groundwork for algebraic iterative reconstruction (ART) and least-squares min ||Au − f||₂².',
+        'Tutorial 1 stays in continuous function space: using the Fourier transform, scaling duality, and the Convolution Theorem F[f * g] = F[f]·F[g], it lays the groundwork for analytical reconstruction (Fourier-Slice Theorem and Filtered Backprojection). Tutorial 2 discretizes continuous integrals via quadrature like the Midpoint Rule into a matrix equation Au = f, laying the groundwork for algebraic iterative reconstruction (ART) and least-squares min ||Au − f||₂².',
       rubricPoints: [
         'Links Tutorial 1 (Fourier & Convolution Theorem) to analytical filtering / FBP.',
         'Links Tutorial 2 (Midpoint Rule & Au = f) to algebraic / iterative least-squares reconstruction.',

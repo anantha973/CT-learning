@@ -19,37 +19,37 @@ export const topicAttenuationLambertBeer: TopicData = {
   skimBox: {
     bullets: [
       {
-        text: 'Starting from the differential attenuation law $dI = -\\mu(x)I(x)\\,dx$, integrating across a uniform block of thickness $D$ yields the homogeneous **Lambert-Beer law** $I = I_0 e^{-\\mu D}$, and across spatially varying tissue yields $I(E_n) = I_0(E_n) e^{-\\int_0^D \\mu(E_n, x)\\,dx}$.',
+        text: 'Integrating $dI = -\\mu(x)I(x)\\,dx$ yields the **Lambert-Beer law**: homogeneous $I = I_0 e^{-\\mu D}$ and inhomogeneous $I(E_n) = I_0(E_n) e^{-\\int_0^D \\mu(E_n, x)\\,dx}$.',
         sourceTag: '[L1 s21 · T3 p1–p3]',
       },
       {
-        text: 'The linear attenuation coefficient $\\mu(x, E, \\rho, Z)$ depends on position, photon energy $E$, density $\\rho$, and atomic number $Z$; folding $\\rho, Z$ into local position reduces it to $\\mu(x, E)$.',
+        text: 'Linear attenuation $\\mu(x, E, \\rho, Z)$ folds local density $\\rho$ and atomic number $Z$ into position $x$, simplifying to $\\mu(x, E)$.',
         sourceTag: '[L1 s21]',
       },
       {
-        text: 'Lecture 1 defines three dimensionless ratios from $I(E)$ and $I_0(E)$: **Transmission** $\\tau = I/I_0$, **Absorptance** $\\alpha = 1 - \\tau$, and **Extinction** $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu\\,dx$.',
+        text: 'Three dimensionless ratios come from $I/I_0$: **Transmission** $\\tau = I/I_0$, **Absorptance** $\\alpha = 1 - \\tau$, and **Extinction** $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu\\,dx$.',
         sourceTag: '[L1 s22 · N1 p2–p3]',
       },
       {
-        text: 'Taking the negative natural logarithm (**Extinction**) linearizes exponential attenuation into an additive ray sum $\\sum_i \\mu_i w_i$, forming the direct mathematical input to CT reconstruction.',
-        sourceTag: '[L1 s22 · T3 p1–p2]',
+        text: '**Extinction** linearizes exponential decay into an additive pixel sum $\\sum_i \\mu_i w_i$ (using exact ray chord lengths $w_i$, e.g. $\\sqrt{2}\\,w$ along a $45^\\circ$ diagonal).',
+        sourceTag: '[L1 s22 · T3 p2–p3]',
       },
       {
-        text: 'Total attenuation $\\mu = \\tau + \\sigma$ sums **Photoelectric absorption** ($\\tau$, steep low-$E$ dominance and sharp **K- and L-shell absorption edges**) and **Compton scattering** ($\\sigma$, dominant in water/soft tissue above $\\sim 30\\text{ keV}$); **pair generation** starts only above $\\sim 1\\text{ MeV}$ (outside diagnostic CT).',
+        text: 'Total attenuation $\\mu = \\tau + \\sigma$ combines **Photoelectric** ($\\tau$, dominant below $\\sim 30\\text{ keV}$ in water, sharp K/L edges in lead) and **Compton** ($\\sigma$, dominant in diagnostic CT); **Pair generation** starts only above $\\sim 1\\text{ MeV}$.',
         sourceTag: '[L1 s23–s25 · N1 p3]',
       },
       {
-        text: 'At $60\\text{ keV}$, biological soft tissues cluster tightly—**Blood** ($0.2150$), **Brain** ($0.2100$), and **Water** ($0.2030\\text{ cm}^{-1}$) are **"hard distinguishable"** without specialized scaling, while **Bone** ($0.4000$) and **Air** ($0.0002\\text{ cm}^{-1}$) sit far apart.',
+        text: 'At $60\\text{ keV}$, **Blood** ($0.2150$), **Brain** ($0.2100$), and **Water** ($0.2030\\text{ cm}^{-1}$) sit within a few percent—**"hard distinguishable"** between **Air** ($0.0002$) and **Bone** ($0.4000\\text{ cm}^{-1}$).',
         sourceTag: '[L1 s26]',
       },
     ],
     mustRemember: [
       {
-        text: 'Extinction $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu(x)\\,dx$ linearizes Lambert-Beer’s exponential law; for discrete pixels, multiply each $\\mu_i$ by its true intersection length $w_i$ (e.g., $\\sqrt{2}\\,w$ along a $45^\\circ$ diagonal).',
+        text: 'Extinction $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu(x)\\,dx$ linearizes Lambert-Beer; on discrete grids, multiply each $\\mu_i$ by its true chord length $w_i$ ($\\sqrt{2}\\,w$ on a $45^\\circ$ diagonal).',
         sourceTag: '[L1 s21–s22 · T3 p2–p3]',
       },
       {
-        text: 'In water ($20\\text{–}150\\text{ keV}$), Photoelectric effect dominates below $\\sim 30\\text{ keV}$ and Compton dominates at higher CT energies; high-$Z$ Lead ($\\mu \\approx 200\\text{ cm}^{-1}$ at $20\\text{ keV}$, K-edge $\\sim 88\\text{ keV}$) provides strong shielding.',
+        text: 'In water ($20\\text{–}150\\text{ keV}$), Photoelectric dominates below $\\sim 30\\text{ keV}$ and Compton dominates above; high-$Z$ Lead ($\\mu \\approx 200\\text{ cm}^{-1}$ at $20\\text{ keV}$, K-edge $\\sim 88\\text{ keV}$) excels at shielding.',
         sourceTag: '[L1 s23–s24 · N1 p3]',
       },
       {
@@ -73,6 +73,7 @@ export const topicAttenuationLambertBeer: TopicData = {
       id: 'c-transmission-absorptance-extinction',
       topicId: 'attenuation-lambert-beer',
       name: 'Transmission (τ), Absorptance (α), and Extinction (ε)',
+      germanTerm: 'Transmission, Absorption & Extinktion',
       definition:
         'Dimensionless ratios from $I(E)/I_0(E)$: Transmission $\\tau = I/I_0$, Absorptance $\\alpha = 1 - \\tau$, and Extinction $\\varepsilon = -\\ln(I/I_0) = \\int \\mu(x)\\,dx$.',
       prerequisiteIds: ['c-lambert-beer'],
@@ -121,6 +122,7 @@ export const topicAttenuationLambertBeer: TopicData = {
       id: 'c-tissue-mu-60kev',
       topicId: 'attenuation-lambert-beer',
       name: 'Biological Tissue Linear Attenuation at 60 keV',
+      germanTerm: 'Linearer Schwächungskoeffizient',
       definition:
         'Reference 60 keV linear attenuation coefficients: Bone $0.4000$, Blood $0.2150$, Brain $0.2100$, Water $0.2030$, Fat $0.1850$, Air $0.0002\\text{ cm}^{-1}$.',
       prerequisiteIds: ['c-photoelectric-compton'],
@@ -131,20 +133,98 @@ export const topicAttenuationLambertBeer: TopicData = {
     intuition: [
       {
         heading: 'Why Attenuation Is Exponential—and Why CT Takes the Negative Log',
-        paragraphs: [
-          'Suppose a 1 cm slab of tissue absorbs 20% of incoming photons, letting 80% pass. A second identical 1 cm slab does NOT subtract another 20% of the *original* beam—it removes 20% of the *remaining* 80%, leaving $0.8 \\times 0.8 = 64\\%$. Because every thin slice removes a fixed **fraction** of whatever intensity arrives ($dI = -\\mu I\\,dx$), X-ray intensity decays **exponentially** rather than linearly.',
-          'Exponential products are awkward for reconstructing an image slice. Taking the negative natural logarithm—called **Extinction** $\\varepsilon = -\\ln(I/I_0)$—converts that exponential into a simple **additive sum** of local tissue coefficients along the ray. As [N1 p2–p3] notes, extinction is *"often used—just the exponential remaining."*',
+        highlights: [
+          {
+            label: 'Transmission',
+            value: '$\\tau = I / I_0$',
+            note: 'Fraction passing through [L1 s22]',
+            tone: 'sky',
+          },
+          {
+            label: 'Absorptance',
+            value: '$\\alpha = 1 - \\tau$',
+            note: 'Fraction attenuated [L1 s22]',
+            tone: 'amber',
+          },
+          {
+            label: 'Extinction',
+            value: '$\\varepsilon = -\\ln(I / I_0)$',
+            note: 'Additive ray sum for CT [L1 s22]',
+            tone: 'accent',
+          },
         ],
+        paragraphs: [
+          'Every thin slice of tissue removes a fixed **fraction** of the photons arriving at that slice ($dI = -\\mu I\\,dx$). Because each layer multiplies the *remaining* intensity rather than subtracting a constant count, X-ray intensity decays **exponentially**.',
+          'Exponential products are awkward for image reconstruction. Taking the negative natural log—**Extinction** $\\varepsilon = -\\ln(I/I_0)$—peels off the exponential and leaves a clean **additive sum** along the ray (*"just the exponential remaining"*, `[N1 p3]`).',
+        ],
+        analogy: {
+          title: 'Stacking Identical Tinted Sunglasses',
+          body: 'If one tinted lens lets $80\\%$ of light through, a second identical lens transmits $80\\%$ of the *remaining* $80\\%$ ($0.8 \\times 0.8 = 64\\%$), never $60\\%$. Taking $-\\ln(I/I_0)$ converts those multiplying transmission factors into simple addition of lens thicknesses.',
+        },
+        keyTerms: [
+          {
+            term: 'Linear attenuation coefficient',
+            germanTerm: 'Linearer Schwächungskoeffizient',
+            note: 'Fractional X-ray loss per unit path length $\\mu$ ($\\text{cm}^{-1}$) [L1 s21, s23]',
+          },
+          {
+            term: 'Extinction',
+            germanTerm: 'Extinktion',
+            note: 'Negative log ratio $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu\\,dx$ used as CT input [L1 s22 · N1 p2–p3]',
+          },
+        ],
+        memoryHook:
+          '**Multiply** transmissions across slabs; **add** extinctions along rays ($-\\ln$ cancels $e^{-(\\cdot)}$).',
         sourceTag: '[L1 s21–s22 · N1 p2–p3 · T3 p1]',
         examFocus:
-          'Whenever an exam asks why CT scanners compute $-\\ln(I/I_0)$ before reconstruction, state that it linearizes Lambert-Beer’s exponential decay into the additive line integral $\\int \\mu(x)\\,dx$.',
+          'When asked why CT computes $-\\ln(I/I_0)$ before reconstruction, state that it linearizes Lambert-Beer’s exponential decay into the additive line integral $\\int \\mu(x)\\,dx$.',
       },
       {
         heading: 'Why Soft Tissues Are "Hard Distinguishable" at 60 keV',
-        paragraphs: [
-          'Look closely at Lecture 1 slide 26: at $60\\text{ keV}$, cortical **Bone** sits way up at $0.4000\\text{ cm}^{-1}$ and **Air** sits near zero at $0.0002\\text{ cm}^{-1}$. In between, however, **Blood** ($0.2150$), **Brain tissue** ($0.2100$), and **Water** ($0.2030\\text{ cm}^{-1}$) are crammed within roughly 3%–6% of each other.',
-          'On a raw grayscale bar spanning Air to Bone, Blood, Brain, and Water collapse into nearly identical shades of gray—labeled **"Hard distinguishable"** on slide 26. This physical clustering directly motivates both the **Hounsfield Scale** and **Gray-Scale Windowing** in Topic 4.',
+        highlights: [
+          {
+            label: 'Bone (60 keV)',
+            value: '$0.4000\\text{ cm}^{-1}$',
+            note: '$\\approx 2\\times$ water [L1 s26]',
+            tone: 'amber',
+          },
+          {
+            label: 'Blood / Brain',
+            value: '$0.2150 / 0.2100$',
+            note: 'Only $3\\text{–}6\\%$ above water [L1 s26]',
+            tone: 'rose',
+          },
+          {
+            label: 'Water (60 keV)',
+            value: '$0.2030\\text{ cm}^{-1}$',
+            note: 'Reference baseline [L1 s26]',
+            tone: 'sky',
+          },
+          {
+            label: 'Fat / Air',
+            value: '$0.1850 / 0.0002$',
+            note: 'Less attenuating than water [L1 s26]',
+            tone: 'emerald',
+          },
         ],
+        paragraphs: [
+          'At $60\\text{ keV}$, cortical **Bone** ($0.4000\\text{ cm}^{-1}$) and **Air** ($0.0002\\text{ cm}^{-1}$) sit at opposite extremes. Between them, **Blood**, **Brain tissue**, and **Water** cluster tightly within $3\\text{–}6\\%$ of each other.',
+          'Mapped linearly onto a single Air-to-Bone grayscale bar, those vital soft tissues merge into nearly identical mid-gray shades—explicitly bracketed **"Hard distinguishable"** on slide 26.',
+        ],
+        miniTable: {
+          caption: 'Biological tissue linear attenuation coefficients at 60 keV [L1 s26]',
+          headers: ['Tissue', '$\\mu$ at 60 keV ($\\text{cm}^{-1}$)', 'Ratio to Water', 'Slide 26 Display Note'],
+          rows: [
+            ['**Bone**', '$0.4000$', '$1.97\\times$', 'Brightest extreme (high $\\rho$, high $Z$)'],
+            ['**Blood**', '$0.2150$', '$1.06\\times$', 'Bracketed **"Hard distinguishable"**'],
+            ['**Brain tissue**', '$0.2100$', '$1.03\\times$', 'Bracketed **"Hard distinguishable"**'],
+            ['**Water**', '$0.2030$', '$1.00\\times$', 'Bracketed **"Hard distinguishable"** (HU anchor)'],
+            ['**Fat**', '$0.1850$', '$0.91\\times$', 'Slightly below water ($\\implies$ negative HU)'],
+            ['**Air**', '$0.0002$', '$0.001\\times$', 'Darkest extreme ($\\mu \\approx 0$)'],
+          ],
+        },
+        clinicalPearl:
+          'This narrow $0.203\\text{–}0.215\\text{ cm}^{-1}$ soft-tissue bottleneck is the exact physical reason clinical CT converts raw $\\mu$ into water-anchored **Hounsfield Units** and zooms in with **Gray-Scale Windowing** (Topic 4).',
         sourceTag: '[L1 s26]',
       },
     ],
@@ -152,90 +232,220 @@ export const topicAttenuationLambertBeer: TopicData = {
       {
         heading: 'Differential Derivation of Lambert-Beer’s Law (Tutorial 3 Bonus)',
         paragraphs: [
-          'Tutorial 3 Exercise 2(d) asks you to derive the general inhomogeneous Lambert-Beer law directly from the differential attenuation relation $dI = -\\mu(x)I(x)\\,dx$:',
+          'Tutorial 3 Exercise 2(d) derives the general inhomogeneous Lambert-Beer equation directly from the differential attenuation law $dI = -\\mu(x)I(x)\\,dx$:',
         ],
         steps: [
-          '**Start from differential loss**: Across infinitesimal thickness $dx$, the change in beam intensity is $dI = -\\mu(x)I(x)\\,dx$.',
-          '**Separate variables**: Divide both sides by $I(x)$ (assuming $I(x) > 0$) to isolate intensity on the left and position on the right: $\\frac{dI}{I} = -\\mu(x)\\,dx$.',
-          '**Integrate from entry ($x = 0, I = I_0$) to exit ($x = D, I = I(D)$)**: $\\int_{I_0}^{I(D)} \\frac{dI}{I} = -\\int_0^D \\mu(x)\\,dx \\implies \\ln\\!\\left(\\frac{I(D)}{I_0}\\right) = -\\int_0^D \\mu(x)\\,dx$.',
-          '**Exponentiate both sides**: $I(D) = I_0 \\exp\\!\\left(-\\int_0^D \\mu(x)\\,dx\\right)$. If $\\mu(x) = \\mu = \\text{const}$ (homogeneous), the integral simplifies to $\\mu D$, yielding $I = I_0 e^{-\\mu D}$.',
+          '**Differential loss**: Across infinitesimal thickness $dx$, transmitted intensity drops by $dI = -\\mu(x)I(x)\\,dx$.',
+          '**Separate variables**: Divide both sides by $I(x) > 0$ to isolate intensity on the left: $\\frac{dI}{I} = -\\mu(x)\\,dx$.',
+          '**Integrate from entry ($0, I_0$) to exit ($D, I(D)$)**: $\\int_{I_0}^{I(D)} \\frac{dI}{I} = -\\int_0^D \\mu(x)\\,dx \\implies \\ln\\!\\left(\\frac{I(D)}{I_0}\\right) = -\\int_0^D \\mu(x)\\,dx$.',
+          '**Exponentiate**: Yields $I(D) = I_0 \\exp\\!\\left(-\\int_0^D \\mu(x)\\,dx\\right)$, which simplifies to $I = I_0 e^{-\\mu D}$ when $\\mu(x) = \\mu = \\text{const}$.',
         ],
-        sourceTag: '[L1 s21 · T3 p1, p3]',
+        formulas: [
+          {
+            label: 'Homogeneous Slab (Width $D$ or $w$, Constant $\\mu$)',
+            latex: 'I = I_0 e^{-\\mu D}',
+            caption: 'Applies when the object is uniform, i.e., $\\mu(x) = \\text{const}$ [L1 s21 · T3 p2]',
+          },
+          {
+            label: 'Inhomogeneous Energy-Dependent Lambert-Beer Law',
+            latex: 'I(E_n) = I_0(E_n)\\exp\\!\\left(-\\int_0^D \\mu(E_n, x)\\,dx\\right)',
+            caption: 'Folding $\\rho, Z$ into position $x$ reduces $\\mu(x, E, \\rho, Z) = \\mu(x(\\rho, Z), E) = \\mu(x, E)$ [L1 s21]',
+          },
+        ],
+        keyTerms: [
+          {
+            term: 'Lambert-Beer law',
+            germanTerm: 'Lambert-Beersches Gesetz',
+            note: 'Exponential link between incident $I_0$, transmitted $I$, and path integral of $\\mu(x)$ [L1 s21]',
+          },
+          {
+            term: 'Higher energy → lower absorption',
+            note: 'Across diagnostic CT energies, increasing $E$ reduces $\\mu$ and boosts penetration [N1 p2]',
+          },
+        ],
+        sourceTag: '[L1 s21 · N1 p2 · T3 p1–p3]',
         checkWithLecturer:
-          'Slide [L1 s21] contains a wording typo: the bullet above the integral equation reads "If the object is homogeneous, i.e. μ = μ(x)". Spatially varying μ(x) actually defines an INHOMOGENEOUS object.',
+          'Slide `[L1 s21]` contains a wording typo above the integral equation: "If the object is homogeneous, i.e. $\\mu = \\mu(x)$". Spatially varying $\\mu(x)$ actually defines an **inhomogeneous** object.',
       },
       {
-        heading: 'Energy Dependence μ(E) in Water, Lead, and Carbon',
+        heading: 'Energy Dependence $\\mu(E)$ Across Water, Lead, and Carbon',
+        highlights: [
+          {
+            label: 'Photoelectric ($\\tau$)',
+            value: '$< 30\\text{ keV}$ (Water)',
+            note: 'Steep falloff; sharp K/L edges',
+            tone: 'amber',
+          },
+          {
+            label: 'Compton ($\\sigma$)',
+            value: '$30\\text{–}150\\text{ keV}$ CT',
+            note: 'Dominates soft tissue [L1 s23]',
+            tone: 'sky',
+          },
+          {
+            label: 'Pair Generation',
+            value: '$> 1\\text{ MeV}$',
+            note: 'Absent in diagnostic CT [L1 s23]',
+            tone: 'emerald',
+          },
+        ],
         paragraphs: [
-          'Slides 23–25 plot linear attenuation (or atomic cross section) versus photon energy on log–log scales for three instructive materials:',
+          'Within the diagnostic window ($20\\text{–}150\\text{ keV}$), total linear attenuation splits into **Photoelectric absorption ($\\tau$)** and **Compton scattering ($\\sigma$)**: $\\mu = \\tau + \\sigma$.',
+          'In low-$Z$ water, photoelectric absorption plunges with rising energy (soft photons absorb $\\sim 20\\times$ more strongly, `[N1 p3]`), handing dominance to Compton scattering above $\\sim 30\\text{ keV}$. Slides 23–25 compare three benchmark materials:',
         ],
-        bullets: [
-          '**Water (*Wasser*, low-$Z$ soft-tissue proxy, [L1 s23 · N1 p3])**: Total attenuation is $\\mu = \\tau + \\sigma$ (Photo-Effect + Compton-Effect). At the bottom of the diagnostic window ($20\\text{ keV}$), **Photo-Effect** dominates strongly—soft photons are absorbed ~20× more strongly than harder photons. Around $\\sim 30\\text{ keV}$, Photo-Effect drops below Compton, so **Compton scattering** dominates the upper medical CT range ($30\\text{–}150\\text{ keV}$). **Pair generation** (*Paarbildung*) appears only above $\\sim 1\\text{ MeV}$.',
-          '**Lead (*Blei*, high-$Z$ shielding material, [L1 s24 · N1 p3])**: Because photoelectric absorption increases drastically with atomic number $Z$, Lead shows vastly stronger attenuation than water ($\\mu \\approx 200\\text{ cm}^{-1}$ vs. water $\\approx 0.5\\text{ cm}^{-1}$ near $20\\text{–}30\\text{ keV}$), making thin lead plates ideal shielding. Sharp jumps mark the **L-edges** (*L-Kanten*, $\\sim 13\\text{–}16\\text{ keV}$) and the prominent **K-edge** (*K-Kante*, $\\sim 88\\text{ keV}$); Photo-Effect dominates in Lead up to $\\sim 0.5\\text{ MeV}$.',
-          '**Carbon ($Z = N = 6$, [L1 s25])**: Shows the full microscopic breakdown into Photoelectric ($\\sigma_{\\text{PE}}$), Coherent scattering ($\\sigma_{\\text{COH}}$), Compton/inelastic scattering ($\\sigma_{\\text{INEL}}$), Pair production ($\\sigma_{\\text{PP}}$), and the sharp **K-orbital absorption edge** around $\\sim 0.28\\text{ keV}$ where photon energy just matches the K-shell electron binding energy.',
-        ],
+        miniTable: {
+          caption: 'Log–log attenuation curves compared across Water, Lead, and Carbon [L1 s23–s25 · N1 p3]',
+          headers: ['Material (DE)', 'Dominant CT Regime ($20\\text{–}150\\text{ keV}$)', 'Absorption Edges', 'Key Slide / Note Value'],
+          rows: [
+            [
+              '**Water** (*Wasser*) `[s23]`',
+              'Photoelectric heavily dominant at $20\\text{ keV}$; **Compton** dominates above $\\sim 30\\text{ keV}$',
+              'None in medical window',
+              '$\\mu \\approx 0.5\\text{ cm}^{-1}$ near $20\\text{ keV}$; $0.2030\\text{ cm}^{-1}$ at $60\\text{ keV}$',
+            ],
+            [
+              '**Lead** (*Blei*) `[s24]`',
+              '**Photoelectric** dominates entire CT window (up to $\\sim 0.5\\text{ MeV}$)',
+              '**L-edges** (*L-Kanten*, $\\sim 13\\text{–}16\\text{ keV}$) & **K-edge** (*K-Kante*, $\\sim 88\\text{ keV}$)',
+              '$\\mu \\approx 200\\text{ cm}^{-1}$ near $20\\text{ keV}$ ($\\sim 400\\times$ water) — strong shielding',
+            ],
+            [
+              '**Carbon** ($Z = N = 6$) `[s25]`',
+              'Microscopic cross-sections $\\sigma_{\\text{PE}}, \\sigma_{\\text{COH}}, \\sigma_{\\text{INEL}}, \\sigma_{\\text{PP}}$; Compton dominates $\\sim 25\\text{ keV–}20\\text{ MeV}$',
+              '**K-orbital edge** at $\\sim 0.28\\text{ keV}$',
+              'Pair production ($\\sigma_{\\text{PP}}$) starts only above $1022\\text{ keV}$',
+            ],
+          ],
+        },
         keyTerms: [
           {
             term: 'Photoelectric effect',
             germanTerm: 'Photoeffekt',
-            note: 'Complete photon absorption; drops steeply with energy; exhibits K/L-shell absorption edges [L1 s23–s25]',
+            note: 'Complete absorption ($\\tau$); steep drop with $E$; huge high-$Z$ scaling [L1 s23–s25]',
           },
           {
             term: 'Compton scattering',
             germanTerm: 'Compton-Effekt',
-            note: 'Inelastic photon deflection; dominates water/soft tissue across 30–150 keV diagnostic CT [L1 s23]',
+            note: 'Inelastic deflection ($\\sigma$); dominates water/soft tissue across $30\\text{–}150\\text{ keV}$ [L1 s23]',
           },
           {
-            term: 'Absorption edge (K-edge / L-edge)',
+            term: 'Absorption edge (K / L)',
             germanTerm: 'K-Kante / L-Kanten',
-            note: 'Sudden jump in μ when photon energy just exceeds inner-shell electron binding energy [L1 s24–s25]',
+            note: 'Sudden upward jump in $\\mu$ when $E$ just unlocks K- or L-shell electrons [L1 s24–s25]',
+          },
+          {
+            term: 'Pair generation',
+            germanTerm: 'Paarbildung',
+            note: 'Electron–positron creation starting above $\\sim 1\\text{ MeV}$ (outside CT) [L1 s23–s25]',
           },
         ],
+        clinicalPearl:
+          'High-$Z$ **Lead (*Blei*)** attenuates roughly $400\\times$ more strongly than water near $20\\text{ keV}$ and gets a sharp photoelectric boost right at its $\\sim 88\\text{ keV}$ K-edge—explaining why thin lead aprons and rear detector plates effectively block medical X-rays `[L1 s19, s24 · N1 p3]`.',
         sourceTag: '[L1 s23–s25 · N1 p3]',
         checkWithLecturer:
-          'Two minor source slips to note: (1) Slide [L1 s25] misspells Carbon as "Crabon"; (2) Handwritten notes [N1 p3] write 20 keV attenuation values as "200 1/m" (lead) and "0.5 1/m" (water), whereas the slide y-axes on [L1 s23–s24] are clearly in cm⁻¹.',
+          'Two minor source slips: (1) Slide `[L1 s25]` misspells Carbon as "Crabon"; (2) Handwritten notes `[N1 p3]` write low-energy attenuation values as "200 1/m" (lead) and "0.5 1/m" (water), whereas the y-axes on `[L1 s23–s24]` are in $\\text{cm}^{-1}$.',
       },
       {
-        heading: 'Worked Example: Tutorial 3 Exact 3×3 Pixel Grid',
+        heading: 'Worked 3-Ray Walkthrough: Tutorial 3 3×3 Pixel Grid',
         paragraphs: [
-          'Tutorial 3 Exercise 2(a–b) gives a $3 \\times 3$ pixel matrix of $1\\text{ cm} \\times 1\\text{ cm}$ squares with incident intensity $I_0 = 2$ and attenuation values (rows top-to-bottom): $[0.2, 1.0, 0.5]$, $[0.4, 0.6, 1.1]$, $[0.7, 0.5, 0.9]\\text{ cm}^{-1}$. For any piecewise-constant grid, $I = I_0 \\exp(-\\sum_i \\mu_i w_i)$:',
+          'Tutorial 3 Exercise 2(a–b) places three X-rays ($I_0 = 2$) across a $3 \\times 3$ grid of $1\\text{ cm} \\times 1\\text{ cm}$ pixels. For any piecewise-constant grid, the continuous integral becomes a discrete chord-length sum $\\varepsilon = \\sum_i \\mu_i w_i$.',
+          'Pay close attention to **Ray 3 (diagonal $\\nearrow$)**: crossing a $1\\text{ cm}$ square corner-to-corner gives chord length $w = \\sqrt{1^2 + 1^2} = \\sqrt{2}\\text{ cm}$, NOT $1\\text{ cm}$.',
         ],
-        bullets: [
-          '**Ray 1 (Top row, horizontal $\\to$)**: Traverses $0.2, 1.0, 0.5$ with $w = 1\\text{ cm}$ each $\\implies \\varepsilon_1 = 1(0.2 + 1.0 + 0.5) = 1.700 \\implies I_1 = 2 e^{-1.7} \\approx 0.365$.',
-          '**Ray 2 (Middle column, vertical $\\downarrow$)**: Traverses $1.0, 0.6, 0.5$ with $w = 1\\text{ cm}$ each $\\implies \\varepsilon_2 = 1(1.0 + 0.6 + 0.5) = 2.100 \\implies I_2 = 2 e^{-2.1} \\approx 0.245$.',
-          '**Ray 3 (Bottom-left to top-right diagonal $\\nearrow$)**: Traverses $0.7, 0.6, 0.5$ along the $45^\\circ$ diagonal of each $1\\text{ cm}$ square, so each pixel chord length is $w = \\sqrt{1^2 + 1^2} = \\sqrt{2}\\text{ cm}$ $\\implies \\varepsilon_3 = \\sqrt{2}(0.7 + 0.6 + 0.5) = 1.8\\sqrt{2} \\approx 2.546 \\implies I_3 = 2 e^{-1.8\\sqrt{2}} \\approx 0.157$.',
+        matrixWalkthrough: {
+          title: 'Tutorial 3 3×3 Attenuation Grid (cm⁻¹) & 3-Ray Extinction Sums [L1 s22 · T3 p2–p3]',
+          grids: [
+            {
+              label: 'Full μ Grid (1 cm squares)',
+              values: [
+                ['0.2', '1.0', '0.5'],
+                ['0.4', '0.6', '1.1'],
+                ['0.7', '0.5', '0.9'],
+              ],
+              caption: 'Incident intensity $I_0 = 2$ for all three rays',
+            },
+            {
+              label: 'Ray 1: Top Row (→)',
+              values: [
+                ['**0.2**', '**1.0**', '**0.5**'],
+                ['·', '·', '·'],
+                ['·', '·', '·'],
+              ],
+              caption: '$w = 1\\text{ cm} \\implies \\varepsilon_1 = 1.700$, $I_1 = 2e^{-1.7} \\approx 0.365$',
+            },
+            {
+              label: 'Ray 2: Mid Col (↓)',
+              values: [
+                ['·', '**1.0**', '·'],
+                ['·', '**0.6**', '·'],
+                ['·', '**0.5**', '·'],
+              ],
+              caption: '$w = 1\\text{ cm} \\implies \\varepsilon_2 = 2.100$, $I_2 = 2e^{-2.1} \\approx 0.245$',
+            },
+            {
+              label: 'Ray 3: Diagonal (↗)',
+              values: [
+                ['·', '·', '**0.5**'],
+                ['·', '**0.6**', '·'],
+                ['**0.7**', '·', '·'],
+              ],
+              caption: '$w = \\sqrt{2}\\text{ cm} \\implies \\varepsilon_3 = 1.8\\sqrt{2} \\approx 2.546$, $I_3 \\approx 0.157$',
+            },
+          ],
+        },
+        formulas: [
+          {
+            label: 'Discrete Pixel-Grid Extinction & Transmitted Intensity',
+            latex: '\\varepsilon = -\\ln\\!\\left(\\frac{I}{I_0}\\right) = \\sum_i \\mu_i w_i, \\qquad I = I_0 \\exp\\!\\left(-\\sum_i \\mu_i w_i\\right)',
+            caption: 'Each pixel contributes its exact intersection chord length $w_i$ ($1\\text{ cm}$ axial, $\\sqrt{2}\\text{ cm}$ diagonal) [L1 s22 · T3 p2–p3]',
+          },
         ],
-        sourceTag: '[T3 p2–p3]',
+        memoryHook:
+          '**Diagonal Square Rule**: horizontal/vertical rays use $w = 1\\text{ cm}$; $45^\\circ$ diagonal rays use $w = \\sqrt{2}\\text{ cm} \\approx 1.414\\text{ cm}$—dropping $\\sqrt{2}$ makes $I_3$ more than $2\\times$ too high ($0.331$ vs. $0.157$)!',
+        sourceTag: '[L1 s22 · T3 p2–p3]',
         examFocus:
-          'The diagonal $\\sqrt{2}$ factor is a classic CT exam trap—never assume every pixel contributes length $w = 1\\text{ cm}$ when a ray enters obliquely!',
+          'The diagonal $\\sqrt{2}$ path factor is a classic CT exam trap—always compute the true geometric intersection length inside each traversed voxel.',
       },
     ],
     formulasAndEdgeCases: [
       {
         heading: 'Core Attenuation Equations & Symbol-Reuse Warning',
+        highlights: [
+          {
+            label: 'Slide 22 Symbol τ',
+            value: 'Transmission',
+            note: '$\\tau = I / I_0$ (dimensionless)',
+            tone: 'sky',
+          },
+          {
+            label: 'Slide 23 Symbol τ',
+            value: 'Photo-Effect',
+            note: '$\\mu = \\tau + \\sigma$ ($\\text{cm}^{-1}$)',
+            tone: 'rose',
+          },
+        ],
         paragraphs: [
-          'Keep all four Lambert-Beer definitions crystal clear, and explicitly label $\\tau$ in written solutions because slides 22 and 23 reuse $\\tau$ for two different physical quantities:',
+          'Keep all four attenuation definitions sharp, and explicitly label $\\tau$ in written exam work because consecutive slides `[L1 s22]` and `[L1 s23]` reuse $\\tau$ for two different quantities:',
         ],
         formulas: [
           {
             label: 'Inhomogeneous Lambert-Beer Law',
             latex: 'I(E_n) = I_0(E_n)\\exp\\!\\left(-\\int_0^D \\mu(E_n, x)\\,dx\\right)',
-            caption: 'With μ(x, E, ρ, Z) = μ(x(ρ, Z), E) = μ(x, E) [L1 s21]',
+            caption: 'With $\\mu(x, E, \\rho, Z) = \\mu(x(\\rho, Z), E) = \\mu(x, E)$ [L1 s21]',
           },
           {
             label: 'Transmission, Absorptance & Extinction',
             latex: '\\tau = \\frac{I(E)}{I_0(E)}, \\qquad \\alpha = 1 - \\tau, \\qquad \\varepsilon = -\\ln\\frac{I(E)}{I_0(E)} = \\int_0^D \\mu(E, x)\\,dx',
-            caption: 'All three are dimensionless; ε linearizes the exponential [L1 s22]',
+            caption: 'All three are dimensionless; $\\varepsilon$ linearizes the exponential [L1 s22]',
           },
           {
             label: 'Diagnostic Attenuation Decomposition',
             latex: '\\mu = \\tau_{\\text{photo}} + \\sigma_{\\text{Compton}}',
-            caption: 'Slide [L1 s23] writes μ = τ + σ where τ = Photo-Effect and σ = Compton-Effect',
+            caption: 'Slide `[L1 s23]` writes $\\mu = \\tau + \\sigma$ where $\\tau$ = Photo-Effect and $\\sigma$ = Compton-Effect',
           },
         ],
         sourceTag: '[L1 s21–s23]',
         checkWithLecturer:
-          'Symbol collision across consecutive slides: τ means Transmission (I/I₀) on [L1 s22], then means Photo-Effect linear attenuation coefficient on [L1 s23]. Always clarify in words or subscripts in exam solutions.',
+          'Symbol collision across consecutive slides: $\\tau$ means Transmission ($I/I_0$) on `[L1 s22]`, then means Photo-Effect attenuation coefficient on `[L1 s23]`. Always clarify in words or subscripts in exam solutions.',
       },
     ],
   },
@@ -326,11 +536,11 @@ export const topicAttenuationLambertBeer: TopicData = {
         'Derive the inhomogeneous Lambert-Beer law from the differential attenuation equation and define Transmission, Absorptance, and Extinction.',
       sourceTag: '[L1 s21–s22 · T3 p1, p3]',
       oneSentence:
-        'Integrating dI/I = −μ(x)dx from 0 to D yields I(D) = I₀ exp(−∫₀ᴰ μ(x)dx), from which Transmission τ = I/I₀, Absorptance α = 1 − τ, and linear Extinction ε = −ln(I/I₀) = ∫₀ᴰ μ(x)dx follow.',
+        'Integrating $dI/I = -\\mu(x)\\,dx$ from $0$ to $D$ yields $I(D) = I_0 \\exp(-\\int_0^D \\mu(x)\\,dx)$, from which Transmission $\\tau = I/I_0$, Absorptance $\\alpha = 1 - \\tau$, and linear Extinction $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu(x)\\,dx$ follow.',
       fiveLines:
-        '1. Start with differential loss across slab dx: dI = −μ(x) I(x) dx.\n2. Separate variables: dI / I = −μ(x) dx and integrate from (0, I₀) to (D, I(D)).\n3. Obtain ln(I(D)/I₀) = −∫₀ᴰ μ(x) dx, hence I(D) = I₀ exp(−∫₀ᴰ μ(x) dx).\n4. Define Transmission τ = I/I₀ and Absorptance α = 1 − τ.\n5. Define Extinction ε = −ln(I/I₀) = ∫₀ᴰ μ(x) dx, which linearizes attenuation for CT reconstruction.',
+        '1. Start with differential loss across slab $dx$: $dI = -\\mu(x) I(x)\\,dx$.\n2. Separate variables: $dI / I = -\\mu(x)\\,dx$ and integrate from $(0, I_0)$ to $(D, I(D))$.\n3. Obtain $\\ln(I(D)/I_0) = -\\int_0^D \\mu(x)\\,dx$, hence $I(D) = I_0 \\exp(-\\int_0^D \\mu(x)\\,dx)$.\n4. Define Transmission $\\tau = I/I_0$ and Absorptance $\\alpha = 1 - \\tau$.\n5. Define Extinction $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu(x)\\,dx$, which linearizes attenuation for CT reconstruction.',
       fullParagraph:
-        'When an X-ray beam of intensity I(x) traverses an infinitesimal tissue slab of thickness dx with linear attenuation coefficient μ(x), the intensity decreases proportionally: dI = −μ(x) I(x) dx. Separating variables gives dI/I = −μ(x) dx; integrating from entry x = 0 (intensity I₀) to exit x = D (intensity I(D)) yields ln(I(D)/I₀) = −∫₀ᴰ μ(x) dx. Exponentiating both sides produces the inhomogeneous Lambert-Beer law, I(E) = I₀(E) exp(−∫₀ᴰ μ(E, x) dx), which reduces to I = I₀ e^(−μD) for a homogeneous slab. From the measured ratio I/I₀, we define Transmission τ = I/I₀ (fraction passing through), Absorptance α = 1 − τ (fraction attenuated), and Extinction ε = −ln(I/I₀) = ∫₀ᴰ μ(x) dx—the linearized line integral required by CT reconstruction.',
+        'When an X-ray beam of intensity $I(x)$ traverses an infinitesimal tissue slab of thickness $dx$ with linear attenuation coefficient $\\mu(x)$, the intensity decreases proportionally: $dI = -\\mu(x) I(x)\\,dx$. Separating variables gives $dI/I = -\\mu(x)\\,dx$; integrating from entry $x = 0$ (intensity $I_0$) to exit $x = D$ (intensity $I(D)$) yields $\\ln(I(D)/I_0) = -\\int_0^D \\mu(x)\\,dx$. Exponentiating both sides produces the inhomogeneous Lambert-Beer law, $I(E) = I_0(E) \\exp(-\\int_0^D \\mu(E, x)\\,dx)$, which reduces to $I = I_0 e^{-\\mu D}$ for a homogeneous slab. From the measured ratio $I/I_0$, we define Transmission $\\tau = I/I_0$ (fraction passing through), Absorptance $\\alpha = 1 - \\tau$ (fraction attenuated), and Extinction $\\varepsilon = -\\ln(I/I_0) = \\int_0^D \\mu(x)\\,dx$—the linearized line integral required by CT reconstruction.',
       keyTerms: ['dI = −μ(x)I(x)dx', 'Inhomogeneous Lambert-Beer', 'Transmission τ', 'Absorptance α', 'Extinction ε'],
     },
     {
@@ -339,24 +549,24 @@ export const topicAttenuationLambertBeer: TopicData = {
         'Compare the energy-dependent attenuation curves of Water and Lead across the medical X-ray window (20–150 keV), explaining the roles of Photoelectric effect, Compton scattering, and absorption edges.',
       sourceTag: '[L1 s23–s24 · N1 p3]',
       oneSentence:
-        'In low-Z water, photoelectric absorption dominates only below ~30 keV before Compton scattering takes over across CT energies, whereas in high-Z lead photoelectric absorption dominates up to ~0.5 MeV with sharp L- and K-edges (~88 keV) providing strong radiation shielding.',
+        'In low-$Z$ water, photoelectric absorption dominates only below $\\sim 30\\text{ keV}$ before Compton scattering takes over across CT energies, whereas in high-$Z$ lead photoelectric absorption dominates up to $\\sim 0.5\\text{ MeV}$ with sharp L- and K-edges ($\\sim 88\\text{ keV}$) providing strong radiation shielding.',
       fiveLines:
-        '- Total attenuation splits into μ = τ (Photo-Effect) + σ (Compton-Effect) in the diagnostic window (Pair generation begins only above ~1 MeV).\n- Water (low Z): Photo-Effect falls steeply (~20× stronger for soft photons) and crosses below Compton around ~30 keV, so Compton dominates most CT energies.\n- Lead (high Z): Much higher μ (~200 cm⁻¹ vs. ~0.5 cm⁻¹ for water at ~20–30 keV), making Lead ideal for shielding.\n- Absorption edges: Lead shows sharp L-edges (~13–16 keV) and a prominent K-edge (~88 keV) where photon energy unlocks inner-shell photoelectric absorption.',
+        '- Total attenuation splits into $\\mu = \\tau$ (Photo-Effect) $+ \\sigma$ (Compton-Effect) in the diagnostic window (Pair generation begins only above $\\sim 1\\text{ MeV}$).\n- Water (low $Z$): Photo-Effect falls steeply ($\\sim 20\\times$ stronger for soft photons) and crosses below Compton around $\\sim 30\\text{ keV}$, so Compton dominates most CT energies.\n- Lead (high $Z$): Much higher $\\mu$ ($\\sim 200\\text{ cm}^{-1}$ vs. $\\sim 0.5\\text{ cm}^{-1}$ for water near $20\\text{ keV}$), making Lead ideal for shielding.\n- Absorption edges: Lead shows sharp L-edges ($\\sim 13\\text{–}16\\text{ keV}$) and a prominent K-edge ($\\sim 88\\text{ keV}$) where photon energy unlocks inner-shell photoelectric absorption.',
       fullParagraph:
-        'Across the 20–150 keV diagnostic X-ray window, total linear attenuation equals the sum of photoelectric absorption and Compton scattering (μ = τ + σ), while pair generation only begins above ~1 MeV and plays no role in CT. In low-atomic-number water (representative of soft tissue), photoelectric absorption falls steeply with increasing energy—causing soft photons to be absorbed roughly 20 times more strongly—and crosses below Compton scattering around ~30 keV, leaving Compton scattering dominant over most diagnostic CT energies. In contrast, high-atomic-number lead exhibits vastly stronger photoelectric absorption (around 200 cm⁻¹ near 20 keV vs. ~0.5 cm⁻¹ for water), dominating up to ~0.5 MeV and featuring sharp upward jumps at its L-edges (~13–16 keV) and K-edge (~88 keV) whenever photon energy surpasses the binding energy of inner-shell electrons.',
+        'Across the $20\\text{–}150\\text{ keV}$ diagnostic X-ray window, total linear attenuation equals the sum of photoelectric absorption and Compton scattering ($\\mu = \\tau + \\sigma$), while pair generation only begins above $\\sim 1\\text{ MeV}$ and plays no role in CT. In low-atomic-number water (representative of soft tissue), photoelectric absorption falls steeply with increasing energy—causing soft photons to be absorbed roughly 20 times more strongly—and crosses below Compton scattering around $\\sim 30\\text{ keV}$, leaving Compton scattering dominant over most diagnostic CT energies. In contrast, high-atomic-number lead exhibits vastly stronger photoelectric absorption (around $200\\text{ cm}^{-1}$ near $20\\text{ keV}$ vs. $\\sim 0.5\\text{ cm}^{-1}$ for water), dominating up to $\\sim 0.5\\text{ MeV}$ and featuring sharp upward jumps at its L-edges ($\\sim 13\\text{–}16\\text{ keV}$) and K-edge ($\\sim 88\\text{ keV}$) whenever photon energy surpasses the binding energy of inner-shell electrons.',
       keyTerms: ['μ = τ + σ', '~30 keV crossover in water', 'Compton dominance', 'Lead shielding', 'K-edge (~88 keV)', 'Pair generation (>1 MeV)'],
     },
     {
       id: 'ex-att-3',
       question:
-        'Compute the transmitted intensity I for a 45° diagonal ray crossing three 1 cm × 1 cm pixels with μ = 0.7, 0.6, and 0.5 cm⁻¹ given incident intensity I₀ = 2.',
+        'Compute the transmitted intensity $I$ for a $45^\\circ$ diagonal ray crossing three $1\\text{ cm} \\times 1\\text{ cm}$ pixels with $\\mu = 0.7, 0.6,$ and $0.5\\text{ cm}^{-1}$ given incident intensity $I_0 = 2$.',
       sourceTag: '[T3 p2–p3]',
       oneSentence:
-        'Because each diagonal pixel has chord length √2 cm, the extinction is ε = √2(0.7 + 0.6 + 0.5) = 1.8√2 ≈ 2.546, giving transmitted intensity I = 2·exp(−1.8√2) ≈ 0.157.',
+        'Because each diagonal pixel has chord length $\\sqrt{2}\\text{ cm}$, the extinction is $\\varepsilon = \\sqrt{2}(0.7 + 0.6 + 0.5) = 1.8\\sqrt{2} \\approx 2.546$, giving transmitted intensity $I = 2\\exp(-1.8\\sqrt{2}) \\approx 0.157$.',
       fiveLines:
-        '- Each pixel is a 1 cm × 1 cm square, so a 45° diagonal traverses path length w = √(1² + 1²) = √2 cm per pixel.\n- Sum the discrete line integral: ε = √2 × (0.7 + 0.6 + 0.5) = 1.8√2 ≈ 2.5456.\n- Apply Lambert-Beer law with I₀ = 2: I = 2 · exp(−2.5456).\n- Evaluate numerically: I ≈ 2 × 0.0784 ≈ 0.157.\n- Notice that forgetting √2 would erroneously yield ε = 1.8 and I ≈ 0.331 (more than 2× too high).',
+        '- Each pixel is a $1\\text{ cm} \\times 1\\text{ cm}$ square, so a $45^\\circ$ diagonal traverses path length $w = \\sqrt{1^2 + 1^2} = \\sqrt{2}\\text{ cm}$ per pixel.\n- Sum the discrete line integral: $\\varepsilon = \\sqrt{2} \\times (0.7 + 0.6 + 0.5) = 1.8\\sqrt{2} \\approx 2.5456$.\n- Apply Lambert-Beer law with $I_0 = 2$: $I = 2 \\cdot \\exp(-2.5456)$.\n- Evaluate numerically: $I \\approx 2 \\times 0.0784 \\approx 0.157$.\n- Notice that forgetting $\\sqrt{2}$ would erroneously yield $\\varepsilon = 1.8$ and $I \\approx 0.331$ (more than $2\\times$ too high).',
       fullParagraph:
-        'For a discrete piecewise-constant pixel grid, the inhomogeneous Lambert-Beer law evaluates to I = I₀ exp(−Σ μᵢ wᵢ), where wᵢ is the true geometric path length inside pixel i. Since the ray crosses each 1 cm × 1 cm square diagonally from corner to corner, Pythagoras gives wᵢ = √(1² + 1²) = √2 cm per pixel rather than 1 cm. Summing the three intersected attenuation coefficients gives total extinction ε = √2 (0.7 + 0.6 + 0.5) = 1.8√2 ≈ 2.546. Substituting into Lambert-Beer with I₀ = 2 yields I = 2 exp(−1.8√2) ≈ 0.157.',
+        'For a discrete piecewise-constant pixel grid, the inhomogeneous Lambert-Beer law evaluates to $I = I_0 \\exp(-\\sum \\mu_i w_i)$, where $w_i$ is the true geometric path length inside pixel $i$. Since the ray crosses each $1\\text{ cm} \\times 1\\text{ cm}$ square diagonally from corner to corner, Pythagoras gives $w_i = \\sqrt{1^2 + 1^2} = \\sqrt{2}\\text{ cm}$ per pixel rather than $1\\text{ cm}$. Summing the three intersected attenuation coefficients gives total extinction $\\varepsilon = \\sqrt{2}(0.7 + 0.6 + 0.5) = 1.8\\sqrt{2} \\approx 2.546$. Substituting into Lambert-Beer with $I_0 = 2$ yields $I = 2 \\exp(-1.8\\sqrt{2}) \\approx 0.157$.',
       keyTerms: ['Piecewise-constant sum', 'Diagonal path length √2 cm', 'Extinction ε = 1.8√2', 'I ≈ 0.157'],
     },
     {
@@ -365,11 +575,11 @@ export const topicAttenuationLambertBeer: TopicData = {
         'List the biological tissue attenuation coefficients at 60 keV from Lecture 1 and explain what clinical display challenge they reveal.',
       sourceTag: '[L1 s26]',
       oneSentence:
-        'At 60 keV, Bone (0.4000 cm⁻¹) and Air (0.0002 cm⁻¹) span the extremes while Blood (0.2150), Brain (0.2100), Water (0.2030), and Fat (0.1850 cm⁻¹) sit so close together that soft tissues are hard to distinguish without normalized scaling and windowing.',
+        'At $60\\text{ keV}$, Bone ($0.4000\\text{ cm}^{-1}$) and Air ($0.0002\\text{ cm}^{-1}$) span the extremes while Blood ($0.2150$), Brain ($0.2100$), Water ($0.2030$), and Fat ($0.1850\\text{ cm}^{-1}$) sit so close together that soft tissues are hard to distinguish without normalized scaling and windowing.',
       fiveLines:
-        '- Exact 60 keV ranking: Bone (0.4000) > Blood (0.2150) > Brain tissue (0.2100) > Water (0.2030) > Fat (0.1850) > Air (0.0002) cm⁻¹.\n- Bone attenuates nearly 2× as strongly as water; Air is nearly zero.\n- Blood, Brain, and Water differ by only 0.005–0.012 cm⁻¹ (a few percent).\n- Displayed linearly over the full Air-to-Bone span, soft organs merge into nearly indistinguishable gray values ("Hard distinguishable").\n- This directly motivates water-anchored Hounsfield Units and narrow soft-tissue windowing.',
+        '- Exact $60\\text{ keV}$ ranking: Bone ($0.4000$) > Blood ($0.2150$) > Brain tissue ($0.2100$) > Water ($0.2030$) > Fat ($0.1850$) > Air ($0.0002$) $\\text{cm}^{-1}$.\n- Bone attenuates nearly $2\\times$ as strongly as water; Air is nearly zero.\n- Blood, Brain, and Water differ by only $0.005\\text{–}0.012\\text{ cm}^{-1}$ (a few percent).\n- Displayed linearly over the full Air-to-Bone span, soft organs merge into nearly indistinguishable gray values ("Hard distinguishable").\n- This directly motivates water-anchored Hounsfield Units and narrow soft-tissue windowing.',
       fullParagraph:
-        'Lecture 1 slide 26 tabulates linear attenuation coefficients of key biological tissues at 60 keV: Bone (0.4000 cm⁻¹), Blood (0.2150 cm⁻¹), Brain tissue (0.2100 cm⁻¹), Water (0.2030 cm⁻¹), Fat (0.1850 cm⁻¹), and Air (0.0002 cm⁻¹). While Bone and Air occupy opposite ends of the attenuation spectrum, vital soft tissues—Blood, Brain, and Water—cluster tightly within just a few percent of one another. Consequently, mapping raw attenuation linearly from Air to Bone compresses all soft organs into nearly identical mid-gray levels, making them "hard distinguishable" to the human eye and directly motivating the Hounsfield Scale and gray-scale windowing.',
+        'Lecture 1 slide 26 tabulates linear attenuation coefficients of key biological tissues at $60\\text{ keV}$: Bone ($0.4000\\text{ cm}^{-1}$), Blood ($0.2150\\text{ cm}^{-1}$), Brain tissue ($0.2100\\text{ cm}^{-1}$), Water ($0.2030\\text{ cm}^{-1}$), Fat ($0.1850\\text{ cm}^{-1}$), and Air ($0.0002\\text{ cm}^{-1}$). While Bone and Air occupy opposite ends of the attenuation spectrum, vital soft tissues—Blood, Brain, and Water—cluster tightly within just a few percent of one another. Consequently, mapping raw attenuation linearly from Air to Bone compresses all soft organs into nearly identical mid-gray levels, making them "hard distinguishable" to the human eye and directly motivating the Hounsfield Scale and gray-scale windowing.',
       keyTerms: ['60 keV reference table', 'Bone 0.4000', 'Blood 0.2150 / Brain 0.2100 / Water 0.2030', 'Fat 0.1850 / Air 0.0002', 'Hard distinguishable'],
     },
   ],
@@ -385,7 +595,7 @@ export const topicAttenuationLambertBeer: TopicData = {
       id: 'cm-att-2',
       misconception: 'Thinking $\\tau$ always means Transmission in Lecture 1.',
       correction:
-        'Slide [L1 s22] uses $\\tau = I/I_0$ for Transmission, while slide [L1 s23] reuses $\\tau$ for the Photo-Effect coefficient in $\\mu = \\tau + \\sigma$. Always define the symbol explicitly.',
+        'Slide `[L1 s22]` uses $\\tau = I/I_0$ for Transmission, while slide `[L1 s23]` reuses $\\tau$ for the Photo-Effect coefficient in $\\mu = \\tau + \\sigma$. Always define the symbol explicitly.',
       sourceTag: '[L1 s22–s23]',
     },
     {
@@ -397,7 +607,7 @@ export const topicAttenuationLambertBeer: TopicData = {
     },
     {
       id: 'cm-att-4',
-      misconception: 'Confusing "homogeneous $\\mu = \\mu(x)$" from the typo on slide [L1 s21].',
+      misconception: 'Confusing "homogeneous $\\mu = \\mu(x)$" from the typo on slide `[L1 s21]`.',
       correction:
         'Constant $\\mu$ is **homogeneous** ($I = I_0 e^{-\\mu D}$); spatially varying $\\mu(x)$ is **inhomogeneous** ($I = I_0 e^{-\\int \\mu(x)\\,dx}$).',
       sourceTag: '[L1 s21]',
@@ -620,7 +830,7 @@ export const topicAttenuationLambertBeer: TopicData = {
     {
       sourceTag: '[N1 p3]',
       issue:
-        'Handwritten notes write low-energy attenuation values as "200 1/m" (lead) and "0.5 1/m" (water); the Lecture 1 slides [L1 s23–s24] plot linear attenuation in **cm⁻¹**, not m⁻¹.',
+        'Handwritten notes write low-energy attenuation values as "200 1/m" (lead) and "0.5 1/m" (water); the Lecture 1 slides [L1 s23–s24] plot linear attenuation in **$\\text{cm}^{-1}$**, not $\\text{m}^{-1}$.',
     },
   ],
 };

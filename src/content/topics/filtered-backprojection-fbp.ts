@@ -13,48 +13,48 @@ export const topicFilteredBackprojectionFbp: TopicData = {
     accent: 'rose',
     pipelineStage: 'quality',
     prerequisiteTopicIds: ['radon-sinogram-fourier', 'math-foundations-inverse'],
-    sourceLectures: ['L2B'],
+    sourceLectures: ['L2B', 'T4'],
     status: 'gold',
   },
   skimBox: {
     bullets: [
       {
-        text: 'To avoid polar-to-Cartesian interpolation artifacts in Direct Fourier Reconstruction, **Filtered Backprojection (FBP)** evaluates the 2D inverse Fourier transform **analytically** in polar coordinates $(w, \\Theta)$, producing the Jacobian factor **$|w|$** (the ramp filter).',
+        text: '**Filtered Backprojection (FBP)** evaluates the 2D inverse Fourier transform **analytically** in polar coordinates $(w, \\Theta)$, avoiding Direct Fourier interpolation artifacts and producing the exact Jacobian ramp factor **$|w|$**.',
         sourceTag: '[L2B s26–s31]',
       },
       {
-        text: 'By the **Fourier-Slice Theorem** and **Convolution Theorem**, FBP consists of two steps for every angle $\\Theta \\in [0, \\pi]$: (1) filter each 1D projection $p_\\Theta(s)$ into $\\tilde{p}_\\Theta(s) = \\mathcal{F}^{-1}[P_\\Theta(w)|w|] = (p_\\Theta * h)(s)$, and (2) **backproject** $\\tilde{p}_\\Theta(x\\cos\\Theta + y\\sin\\Theta)$ across all angles.',
-        sourceTag: '[L2B s31–s34]',
+        text: 'By the **Fourier-Slice** and **Convolution Theorems**, FBP runs two stages over $\\Theta \\in [0, \\pi]$: (1) 1D filter $\\tilde{p}_\\Theta(s) = \\mathcal{F}^{-1}[P_\\Theta(w)|w|] = (p_\\Theta * h)(s)$, then (2) backproject $\\tilde{p}_\\Theta(x\\cos\\Theta + y\\sin\\Theta)$.',
+        sourceTag: '[L2B s31–s34 · T4 p3]',
       },
       {
-        text: 'Skipping filtering (**unfiltered backprojection**) smears every point object into a **$1/r$ point image function (PBF)**, causing severe blurring that destroys contrast and fine detail; filtering creates **negative side-lobes** that cancel out-of-object smear.',
-        sourceTag: '[L2B s40–s44]',
+        text: '**Unfiltered backprojection** $(\\mathcal{R}^*p)(x,y)$ smears every point into a **$1/r$ point image function (PBF)** blur; 1D filtering adds **negative side-lobes** that cancel out-of-object streaks.',
+        sourceTag: '[L2B s40–s44 · T4 p3]',
       },
       {
-        text: 'On a digital computer, the angular integral becomes $f(x,y) = \\frac{\\pi}{M}\\sum_{i=1}^{M} \\tilde{p}_{\\Theta_i}(x\\cos\\Theta_i + y\\sin\\Theta_i)$; because rays miss pixel centers, practical code traces from each **pixel center** along the ray to the filtered projection and uses **linear interpolation**.',
+        text: 'Digital FBP computes $f(x,y) = \\frac{\\pi}{M}\\sum_{i=1}^{M} \\tilde{p}_{\\Theta_i}(x\\cos\\Theta_i + y\\sin\\Theta_i)$ by tracing from each **pixel center** to the filtered projection axis and applying **linear interpolation**.',
         sourceTag: '[L2B s37–s38]',
       },
       {
-        text: 'Because ideal $h = \\mathcal{F}^{-1}(|w|)$ is a **distribution** (not a standard function) and detector spacing $\\Delta S$ limits frequency to **$w_{\\max} = \\frac{1}{2\\Delta S}$** (Sampling Theorem), real filters cut off $|w|$ at $w_{\\max}$ — yielding **Ramachandran & Lakshminarayan (Ram-Lak)** ($|w|\\cdot\\text{rect}(2aw)$).',
+        text: 'Ideal $h = \\mathcal{F}^{-1}(|w|)$ is a **distribution**, and detector spacing $\\Delta S$ caps frequency at **$w_{\\max} = \\frac{1}{2\\Delta S}$**; truncating $|w|$ there gives the **Ram-Lak** filter $|w|\\cdot\\operatorname{rect}(2aw)$.',
         sourceTag: '[L2B s45–s47, s50]',
       },
       {
-        text: 'Because $|w|$ acts as a **high-pass filter**, it amplifies high-frequency noise (and aliasing/Moiré from noise or anti-scattering-rasters); combining $|w|$ with an additional low-pass roll-off yields **Shepp–Logan** ($|w|\\cdot\\left|\\frac{\\sin\\pi w a}{\\pi w a}\\right|\\text{rect}(2aw)$) and tunable clinical kernels (**soft** smoothing vs. **standard** vs. **edge-accentuating**).',
-        sourceTag: '[L2B s47, s49–s52]',
+        text: 'Because $|w|$ is a high-pass filter that amplifies noise and aliasing (Moiré), **Shepp–Logan** adds a sinc roll-off and clinical kernels span **soft** (low-pass) to **edge-accentuating** (high-pass).',
+        sourceTag: '[L2B s47, s49–s52 · T4 p3]',
       },
     ],
     mustRemember: [
       {
-        text: 'The $|w|$ ramp filter is NOT an arbitrary heuristic: it arises mathematically from the polar Jacobian $du\\,dv = w\\,dw\\,d\\Theta$ after folding $\\Theta \\in [0, 2\\pi]$ into $\\Theta \\in [0, \\pi]$ with $w \\in (-\\infty, \\infty)$.',
+        text: 'The $|w|$ ramp filter is NOT a heuristic: it comes from the polar Jacobian $du\\,dv = w\\,dw\\,d\\Theta$ after folding $\\Theta \\in [0, 2\\pi]$ into $[0, \\pi]$ with $w \\in (-\\infty, \\infty)$.',
         sourceTag: '[L2B s28–s30]',
       },
       {
-        text: 'Unfiltered backprojection yields a **$1/r$ point image function (PBF)** blur; 1D filtering **before** backprojection adds negative side-lobes that cancel the blur outside the true object.',
-        sourceTag: '[L2B s40–s44]',
+        text: 'Unfiltered backprojection yields a **$1/r$ point image function (PBF)** blur; 1D filtering **before** backprojection adds negative side-lobes that cancel off-object smear.',
+        sourceTag: '[L2B s40–s44 · T4 p3]',
       },
       {
-        text: 'Kernel trade-off: **Ram-Lak** preserves sharpest edges but amplifies high-frequency noise; **Shepp–Logan** and **soft (low-pass)** kernels suppress noise and aliasing at the cost of slight edge softening.',
-        sourceTag: '[L2B s46–s52]',
+        text: 'Kernel trade-off: **Ram-Lak** maximizes edge sharpness but boosts noise; **Shepp–Logan** and **soft (low-pass)** kernels suppress noise and aliasing with slight edge softening.',
+        sourceTag: '[L2B s46–s52 · T4 p3]',
       },
     ],
   },
@@ -138,185 +138,349 @@ export const topicFilteredBackprojectionFbp: TopicData = {
   layered: {
     intuition: [
       {
-        heading: 'Why simple backprojection turns every bright dot into a $1/r$ fog',
-        sourceTag: '[L2B s40–s44]',
-        paragraphs: [
-          'Imagine reconstructing a single bright point inside an otherwise empty circle. Each projection $p_\\Theta(s)$ contains one sharp positive spike at the position where the ray hits the dot. If you simply smear (backproject) each positive spike back along its ray without filtering, every ray deposits positive brightness not only at the true dot, but also across the empty space in front of and behind it.',
-          'When you add rays from all angles $\\Theta \\in [0^\\circ, 180^\\circ]$, they pile up tallest at the center and fade gradually outward like a cone falling off as **$1/r$** — what the lecture calls the **point image function (PBF)** in the form of $1/r$. Because every point in a real organ carries this $1/r$ halo, overlapping halos blur edges and wash out soft-tissue contrast.',
-          '**Filtered Backprojection** solves this before smearing even begins: filtering each 1D projection $p_\\Theta(s)$ with the $|w|$ ramp kernel turns a positive bump into a sharp central peak flanked by **negative troughs (side-lobes)**. When those filtered profiles are backprojected across all angles, the negative lobes from neighboring angles cancel the positive streaks everywhere outside the true object, leaving a crisp reconstruction.',
+        heading: 'Why unfiltered backprojection turns every bright dot into a $1/r$ fog',
+        sourceTag: '[L2B s40–s44 · T4 p3]',
+        highlights: [
+          {
+            label: 'Unfiltered Blur',
+            value: '1 / r PBF',
+            note: 'Point image function halo [L2B s43]',
+            tone: 'rose',
+          },
+          {
+            label: 'Ramp Filter',
+            value: '|w|',
+            note: 'Exact polar Jacobian weight [L2B s30]',
+            tone: 'accent',
+          },
+          {
+            label: 'Nyquist Cutoff',
+            value: '1 / (2ΔS)',
+            note: 'Max measurable frequency [L2B s47]',
+            tone: 'sky',
+          },
+          {
+            label: 'Kernel Trade-Off',
+            value: 'Noise vs. Edges',
+            note: 'Soft low-pass ↔ sharp high-pass [L2B s52]',
+            tone: 'amber',
+          },
         ],
+        paragraphs: [
+          'Picture a single bright dot inside an empty circle. Each projection $p_\\Theta(s)$ shows one positive spike. Smearing raw positive spikes back across the plane paints brightness across empty space as well as the dot.',
+          'Summing rays across $\\Theta \\in [0, \\pi]$ stacks brightness into a cone falling off as **$1/r$** — the **point image function (PBF)**. Overlapping $1/r$ halos blur edges and wash out soft-tissue contrast.',
+          '**Filtered Backprojection** fixes this before smearing begins. Filtering each 1D profile adds **negative side-lobes** beside every peak, so neighboring angles cancel the positive streaks everywhere outside the true object.',
+        ],
+        formulas: [
+          {
+            label: 'Unfiltered Backprojection Operator (Not the Exact Inverse) [T4 p3 · L2B s40–s43]',
+            latex:
+              '(\\mathcal{R}^* p)(x, y) = \\int_{0}^{\\pi} p_{\\Theta}(x\\cos\\Theta + y\\sin\\Theta)\\,d\\Theta',
+            caption: 'Adjoint smearing operator: superimposes raw positive projections without $|w|$ weighting, producing $f * (1/r)$ blur instead of $f(x,y)$.',
+          },
+        ],
+        analogy: {
+          title: 'Yellow Highlighters vs. Eraser-Bordered Brushstrokes',
+          body: 'Unfiltered backprojection is like drawing star-shaped strokes with a yellow highlighter—where lines cross, the center glows brightest, but yellow streaks linger everywhere. FBP draws each stroke flanked by two white eraser bands that wipe away the streaks outside the intersection.',
+        },
+        memoryHook:
+          'Filter first in 1D, backproject second in 2D. The negative side-lobes must already exist on each projection line before rays are summed, or the $1/r$ fog is baked into the image.',
         keyTerms: [
           {
             term: 'Point Image Function (PBF)',
             germanTerm: 'Punktbildfunktion',
-            note: 'The $1/r$ blurred impulse response created by unfiltered backprojection.',
+            note: 'The $1/r$ radial halo produced around every point by unfiltered backprojection.',
+          },
+          {
+            term: 'Unfiltered Backprojection',
+            germanTerm: 'Ungefilterte Rückprojektion',
+            note: 'Direct adjoint smearing $(\\mathcal{R}^*p)(x,y)$ without ramp filtering; unusable diagnostically.',
           },
           {
             term: 'Negative Side-Lobes',
-            note: 'Negative dips flanking each filtered projection peak that cancel out-of-object streaks during backprojection.',
+            germanTerm: 'Negative Nebenkeulen',
+            note: 'Negative troughs flanking each filtered projection peak that cancel off-object streaks.',
           },
         ],
         examFocus:
-          'If asked "Why do we need filtering in FBP?", always state BOTH cause and mechanism: (1) unfiltered backprojection yields a $1/r$ PBF blur that destroys contrast and fine structure, and (2) filtering introduces negative lobes (equivalently compensating radial low-frequency oversampling in Fourier space) so off-object smear cancels out.',
+          'If asked why filtering is required (`[T4 p3]` Q2.1 & Q2.4), state both views: spatially it cancels the **$1/r$ PBF blur** via negative side-lobes, and in Fourier space $|w|$ compensates dense radial low-frequency oversampling near $(0,0)$.',
       },
       {
-        heading: 'Why we solve the inverse 2D Fourier transform analytically instead of numerically',
-        sourceTag: '[L2B s24, s26–s27]',
+        heading: 'Analytical polar inversion & the clinical kernel trade-off',
+        sourceTag: '[L2B s24–s27, s51–s52]',
         paragraphs: [
-          'By the Fourier-Slice Theorem, our measured projections fill 2D Fourier space along **radial spokes** (polar coordinates). Because all spokes pass through the origin $(u,v) = (0,0)$, low frequencies near the center are packed very tightly, while high frequencies far from the center are widely spaced.',
-          'A standard 2D inverse FFT requires a square **Cartesian** grid. Converting sparse outer polar points onto a Cartesian grid using simple interpolation creates **strong reconstruction artifacts**. Rather than interpolating in 2D Fourier space, FBP rewrites the 2D inverse Fourier integral **analytically** in polar coordinates — and that exact change of variables automatically yields the clean, fast 1D-filter + backproject algorithm.',
+          'Radial Fourier-Slice spokes pack tightly near $(0,0)$ and spread far apart at high frequencies. Re-gridding sparse outer polar samples onto a Cartesian 2D FFT grid causes severe artifacts.',
+          'FBP sidesteps 2D Fourier interpolation by evaluating the 2D inverse transform **analytically** in polar coordinates. Clinicians then shape the resulting $|w|$ ramp with selectable kernels to balance edge sharpness against noise.',
         ],
-      },
-      {
-        heading: 'Clinical intuition: Soft vs. Standard vs. Edge-Accentuating kernels',
-        sourceTag: '[L2B s51–s52]',
-        paragraphs: [
-          'In clinical CT scanners, radiologists do not use a single fixed convolution kernel $h(s)$ for every organ. Because the ideal ramp filter $|w|$ boosts high spatial frequencies linearly, it sharpens anatomical boundaries **and** magnifies high-frequency measurement noise at the same time.',
-        ],
-        bullets: [
-          '**Soft kernel (smoothing / low-pass filtering)**: Suppresses high spatial frequencies, producing low-noise, smooth images ideal for low-contrast soft tissues — at the expense of softer edges and reduced fine-detail separation.',
-          '**Standard kernel**: Balances moderate edge sharpness against controlled noise for general diagnostic review.',
-          '**Edge-accentuating kernel (high-pass filtering)**: Retains or boosts high frequencies so tiny holes, cortical bone, and fine edges stand out sharply — at the cost of visibly increased grainy noise in homogeneous regions.',
+        clinicalPearl:
+          'From a **single** patient scan (zero extra X-ray dose), a CT console reconstructs multiple series with different convolution kernels: a **soft (low-pass)** kernel to reveal subtle low-contrast brain/liver lesions, and an **edge-accentuating (high-pass)** kernel to sharpen lung fissures and fine bone fractures (`[L2B s51–s52]`).',
+        keyTerms: [
+          {
+            term: 'Convolution Kernel',
+            germanTerm: 'Faltungskern',
+            note: 'Spatial filter impulse response $h(s)$ controlling the sharpness-vs.-noise balance.',
+          },
+          {
+            term: 'Low-Pass Filtering (Soft)',
+            germanTerm: 'Tiefpassfilterung',
+            note: 'Attenuates high frequencies to reduce grainy noise at the cost of softer edges.',
+          },
+          {
+            term: 'High-Pass Filtering (Edge-Accentuating)',
+            germanTerm: 'Hochpassfilterung',
+            note: 'Preserves or boosts high frequencies for crisp edges at the cost of higher visible noise.',
+          },
         ],
       },
     ],
     technical: [
       {
-        heading: 'Step-by-step analytical derivation of Filtered Backprojection',
+        heading: 'Analytical Polar-Jacobian Derivation of the $|w|$ Ramp Filter',
         sourceTag: '[L2B s27–s31]',
         paragraphs: [
-          'Start from the exact 2D inverse Fourier transform in Cartesian frequency coordinates $(u, v)$ and transform it analytically so it consumes our radial Fourier-Slice data $P_\\Theta(w)$ directly:',
+          'Start from the exact Cartesian 2D inverse Fourier transform and switch analytically to polar coordinates $(w, \\Theta)$ so the integral consumes Fourier-Slice data $P_\\Theta(w)$ directly:',
         ],
         steps: [
-          '**Start with Cartesian 2D IFT**: $f(x,y) = \\int_{-\\infty}^{\\infty}\\int_{-\\infty}^{\\infty} F(u,v)e^{2\\pi i(ux + vy)}\\,du\\,dv$ `[L2B s27]`.',
-          '**Substitute polar coordinates**: set $u = w\\cos\\Theta$ and $v = w\\sin\\Theta$ with area element (Jacobian) $du\\,dv = w\\,dw\\,d\\Theta$, where standard polar limits are $w \\in [0, \\infty)$ and $\\Theta \\in [0, 2\\pi]$ `[L2B s28]`.',
-          '**Split the angular integral at $\\pi$**: divide $\\int_0^{2\\pi}$ into $\\int_0^\\pi + \\int_\\pi^{2\\pi}$. Shift the second integral by $\\Theta \\to \\Theta + \\pi$ and apply $\\cos(\\pi + t) = -\\cos t$ and $\\sin(\\pi + t) = -\\sin t$, which flips the signs of $(w\\cos\\Theta, w\\sin\\Theta)$ and the exponent `[L2B s29]`.',
-          '**Change sign of radius ($w = -w\'$)**: substituting $w = -w\'$ transforms the second integral’s limits from $[0, \\infty)$ to $(-\\infty, 0]$ with weight $(-w\') = |w\'|$. Recombining both halves yields a single integral over $\\Theta \\in [0, \\pi]$ and $w \\in (-\\infty, \\infty)$ weighted by **$|w|$** `[L2B s30]`.',
-          '**Substitute the Fourier-Slice Theorem and $s$**: replace $F(w\\cos\\Theta, w\\sin\\Theta)$ with $P_\\Theta(w)$ and define $s := x\\cos\\Theta + y\\sin\\Theta$. The inner $w$-integral becomes a **1D inverse Fourier transform** of $P_\\Theta(w)|w|$ evaluated at $s$ `[L2B s31]`.',
+          '**Start with Cartesian 2D IFT**: write $f(x,y) = \\int_{-\\infty}^{\\infty}\\int_{-\\infty}^{\\infty} F(u,v)e^{2\\pi i(ux + vy)}\\,du\\,dv$ `[L2B s27]`.',
+          '**Substitute polar coordinates**: set $u = w\\cos\\Theta$ and $v = w\\sin\\Theta$ with Jacobian $du\\,dv = w\\,dw\\,d\\Theta$ over $w \\in [0, \\infty)$ and $\\Theta \\in [0, 2\\pi]$ `[L2B s28]`.',
+          '**Split the angular integral at $\\pi$**: write $\\int_0^{2\\pi} = \\int_0^\\pi + \\int_\\pi^{2\\pi}$, shift the second term by $\\Theta \\to \\Theta + \\pi$, and apply $\\cos(\\pi+t) = -\\cos t$, $\\sin(\\pi+t) = -\\sin t$ `[L2B s29]`.',
+          '**Fold negative radii ($w = -w\'$)**: changing sign maps the second integral to $w\' \\in (-\\infty, 0]$ with weight $(-w\') = |w\'|$. Recombining yields $\\Theta \\in [0, \\pi]$, $w \\in (-\\infty, \\infty)$, and weight **$|w|$** `[L2B s30]`.',
+          '**Apply Fourier-Slice Theorem**: replace $F(w\\cos\\Theta, w\\sin\\Theta)$ with $P_\\Theta(w)$ and set $s := x\\cos\\Theta + y\\sin\\Theta$. The inner integral becomes a **1D inverse Fourier transform** of $P_\\Theta(w)|w|$ `[L2B s31]`.',
         ],
         formulas: [
           {
-            label: 'Polar Substitution & Limit Folding [L2B s28–s30]',
+            label: 'Polar Substitution & Angular Folding [L2B s28–s30]',
             latex:
               'f(x,y) = \\int_{0}^{\\pi} \\int_{-\\infty}^{\\infty} F(w\\cos\\Theta, w\\sin\\Theta)\\, e^{2\\pi i w (x\\cos\\Theta + y\\sin\\Theta)} |w|\\,dw\\,d\\Theta',
+            caption: 'Folding $\\Theta \\in [\\pi, 2\\pi]$ onto negative frequencies $w < 0$ turns the polar area Jacobian $w$ into the symmetric ramp $|w|$.',
           },
           {
-            label: 'Exact FBP Formula via Fourier-Slice Theorem [L2B s31]',
+            label: 'Exact Analytical FBP Equation [L2B s31]',
             latex:
               'f(x,y) = \\int_{0}^{\\pi} \\left[ \\int_{-\\infty}^{\\infty} P_{\\Theta}(w)\\,|w|\\,e^{2\\pi i w s}\\,dw \\right] d\\Theta = \\int_{0}^{\\pi} \\mathcal{F}^{-1}\\!\\left[P_{\\Theta}(w)\\,|w|\\right] d\\Theta',
-            caption: 'Evaluated at detector coordinate $s = x\\cos\\Theta + y\\sin\\Theta$ for each projection angle $\\Theta \\in [0, \\pi]$.',
+            caption: 'Evaluated at detector coordinate $s = x\\cos\\Theta + y\\sin\\Theta$ for every projection angle $\\Theta \\in [0, \\pi]$.',
+          },
+        ],
+        keyTerms: [
+          {
+            term: 'Polar Jacobian',
+            germanTerm: 'Funktionaldeterminante',
+            note: 'Area element $du\\,dv = w\\,dw\\,d\\Theta$ accounting for widening radial sectors at larger radii.',
+          },
+          {
+            term: 'Ramp Filter',
+            germanTerm: 'Rampenfilter',
+            note: 'The V-shaped frequency weight $|w|$ that linearly amplifies higher spatial frequencies.',
           },
         ],
         checkWithLecturer:
-          'Slide [L2B s31] contains two minor typographical slips: "Fourier-Sclice-Theorem" and `ff(x,y)` on line 3. The mathematics itself is exact.',
+          'Slide [L2B s31] has two minor typos: "Fourier-Sclice-Theorem" and `ff(x,y)` on line 3. The derivation itself is exact.',
       },
       {
-        heading: 'Equivalence of Fourier-domain filtering and spatial-domain convolution',
-        sourceTag: '[L2B s32–s33]',
+        heading: 'Fourier vs. Spatial Convolution & Pixel-Driven Computer FBP',
+        sourceTag: '[L2B s32–s38 · T4 p3]',
         paragraphs: [
-          'Define the **filtered projection** $\\tilde{p}_\\Theta(s) := \\mathcal{F}^{-1}[P_\\Theta(w)|w|]$. By the Convolution Theorem from Tutorial 1, multiplying the 1D spectrum $P_\\Theta(w)$ by the transfer function $|w| = \\mathcal{F}[h](w)$ in Fourier space is mathematically identical to **convolving** the measured spatial projection $p_\\Theta(s)$ with the spatial filter kernel $h(s) = \\mathcal{F}^{-1}(|w|)$.',
-        ],
-        formulas: [
-          {
-            label: 'Spatial Convolution & Backprojection [L2B s32–s33]',
-            latex:
-              '\\tilde{p}_{\\Theta}(s) = \\mathcal{F}^{-1}\\!\\left[P_{\\Theta}(w)|w|\\right] = \\int_{-\\infty}^{\\infty} p_{\\Theta}(s\')\\,h(s - s\')\\,ds\', \\qquad f(x,y) = \\int_{0}^{\\pi} \\tilde{p}_{\\Theta}(s)\\,d\\Theta',
-            caption: 'Where $h = \\mathcal{F}^{-1}(|w|) = \\int_{-\\infty}^{\\infty} |w| e^{2\\pi i w s}\\,dw$ is the filter kernel (transfer function inverse).',
-          },
-        ],
-        bullets: [
-          'Step 1 (Filtering): For every projection angle $\\Theta$, convolve $p_\\Theta(s)$ with kernel $h(s)$ (or multiply $P_\\Theta(w)$ by $H(w)$ in 1D FFT space and inverse-transform).',
-          'Step 2 (Backprojection): Backproject the filtered projection $\\tilde{p}_\\Theta(s)$ along the parallel rays back into the $(x, y)$ image matrix.',
-        ],
-      },
-      {
-        heading: 'Practical & Computer Implementation: Ray Traversal and Linear Interpolation',
-        sourceTag: '[L2B s34–s38]',
-        paragraphs: [
-          'Geometrically, finding the contribution of angle $\\Theta$ to image point $(x, y)$ means locating the unique parallel ray intersecting $(x, y)$, whose detector coordinate is $s_0 = x\\cos\\Theta + y\\sin\\Theta$, and adding $\\tilde{p}_\\Theta(s_0)$ into $f(x, y)$.',
-          'In practice, two implementation details make digital FBP fast and accurate:',
+          'Define the filtered projection $\\tilde{p}_\\Theta(s) := \\mathcal{F}^{-1}[P_\\Theta(w)|w|]$. By the Convolution Theorem, multiplying $P_\\Theta(w)$ by $|w|$ in 1D Fourier space equals convolving $p_\\Theta(s)$ with $h(s) = \\mathcal{F}^{-1}(|w|)$ in space.',
+          'On a discrete image grid, backprojected rays rarely pass through exact pixel centers. Practical computer FBP avoids path-length errors by looping over pixel centers and interpolating along the detector axis.',
         ],
         steps: [
-          '**Projection-by-projection vs. Pixel-driven traversal**: Rather than recalculating geometry from scratch carelessly, we loop cleanly over all $M$ discrete projection angles $\\Theta_i$ (`dΘ ≈ π/M`), accumulating contributions across the image grid `[L2B s36–s37]`.',
-          '**Discrete angular sum**: Replace the continuous integral $\\int_0^\\pi d\\Theta$ with the finite Riemann sum over $M$ measured projections `[L2B s37]`.',
-          '**Dealing with path lengths via Pixel-Center Linear Interpolation**: A backprojected ray rarely hits the exact center of a discrete pixel. Therefore, digital FBP starts at the **center of each pixel $(x, y)$**, projects along the ray direction to hit coordinate $s = x\\cos\\Theta_i + y\\sin\\Theta_i$ on the discrete filtered projection plot, and **linearly interpolates** between the two neighboring sampled values of $\\tilde{p}_{\\Theta_i}$ `[L2B s38]`.',
+          '**1D filter every projection**: compute $\\tilde{p}_{\\Theta_i}(s)$ via 1D FFT multiplication by $H(|w|)$ or discrete spatial convolution $(p_{\\Theta_i} * h)(s)$ `[L2B s32–s33]`.',
+          '**Discretize the angular integral**: replace $\\int_0^\\pi d\\Theta$ with $\\frac{\\pi}{M}\\sum_{i=1}^{M}$ across all $M$ measured angles (`dΘ ≈ π/M`) `[L2B s36–s37]`.',
+          '**Start at each pixel center $(x, y)$**: trace along the ray for angle $\\Theta_i$ to compute its exact detector coordinate $s_0 = x\\cos\\Theta_i + y\\sin\\Theta_i$ `[L2B s34–s35, s38]`.',
+          '**Linearly interpolate & accumulate**: because $s_0$ falls between discrete detector bins, **linearly interpolate** the two neighboring values of $\\tilde{p}_{\\Theta_i}$ and add the result to $f(x,y)$ `[L2B s38]`.',
         ],
         formulas: [
           {
-            label: 'Discrete Computer Implementation of FBP [L2B s37]',
+            label: 'Spatial Convolution Equivalence [L2B s32–s33]',
+            latex:
+              '\\tilde{p}_{\\Theta}(s) = \\mathcal{F}^{-1}\\!\\left[P_{\\Theta}(w)|w|\\right] = \\int_{-\\infty}^{\\infty} p_{\\Theta}(s\')\\,h(s - s\')\\,ds\', \\qquad f(x,y) = \\int_{0}^{\\pi} \\tilde{p}_{\\Theta}(s)\\,d\\Theta',
+            caption: 'Spatial filter kernel $h(s) = \\mathcal{F}^{-1}(|w|)$ allows filtering directly on the 1D detector profile without 2D FFTs.',
+          },
+          {
+            label: 'Discrete Pixel-Driven Computer FBP [L2B s37–s38]',
             latex:
               'f(x,y) = \\frac{\\pi}{M} \\sum_{i=1}^{M} \\tilde{p}_{\\Theta_i}(x\\cos\\Theta_i + y\\sin\\Theta_i)',
-            caption: '$M$ = number of projections, $\\frac{\\pi}{M} \\approx d\\Theta$, with linear interpolation applied to evaluate $\\tilde{p}_{\\Theta_i}$ at non-integer detector positions.',
+            caption: 'Each pixel center $(x,y)$ looks up $s_0 = x\\cos\\Theta_i + y\\sin\\Theta_i$ and linearly interpolates adjacent filtered detector samples.',
+          },
+        ],
+        keyTerms: [
+          {
+            term: 'Filtered Projection',
+            germanTerm: 'Gefilterte Projektion',
+            note: '1D projection $\\tilde{p}_\\Theta(s)$ after ramp/window filtering, ready for backprojection.',
+          },
+          {
+            term: 'Linear Interpolation',
+            germanTerm: 'Lineare Interpolation',
+            note: 'Weighted average of the two nearest filtered detector bins when $s_0$ lands between samples.',
           },
         ],
         checkWithLecturer:
-          'Slides [L2B s34–s35] contain a cross-reference "(→ slide #57)", which does not exist in this 52-slide deck (and slide number 48 is skipped between s47 and s49). Confirm with the lecturer whether an extra geometry slide was moved.',
+          'Slides [L2B s34–s35] cite "(→ slide #57)", which does not exist in this 52-slide deck (and slide number 48 is skipped between s47 and s49).',
+      },
+      {
+        heading: 'Sampling Theorem ($w_{\\max}$), Aliasing Sources & Anti-Aliasing',
+        sourceTag: '[L2B s46–s47 · T4 p3]',
+        paragraphs: [
+          'Real CT detectors sample projections at discrete detector spacing $\\Delta S$ (also written $a$ on s50). By the **Sampling Theorem**, finite spacing strictly caps the maximum measurable spatial frequency:',
+        ],
+        formulas: [
+          {
+            label: 'Nyquist Maximum Measurable Frequency [L2B s47]',
+            latex: 'w_{\\max} = \\frac{1}{2\\Delta S}',
+            caption: 'Setting $H(|w|) = 0$ for $|w| > w_{\\max}$ matches detector resolution and turns the ideal $|w|$ distribution into a computable function.',
+          },
+        ],
+        miniTable: {
+          caption: 'Sampling Limit, Aliasing Sources & Remedies [L2B s46–s47]',
+          headers: ['Aspect', 'Mechanism / Lecture Detail', 'Impact on CT Image'],
+          rows: [
+            [
+              'Detector cutoff $w_{\\max}$',
+              'Finite element spacing $\\Delta S \\implies w_{\\max} = \\frac{1}{2\\Delta S}$',
+              'Highest unaliased spatial frequency the detector can resolve',
+            ],
+            [
+              'Sources above $w_{\\max}$',
+              'Measurement **noise** and **Anti-scattering-raster** `[L2B s47]`',
+              'Inject high-frequency energy past the Nyquist boundary',
+            ],
+            [
+              'Aliasing artifacts',
+              'Frequencies $> w_{\\max}$ fold back (Fresnel zone plate `30 Abtastpunkte je Kante`)',
+              '**Unexpected high noise** and false **Moiré shapes**',
+            ],
+            [
+              'Anti-aliasing remedy',
+              'Band-limit $|w|$ at $w_{\\max}$ and multiply by a low-pass roll-off window',
+              'Suppresses high-frequency noise boost and Moiré fold-back',
+            ],
+          ],
+        },
+        keyTerms: [
+          {
+            term: 'Sampling Theorem',
+            germanTerm: 'Abtasttheorem',
+            note: 'Establishes $w_{\\max} = 1/(2\\Delta S)$ as the highest frequency captured without aliasing.',
+          },
+          {
+            term: 'Aliasing & Moiré Shapes',
+            germanTerm: 'Aliasing / Moiré-Muster',
+            note: 'False low-frequency interference patterns and extra noise from undersampled high frequencies.',
+          },
+          {
+            term: 'Anti-Scattering-Raster',
+            germanTerm: 'Streustrahlenraster',
+            note: 'Periodic grid structure cited on [L2B s47] alongside noise as a source of frequencies above $w_{\\max}$.',
+          },
+          {
+            term: 'Anti-Aliasing Filter',
+            germanTerm: 'Anti-Aliasing-Filter',
+            note: 'Low-pass window folded with $|w|$ to damp noise and prevent spectral fold-back.',
+          },
+        ],
       },
     ],
     formulasAndEdgeCases: [
       {
-        heading: 'Why ideal $h(s) = \\mathcal{F}^{-1}(|w|)$ is a distribution (not an ordinary function)',
+        heading: 'Why ideal $h(s) = \\mathcal{F}^{-1}(|w|)$ is a distribution (not a function)',
         sourceTag: '[L2B s45]',
         paragraphs: [
-          'Because $|w|$ grows unboundedly as $|w| \\to \\infty$, it is not absolutely integrable and its ordinary inverse Fourier integral diverges. To inspect its behavior, the lecture introduces an exponential damping factor $e^{-\\varepsilon |w|}$ and takes the limit $\\varepsilon \\to 0$:',
+          'Because $|w|$ grows unboundedly as $|w| \\to \\infty$, its ordinary inverse Fourier integral diverges. Slide `[L2B s45]` regularizes $|w|$ with exponential damping $e^{-\\varepsilon |w|}$ and takes $\\varepsilon \\to 0$:',
         ],
         formulas: [
           {
             label: 'Regularized Limit of the Ideal Ramp Kernel [L2B s45]',
             latex:
               '|w| \\to \\lim_{\\varepsilon \\to 0} |w|\\,e^{-\\varepsilon |w|}, \\qquad \\mathcal{F}^{-1}\\!\\left(|w|e^{-\\varepsilon |w|}\\right) = \\frac{\\varepsilon^2 - (2\\pi s)^2}{\\left(\\varepsilon^2 + (2\\pi s)^2\\right)^2}',
-            caption: 'As $\\varepsilon \\to 0$: the central peak at $s = 0$ ($y_{\\max} = 1/\\varepsilon^2$) grows infinitely tall and thin while the zero-crossing $s_0 = \\varepsilon/(2\\pi) \\to 0$ and the wings stay negative for $s \\neq 0$ — proving $h$ is a **distribution**, not a regular function.',
+            caption: 'As $\\varepsilon \\to 0$: central peak $y_{\\max} = 1/\\varepsilon^2 \\to \\infty$, zero-crossing $s_0 = \\varepsilon/(2\\pi) \\to 0$, and wings remain negative for $s \\neq 0$ — proving $h$ is a **distribution**.',
           },
         ],
         checkWithLecturer:
-          'Slide [L2B s45] prints the $\\varepsilon \\to 0$ ($s \\neq 0$) limit as `-1/2πs²`. Algebraically, setting $\\varepsilon = 0$ in $\\frac{\\varepsilon^2 - (2\\pi s)^2}{(\\varepsilon^2 + (2\\pi s)^2)^2}$ gives $\\frac{-(2\\pi s)^2}{(2\\pi s)^4} = -\\frac{1}{4\\pi^2 s^2}$ (which matches the $\\pi^2$ denominator in the Ram-Lak kernel on slide [L2B s50]). Check this factor with Prof. Rose before memorizing.',
+          'Slide [L2B s45] prints the $\\varepsilon \\to 0$ ($s \\neq 0$) limit as `-1/2πs²`. Setting $\\varepsilon = 0$ in $\\frac{\\varepsilon^2 - (2\\pi s)^2}{(\\varepsilon^2 + (2\\pi s)^2)^2}$ gives $-\\frac{1}{4\\pi^2 s^2}$ (matching $\\pi^2$ in Ram-Lak on s50). Verify this factor with Prof. Rose.',
       },
       {
-        heading: 'Sampling Theorem, Aliasing (Moiré), and Noise Amplification',
-        sourceTag: '[L2B s46–s47]',
-        paragraphs: [
-          'Real CT detectors sample projections $p_\\Theta(s)$ at discrete pixel positions separated by detector spacing $\\Delta S$ (also denoted $a$ in the kernel table on s50). By the **Sampling Theorem**, the maximum measurable spatial frequency is strictly band-limited to:',
-        ],
-        formulas: [
-          {
-            label: 'Nyquist / Maximum Measurable Frequency [L2B s47]',
-            latex: 'w_{\\max} = \\frac{1}{2\\Delta S}',
-            caption: '$\\Delta S$ = detector element spacing. Setting $|w| = 0$ for $|w| > w_{\\max}$ makes the inverse Fourier transform $h(s)$ exist as a well-defined function.',
-          },
-        ],
-        bullets: [
-          '**Sources of frequencies above $w_{\\max}$**: primarily **measurement noise** and the **anti-scattering-raster** `[L2B s47]`.',
-          '**Aliasing effects**: unattenuated high frequencies fold back into the reconstructed spectrum as **unexpected high noise** and **Moiré shapes** (illustrated on s47 using a quantized cosine ring Fresnel zone plate).',
-          '**Why anti-aliasing / low-pass windowing is needed**: multiplying by $|w|$ amplifies high-frequency noise linearly; folding $|w|$ with a low-pass roll-off suppresses both noise and aliasing.',
-        ],
-      },
-      {
-        heading: 'Exact Band-Limited Filter Kernels: Ram-Lak vs. Shepp–Logan',
+        heading: 'Exact Band-Limited Kernels: Ram-Lak vs. Shepp–Logan',
         sourceTag: '[L2B s46, s49–s50]',
         paragraphs: [
-          'Cutting off $|w|$ cleanly at $f_{\\max} = \\frac{1}{2a}$ yields the **Ramachandran & Lakshminarayan (Ram-Lak)** filter. Multiplying Ram-Lak by an additional low-pass sinc roll-off produces the **Shepp–Logan** filter. Below are the exact transfer functions $H(|w|)$, continuous spatial kernels $h(s)$, and discrete sampled kernels $h(k)$ copied verbatim from `[L2B s50]`:',
+          'Truncating $|w|$ at $f_{\\max} = \\frac{1}{2a}$ yields **Ramachandran & Lakshminarayan (Ram-Lak)**, whose inverse FT is a valid function. Adding a sinc roll-off produces **Shepp–Logan** (`[L2B s50]` verbatim):',
         ],
         formulas: [
           {
-            label: 'Ramachandran & Lakshminarayan (Ram-Lak) Filter [L2B s50]',
+            label: 'Ramachandran & Lakshminarayan (Ram-Lak) Continuous Form [L2B s50]',
             latex:
               'H_{\\text{RL}}(|w|) = |w|\\cdot\\operatorname{rect}(2aw), \\qquad h_{\\text{RL}}(s) = \\frac{1}{2a^2}\\left\\{\\frac{\\sin\\pi\\frac{s}{a}}{\\pi\\frac{s}{a}} + \\frac{\\cos\\pi\\frac{s}{a} - 1}{\\left(\\pi\\frac{s}{a}\\right)^2}\\right\\}',
+            caption: 'Sharp rectangular cutoff at $|w| = 1/(2a)$ keeps maximum edge sharpness but leaves full ramp gain right up to Nyquist.',
           },
           {
-            label: 'Ram-Lak Discrete Kernel h(k) [L2B s50]',
+            label: 'Ram-Lak Discrete Sampled Kernel h(k) [L2B s50]',
             latex:
               'h_{\\text{RL}}(k) = \\begin{cases} \\dfrac{1}{4a^2}, & k = 0 \\\\[6pt] 0, & k \\text{ even } (k \\neq 0) \\\\[6pt] -\\dfrac{1}{\\pi^2 a^2 k^2}, & k \\text{ odd} \\end{cases}',
-            caption: 'Notice the sharp positive center at $k=0$, exact zeros at all non-zero even indices, and negative $1/k^2$ side-lobes at odd indices.',
+            caption: 'Sharp positive center at $k=0$, exact zeros at every non-zero even index, and negative $-1/k^2$ side-lobes at odd indices.',
           },
           {
-            label: 'Shepp–Logan Filter & Discrete Kernel [L2B s50]',
+            label: 'Shepp–Logan Transfer Function & Discrete Kernel [L2B s50]',
             latex:
               'H_{\\text{SL}}(|w|) = |w|\\cdot\\left|\\frac{\\sin\\pi w a}{\\pi w a}\\right|\\operatorname{rect}(2aw), \\qquad h_{\\text{SL}}(k) = -\\frac{2}{\\pi^2 a^2}\\frac{1}{4k^2 - 1}',
-            caption: 'Continuous spatial form on [L2B s50]: $h_{\\text{SL}}(s) = -\\frac{2}{\\pi^2 a^2}\\frac{1 - 2\\frac{s}{a}\\sin\\left(\\pi\\frac{s}{a}\\right)}{4\\left(\\frac{s}{a}\\right)^2 - 1}$. Note $h_{\\text{SL}}(0) = +\\frac{2}{\\pi^2 a^2} > 0$ and all $k \\neq 0$ are strictly negative.',
+            caption: 'Continuous form [L2B s50]: $h_{\\text{SL}}(s) = -\\frac{2}{\\pi^2 a^2}\\frac{1 - 2\\frac{s}{a}\\sin(\\pi\\frac{s}{a})}{4(\\frac{s}{a})^2 - 1}$. Note $h_{\\text{SL}}(0) = +\\frac{2}{\\pi^2 a^2} > 0$ and all $k \\neq 0$ are strictly negative.',
           },
         ],
+        memoryHook:
+          '**Ram-Lak** = exact **zeros on even $k \\neq 0$** (sharpest V-ramp). **Shepp–Logan** = **all $k \\neq 0$ strictly negative** via $1/(4k^2 - 1)$ (sinc-damped V-ramp).',
         examFocus:
-          'You rarely need to derive the closed-form $h(s)$ integrals from scratch in a theory exam, but you MUST know: (1) why cutting off at $w_{\\max}=1/(2\\Delta S)$ turns the distribution into a valid function, (2) the shape of $H(|w|)$ (sharp V for Ram-Lak vs. rolled-off bell-V for Shepp–Logan), and (3) how the negative spatial lobes cancel $1/r$ blur.',
+          'You rarely derive closed-form $h(s)$ integrals in a theory exam, but you MUST know: (1) why cutting off at $w_{\\max} = 1/(2\\Delta S)$ turns the distribution into a function, (2) the shape of $H(|w|)$ (Ram-Lak vs. Shepp–Logan), and (3) how negative lobes cancel $1/r$ blur.',
+      },
+      {
+        heading: 'Reconstruction Filters & Apodizing Windows: Unfiltered through Hann',
+        sourceTag: '[L2B s43, s46, s49–s52 · T4 p3]',
+        beyondSlides: true,
+        beyondSlidesNote:
+          'Lecture 2B explicitly presents Unfiltered Backprojection, Ram-Lak, Shepp–Logan, and clinical soft/standard/edge-accentuating kernels. Cosine, Hamming, and Hann are standard FBP roll-off windows added to answer Tutorial 4 Q2.4 ("name commonly used reconstruction filters or filter windows").',
+        paragraphs: [
+          'Practical FBP writes $H(|w|) = |w|\\cdot W(w)\\cdot\\operatorname{rect}(2aw)$, where window $W(w)$ tapers high frequencies smoothly toward $w_{\\max} = 1/(2a)$ to control noise and ringing:',
+        ],
+        miniTable: {
+          caption: 'FBP Filters & Commonly Used Apodizing Windows [L2B s43–s52 · T4 p3]',
+          headers: ['Filter / Window', 'Window $W(w)$ for $|w| \\le w_{\\max}$', 'Edges vs. Noise', 'Clinical / Exam Role'],
+          rows: [
+            [
+              'Unfiltered (none)',
+              'No $|w|$ factor ($H = 1$)',
+              'Severe $1/r$ blur; low noise',
+              'Diagnostic failure baseline `[L2B s43 · T4 p3]`',
+            ],
+            [
+              'Ram-Lak (Boxcar)',
+              '$1$',
+              'Sharpest edges; highest noise & Gibbs ringing',
+              'Pure band-limited ramp `[L2B s46, s50]`',
+            ],
+            [
+              'Shepp–Logan (Sinc)',
+              '$\\left|\\frac{\\sin(\\pi w a)}{\\pi w a}\\right|$',
+              'High sharpness; moderate noise damping',
+              'Standard lecture low-pass ramp `[L2B s49–s50]`',
+            ],
+            [
+              'Cosine window*',
+              '$\\cos(\\pi w a)$',
+              'Balanced sharpness; zero at $w_{\\max}$',
+              'Smooth roll-off reducing ringing `[T4 p3]`',
+            ],
+            [
+              'Hamming window*',
+              '$0.54 + 0.46\\cos(2\\pi w a)$',
+              'Strong noise damping; small non-zero edge ($0.08$)',
+              'Soft-tissue low-contrast review `[T4 p3]`',
+            ],
+            [
+              'Hann (Hanning)*',
+              '$0.5\\bigl(1 + \\cos(2\\pi w a)\\bigr)$',
+              'Smoothest / lowest noise; softest edges',
+              'Matches clinical "soft" smoothing `[L2B s52 · T4 p3]`',
+            ],
+          ],
+        },
       },
     ],
   },
@@ -566,7 +730,7 @@ export const topicFilteredBackprojectionFbp: TopicData = {
         'By the Convolution Theorem, multiplication in Fourier space $P_\\Theta(w) \\cdot \\mathcal{F}[h](w)$ equals spatial convolution $\\int p_\\Theta(s\')h(s-s\')\\,ds\'$.',
       explanation:
         'True. Slide [L2B s32] explicitly writes both equivalent expressions for the filtered projection $\\tilde{p}_\\Theta(s)$.',
-      sourceTag: '[L2B s32–s33 · T1 p3]',
+      sourceTag: '[L2B s32–s33 · T1 p2]',
       bloomLevel: 'Understand',
     },
     {

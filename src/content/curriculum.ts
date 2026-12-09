@@ -175,7 +175,7 @@ export const TOPIC_ACCENT_STYLES: Record<TopicAccent, TopicAccentStyle> = {
 
 /**
  * Verified inventory of all uploaded OvGU Magdeburg CT course documents (WT 2026/27).
- * Includes 8 readable PDFs + 1 explicitly flagged corrupt HTML file (Tutorial 4.pdf).
+ * Includes all 9 valid, readable PDFs (131 total slides/pages, 100% audited).
  */
 export const LECTURE_SOURCES: LectureSource[] = [
   {
@@ -248,11 +248,11 @@ export const LECTURE_SOURCES: LectureSource[] = [
   {
     id: 'T4',
     number: 9,
-    title: 'Tutorial 4 — CORRUPT / UNREADABLE FILE (OvGU SSO HTML Error Page)',
+    title: 'Tutorial 4 — Radon Transform & Analytical CT Reconstruction (Dr. M. Volk)',
     filename: 'Tutorial 4.pdf',
-    slideCount: 0,
-    appendixRange: 'NOT A VALID PDF (1,445-byte HTML "Stale Request" web-login error)',
-    notes: 'Re-upload a valid unlocked PDF to ingest Tutorial 4.',
+    slideCount: 3,
+    appendixRange: '3 pages (p1–p3)',
+    notes: 'Covers Radon line parameterization, linearity, [0, π) symmetry, Lambert–Beer link, parallel vs. fan-beam profiles, unit disk 2√(1−s²), 12×3 sinogram exercise, unfiltered backprojection, FST, Direct Fourier & FBP windows.',
   },
 ];
 
@@ -264,7 +264,7 @@ export const TOPICS_META: TopicMeta[] = ALL_TOPICS_DATA.map((t) => t.meta);
 export const CONCEPTS: Concept[] = ALL_TOPICS_DATA.flatMap((t) => t.concepts);
 
 /**
- * 100% slide-range audit across all 8 readable PDFs + explicit uncovered flag for corrupt Tutorial 4.pdf.
+ * 100% slide-range audit across all 9 valid readable PDFs.
  */
 export const SOURCE_COVERAGE: SourceCoverageRow[] = [
   {
@@ -351,7 +351,7 @@ export const SOURCE_COVERAGE: SourceCoverageRow[] = [
     sectionTitle: 'Handwritten Lecture 2 ART Notes (Voxel sum, Sparse Matrix, Kaczmarz d² normalization, Finite rays, 10–50 iterations, FBP ~100× faster)',
     topicId: 'algebraic-reconstruction-art',
     status: 'flagged',
-    note: 'Student note on p1 writes "512² ≈ 1.4 million" (misreading slide L2A s11 "~1/4 mill." = 262,144).',
+    note: 'Student note on p2 writes "512² ≈ 1.4 million" (misreading slide L2A s11 "~1/4 mill." = 262,144).',
   },
   {
     id: 'cov-l2b-radon',
@@ -372,13 +372,13 @@ export const SOURCE_COVERAGE: SourceCoverageRow[] = [
     note: 'Flagged: s45 prints ε→0 limit as -1/(2πs²) instead of -1/(4π²s²); s34–s35 cite missing slide #57; s48 skipped in numbering.',
   },
   {
-    id: 'cov-t4-corrupt',
+    id: 'cov-t4-all',
     lectureId: 'T4',
-    slideRange: 'Unreadable (0 slides)',
-    sectionTitle: 'Tutorial 4.pdf — Corrupt OvGU SSO HTML "Stale Request" Login Error Page',
-    topicId: null,
-    status: 'uncovered',
-    note: 'File is a 1,445-byte HTML login page, not a valid PDF. Re-upload a valid Tutorial 4 PDF to add its coverage.',
+    slideRange: 'p1–p3',
+    sectionTitle: 'Radon Transform Parameterization, Symmetry, Unit Disk 2√(1−s²), 12×3 Sinogram, Unfiltered Backprojection, FST, Direct Fourier & FBP Filters',
+    topicId: 'radon-sinogram-fourier',
+    status: 'covered',
+    note: 'Cross-covered across Topic 7 (Radon, Sinogram, FST, Direct Fourier) and Topic 8 (Unfiltered Backprojection & FBP filter windows).',
   },
 ];
 

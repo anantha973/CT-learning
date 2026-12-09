@@ -2,8 +2,7 @@
 
 ## Lecture PDF Inventory
 > Audited across all 9 attached files from Winter Term 2026/27 (Prof. Dr. Georg Rose; Tutorials by Dr. rer. medic. Martin Volk & M.Sc. Julius Kley).
-> **8 files are valid, readable PDFs (100% audited, 128 total slides/pages).**
-> **1 file (`Tutorial 4.pdf`) is CORRUPT / UNREADABLE** — it is a 1,445-byte OvGU SSO web-login HTML error page (*"Stale Request"*) rather than a PDF.
+> **All 9 of 9 files are valid, readable PDFs (100% audited, 131 total slides/pages).**
 
 | Tag | Filename | Verified Slides / Pages | Layout / Appendices | Mapped Topics | Status |
 | :--- | :--- | :---: | :--- | :--- | :--- |
@@ -15,7 +14,7 @@
 | `T1` | `Tutorial 1.pdf` | 3 pages | Math Refresher (Operators, FT, Convolution) | Topic 5 | Covered (100%) |
 | `T2` | `Tutorial2.pdf` | 5 pages | Inverse Problems, Integrals, Linear Algebra | Topic 5 | Covered (100%) |
 | `T3` | `Tutorial3.pdf` | 3 pages | Radiography vs. CT, Beer-Lambert, 2×2 ART | Topics 1, 3, 4, 6 | Covered (100%) |
-| `T4` | `Tutorial 4.pdf` | 0 slides | **CORRUPT**: 1.4 KB OvGU HTML SSO "Stale Request" page | — | Unreadable (needs re-upload) |
+| `T4` | `Tutorial 4.pdf` | 3 pages | Radon Transform, Sinogram, FST & Analytical CT Reconstruction (FBP) | Topics 7–8 | Covered (100%) |
 
 ## Topic Status (Prerequisite-Ordered)
 
@@ -27,8 +26,8 @@
 | 4 | `hounsfield-windowing` | Hounsfield Scale (HU) & Gray-Scale Windowing | `L1, T3` | 3/3 | 7m / 20m | **`done`** |
 | 5 | `math-foundations-inverse` | Mathematical Foundations: Operators, Fourier, Convolution & Inverse Problems | `T1, T2` | 3/3 | 10m / 35m | **`done`** |
 | 6 | `algebraic-reconstruction-art` | Algebraic Reconstruction Technique (ART) & Kaczmarz Method | `L2A, N2, T3` | 3/3 | 10m / 35m | **`done`** |
-| 7 | `radon-sinogram-fourier` | Radon Transform, Sinogram & Fourier-Slice Theorem | `L2B` | 3/3 | 10m / 35m | **`done`** |
-| 8 | `filtered-backprojection-fbp` | Filtered Backprojection (FBP), Sampling & Reconstruction Kernels | `L2B` | 3/3 | 12m / 40m | **`gold`** |
+| 7 | `radon-sinogram-fourier` | Radon Transform, Sinogram & Fourier-Slice Theorem | `L2B, T4` | 3/3 | 10m / 35m | **`done`** |
+| 8 | `filtered-backprojection-fbp` | Filtered Backprojection (FBP), Sampling & Reconstruction Kernels | `L2B, T4` | 3/3 | 12m / 40m | **`gold`** |
 
 ## Flagged Slides ("Check with lecturer or textbook")
 - `[L1 s21]` — Text states *"If the object is homogeneous, i.e. μ = μ(x)"* (spatially varying μ(x) is inhomogeneous).
@@ -40,7 +39,7 @@
 - `[L2A s10, s11, s26]` — 3×3 linear system table row `horiz3`/`Waag3` prints `ε_A2` instead of `ε_A3`.
 - `[L2A s15]` — 6×4 matrix row 6 (for `μ₂₁ + μ₁₂ = 13`) prints `(0 0 1 1)` instead of `(0 1 1 0)`, and approximates diagonal `√2 ≈ 1`.
 - `[L2A s23–s25]` — Equation typos: s23 repeats `ε_A1` & prints `ε_A3` on row 4; s24 repeats `δ_k1`; s25 prints exponent `μ_k^{i+i}`.
-- `[N2 p1]` — Student note writes `512² ≈ 1.4 million` (misreading slide `L2A s11` which correctly writes `~1/4 mill.`).
+- `[N2 p2]` — Student note writes `512² ≈ 1.4 million` (misreading slide `L2A s11` which correctly writes `~1/4 mill.`).
 - `[L2B s8]` — Prints reversed membership symbol `∀ Θ ∋ [0..180°]` instead of `∀ Θ ∈ [0..180°]`.
 - `[L2B s19]` — Prints a stray closing bracket after `P(Θ, ω)]` (visually verified from PDF screenshot that the 2D FT exponent `e^{-2πi(ux+vy)}` itself is clean).
 - `[L2B s34–s35]` — References `(→ slide #57)` which does not exist in this 52-slide deck; slide number 48 is skipped.
